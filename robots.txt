@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/sitemap.xml
