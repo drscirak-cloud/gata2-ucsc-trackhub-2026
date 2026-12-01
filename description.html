@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GATA2 Variant &amp; Enhancer Architecture Hub (GRCh38/hg38)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f766e;
+      --surface: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --fg: #e2e8f0;
+        --muted: #94a3b8;
+        --border: #334155;
+        --accent: #2dd4bf;
+        --surface: #1e293b;
+      }
+    }
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(#ffffff, #0f172a);
+        --fg: light-dark(#1e293b, #e2e8f0);
+        --muted: light-dark(#475569, #94a3b8);
+        --border: light-dark(#cbd5e1, #334155);
+        --accent: light-dark(#0f766e, #2dd4bf);
+        --surface: light-dark(#f8fafc, #1e293b);
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); }
+    code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>GATA2 Variant Ranking &amp; Tissue-Specific Enhancer Hub (GRCh38/hg38)</h1>
+  <p>
+    Companion UCSC Genome Browser Track Hub and interactive variant explorer for
+    <strong>Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency</strong>
+    (Sebahattin Cirak, MD; Ulm University Medical Center &amp; DZKJ partner site Ulm, 2026).
+  </p>
+
+  <div class="card">
+    <h2>Quick Links</h2>
+    <ul>
+      <li><strong>Interactive Web App &amp; 3D Structure Viewer:</strong> <a href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/">drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/</a></li>
+      <li><strong>Open GATA2 Coding &amp; +9.5 kb Locus in UCSC (hg38):</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">chr3:128,480,500-128,488,000</a></li>
+      <li><strong>Open Distal -110 kb G2DHE Myeloid Enhancer in UCSC:</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128603400-128604500">chr3:128,603,400-128,604,500</a></li>
+      <li><strong>Open PROX1 -11 kb Lymphatic Valve Enhancer in UCSC:</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr1:213977000-213978500">chr1:213,977,000-213,978,500</a></li>
+      <li><strong>Zenodo Permanent Data Archive:</strong> <a href="https://doi.org/10.5281/zenodo.24715173">doi:10.5281/zenodo.24715173</a></li>
+    </ul>
+  </div>
+
+  <h2>Included GRCh38 Tracks</h2>
+  <table>
+    <thead>
+      <tr><th>Track</th><th>Type</th><th>Contents</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>GATA2_Domains_and_Enhancers</code></td><td>bigBed 9</td><td>Exon-mapped GATA2 functional domains (NM_032638.5 / ENST00000341105.7), eight Cys4 Zn ligands, -110 kb G2DHE, Promoter, +9.5 kb Intron 4 enhancer, and PROX1 -11 kb valve enhancer (chr1).</td></tr>
+      <tr><td><code>GATA2_Clinical_Registry_N68</code></td><td>bigBed 9</td><td>68 sequence-verified clinical and gnomAD reference alleles spanning germline ZF2/C-tail, null/PTV, somatic ZF1 AML drivers, synonymous RNA-loss, +9.5 kb enhancer, and benign population controls.</td></tr>
+      <tr><td><code>GATA2_WithinDomain_Benchmark_N59</code></td><td>bigBed 9</td><td>Independent within-domain missense validation set (19 Kotmayer 2025 patient variants vs. 40 rare gnomAD v4.1 controls inside ZF1, linker, ZF2, and basic C-tail).</td></tr>
+      <tr><td><code>GATA2_AlphaGenome_AVI_Phred</code></td><td>bigWig</td><td>Maximum AlphaGenome Variant Impact (AVI Phred) per nucleotide across 1,452 SNVs covering Intron 4 (+9.5 kb), Exon 4 (ZF1), Exon 5 (ZF2), and Exon 6 (C-tail/NLS).</td></tr>
+      <tr><td><code>GATA2_AlphaMissense_Mean</code></td><td>bigWig</td><td>Residue-level mean DeepMind AlphaMissense pathogenicity score (0.0-1.0) across all 480 GATA2 codons.</td></tr>
+      <tr><td><code>GATA2_3D_Structural_Proximity</code></td><td>bigWig</td><td>Inverse 3D distance score (<code>1 / (1 + min_dist / 5 A)</code>) to the DNA duplex or Cys4 zinc coordination pocket derived from 4HCA/4HC7 templates.</td></tr>
+    </tbody>
+  </table>
+
+  <p style="color: var(--muted); font-size: 0.9rem; margin-top: 2rem;">
+    Reference transcript: MANE Select <code>NM_032638.5</code> / <code>ENST00000341105.7</code> (UniProt <code>P23769</code>, GRCh38 minus strand). License: CC BY 4.0.
+  </p>
+</body>
+</html>

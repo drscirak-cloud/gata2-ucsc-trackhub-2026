@@ -1,0 +1,6 @@
+hub GATA2_Variant_Enhancer_Atlas_2026
+shortLabel GATA2 Variant & Enhancer Atlas
+longLabel Human GATA2 (NM_032638.5 / P23769) Structural Variant Ranking, Enhancer Architecture & Regulatory Impact Hub (GRCh38/hg38, v1.0.0)
+genomesFile genomes.txt
+email drscirak@googlemail.com
+descriptionUrl description.html

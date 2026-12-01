@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this GATA2 UCSC Track Hub or interactive web application, please cite the dataset and manuscript."
+title: "GATA2 Variant Ranking, Structural Biophysics, and Tissue-Specific Enhancer Architecture: GRCh38 UCSC Track Hub and Interactive Web Atlas"
+version: "1.0.0"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24715173"
+url: "https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/"
+repository-code: "https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026"
+license: "CC-BY-4.0"
+authors:
+  - family-names: "Cirak"
+    given-names: "Sebahattin"
+    orcid: "https://orcid.org/0009-0001-1011-2618"
+    affiliation: "Division of Pediatric Neurology, Metabolic Medicine and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center; German Center for Child and Adolescent Health (DZKJ), partner site Ulm, Ulm, Germany"

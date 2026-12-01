@@ -1,0 +1,67 @@
+track GATA2_Domains_and_Enhancers
+bigDataUrl GATA2_Domains_and_Enhancers_GRCh38.bb
+shortLabel GATA2 Domains/Enh
+longLabel GATA2 Functional Domains (ZF1, ZF2, C-Tail/NLS, Cys4 Zn Ligands) & Multi-Organ Enhancers (-110 kb G2DHE, +9.5 kb Intron 4, PROX1 -11 kb)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 1
+html GATA2_TrackHub_Doc
+
+track GATA2_Clinical_Registry_N68
+bigDataUrl GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb
+shortLabel GATA2 N=68 Registry
+longLabel GATA2 68-Variant Clinical & gnomAD Reference Registry (Crimson: Germline ZF2/C-Tail, Dark Red: Null/PTV, Orange: Somatic AML, Purple: Enhancer/Splice, Teal: gnomAD)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 2
+html GATA2_TrackHub_Doc
+
+track GATA2_WithinDomain_Benchmark_N59
+bigDataUrl GATA2_WithinDomain_Benchmark_GRCh38.bb
+shortLabel GATA2 ZF1-CTail Val
+longLabel Kotmayer 2025 Disjoint Within-Domain Missense Validation (19 Patient Variants in Red/Amber vs. 40 Rare gnomAD Controls in Teal)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 3
+html GATA2_TrackHub_Doc
+
+track GATA2_AlphaGenome_AVI_Phred
+bigDataUrl GATA2_AlphaGenome_1452_AVI_Phred.bw
+shortLabel AlphaGenome AVI
+longLabel AlphaGenome Variant Impact (AVI Phred, 0-52) across 1,452 SNVs in Intron 4 (+9.5 kb), Exon 4 (ZF1), Exon 5 (ZF2) & Exon 6 (C-Tail/NLS)
+type bigWig 0.0 52.0
+color 147,51,234
+visibility full
+autoScale on
+maxHeightPixels 100:48:16
+priority 4
+html GATA2_TrackHub_Doc
+
+track GATA2_AlphaMissense_Mean
+bigDataUrl GATA2_AlphaMissense_Mean_Score.bw
+shortLabel AlphaMissense Mean
+longLabel Residue-Level Mean DeepMind AlphaMissense Pathogenicity Score (0.0-1.0) across GATA2 Coding Exons (NM_032638.5)
+type bigWig 0.0 1.0
+color 220,38,38
+visibility full
+autoScale off
+viewLimits 0.0:1.0
+maxHeightPixels 100:48:16
+priority 5
+html GATA2_TrackHub_Doc
+
+track GATA2_3D_Structural_Proximity
+bigDataUrl GATA2_3D_Structural_Proximity.bw
+shortLabel 3D DNA/Zn Prox
+longLabel Structural Proximity to DNA Duplex or Cys4 Zinc Pocket (1 / (1 + min_dist/5 A), 0.0-1.0) from 4HCA/4HC7 Templates
+type bigWig 0.0 1.0
+color 13,148,136
+visibility full
+autoScale off
+viewLimits 0.0:1.0
+maxHeightPixels 100:48:16
+priority 6
+html GATA2_TrackHub_Doc

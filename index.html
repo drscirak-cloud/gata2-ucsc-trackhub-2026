@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>GATA2 Variant Ranking, Structural Biophysics &amp; Enhancer Atlas (GRCh38)</title>
+  <meta name="description" content="Interactive atlas of 9,120 GATA2 missense substitutions, 1,452 AlphaGenome regulatory and coding hotspot SNVs, explicit-Zn 3D structural complexes, and GRCh38 UCSC Track Hub.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EG2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="webapp/styles.css">
+  <script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
+  <script src="webapp/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-pill">GRCh38 / hg38 · NM_032638.5 · UniProt P23769</span>
+        <h1>GATA2 Variant Ranking &amp; Enhancer Architecture Atlas</h1>
+        <p class="subtitle">
+          Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency.
+          Sebahattin Cirak, MD (Ulm University Medical Center &amp; DZKJ partner site Ulm).
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">
+          Open in UCSC Browser
+        </a>
+        <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715173">
+          Zenodo Archive
+        </a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Cycle color theme">
+          Theme: Auto
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Study metrics summary">
+      <article class="kpi-card">
+        <span class="kpi-label">Computational Missense Atlas</span>
+        <strong class="kpi-value">9,120</strong>
+        <span class="kpi-note">480 codons &times; 19 substitutions (2,953 hg38 SNV-accessible)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Bone Marrow Progenitor Share</span>
+        <strong class="kpi-value">56.9% / 69.4%</strong>
+        <span class="kpi-note">GSE135194 MDS vs. HD donor-level PU.1 (18-gene / 11-gene; P = 0.016)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Within-ZF Independent Ranking</span>
+        <strong class="kpi-value">AUC 0.903</strong>
+        <span class="kpi-note">Kotmayer 2025 (15 P/LP vs. 40 rare gnomAD controls; P = 4.6 &times; 10<sup>-6</sup>)</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">AlphaGenome Regulatory &amp; Hotspot Scan</span>
+        <strong class="kpi-value">1,452 SNVs</strong>
+        <span class="kpi-note">Intron 4 (+9.5 kb, peak AVI 33.55), Exon 4 (ZF1), Exon 5 (ZF2), Exon 6</span>
+      </article>
+    </section>
+
+    <div class="tabs-shell">
+      <div class="tablist" focusgroup="tablist nomemory" aria-label="GATA2 atlas views">
+        <button type="button" id="tab-atlas" class="tab-btn" aria-selected="true" focusgroupstart>
+          Variant Lookup &amp; PS3 Router (9,120)
+        </button>
+        <button type="button" id="tab-enhancers" class="tab-btn" aria-selected="false">
+          Enhancers &amp; AlphaGenome (1,452 SNVs)
+        </button>
+        <button type="button" id="tab-structure" class="tab-btn" aria-selected="false">
+          3D Structure Viewer (4HCA / 4HC7)
+        </button>
+        <button type="button" id="tab-ucsc" class="tab-btn" aria-selected="false">
+          UCSC Track Hub &amp; Citation
+        </button>
+      </div>
+
+      <!-- TAB 1: 9,120 Missense Atlas & PS3 Functional Assay Router -->
+      <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas">
+        <div class="panel-inner">
+          <div class="controls-bar">
+            <label class="field field-grow">
+              <span>Search variant, residue, or HGVS</span>
+              <input type="search" id="atlas-search" placeholder="e.g. R398W, p.Thr354Met, 361, C373R, ZF2" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Domain</span>
+              <select id="atlas-domain">
+                <option value="ALL">All domains (480 aa)</option>
+                <option value="ZF2">ZF2 (aa 349-388)</option>
+                <option value="Basic C-Tail / NLS">Basic C-Tail / NLS (aa 389-404)</option>
+                <option value="ZF1">ZF1 (aa 293-322)</option>
+                <option value="Linker">Inter-Finger Linker (aa 323-348)</option>
+                <option value="N-TAD IDR">N-TAD IDR (aa 1-159)</option>
+                <option value="Central IDR">Central IDR (aa 160-292)</option>
+                <option value="C-Terminal IDR">C-Terminal IDR (aa 405-480)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Subset</span>
+              <select id="atlas-subset">
+                <option value="ALL">All substitutions</option>
+                <option value="SNV">hg38 SNV-accessible (2,953)</option>
+                <option value="GNOMAD">Observed in gnomAD v4.1</option>
+                <option value="AM_LP">AlphaMissense Likely Pathogenic</option>
+                <option value="DNA_CLOSE">Near DNA or Zn (&le; 5.0 &Aring;)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Display limit</span>
+              <select id="atlas-limit">
+                <option value="60" selected>Top 60 rows</option>
+                <option value="150">Top 150 rows</option>
+                <option value="300">Top 300 rows</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="preset-row" aria-label="Canonical clinical variant shortcuts">
+            <span class="preset-label">Quick inspect:</span>
+            <button type="button" class="chip" data-preset="R398W">p.Arg398Trp</button>
+            <button type="button" class="chip" data-preset="T354M">p.Thr354Met</button>
+            <button type="button" class="chip" data-preset="R396W">p.Arg396Trp</button>
+            <button type="button" class="chip" data-preset="R361P">p.Arg361Pro</button>
+            <button type="button" class="chip" data-preset="C373R">p.Cys373Arg</button>
+            <button type="button" class="chip" data-preset="L321F">p.Leu321Phe (ZF1 AML)</button>
+            <button type="button" class="chip" data-preset="L359V">p.Leu359Val</button>
+            <button type="button" class="chip" data-preset="">Reset</button>
+          </div>
+
+          <div id="variant-detail-card" class="detail-card" hidden></div>
+
+          <div class="table-meta">
+            <span id="atlas-count">Loading 9,120 substitutions...</span>
+            <span class="meta-hint">Click any row to inspect structural metrics, OpenMM energetics, UCSC locus, and PS3 assay guidance.</span>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="atlas-caption" class="table-wrapper">
+            <table id="atlas-table" class="data-table">
+              <caption id="atlas-caption">GATA2 9,120 Computational Missense Substitution Atlas (click column headers to sort)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      Variant <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      Residue <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      Domain <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      AlphaMissense <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      DNA Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      Zn Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                      gnomAD AC <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col">Recommended PS3 Functional Assay</th>
+                </tr>
+              </thead>
+              <tbody id="atlas-tbody">
+                <tr>
+                  <th scope="row">p.Arg398Trp (R398W)</th>
+                  <td data-value="398">398</td>
+                  <td>Basic C-Tail / NLS</td>
+                  <td data-value="0.9999">0.9999 (LP)</td>
+                  <td data-value="2.89">2.89</td>
+                  <td data-value="17.71">17.71</td>
+                  <td data-value="0">0</td>
+                  <td>Palindromic / PROX1 -11 kb DNA Binding + Nuclear Localization</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="atlas-sort-status" class="sr-only" role="status"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Tissue-Specific Enhancers, AlphaGenome 1,452 SNVs & Registry -->
+      <div role="tabpanel" id="panel-enhancers" aria-labelledby="tab-enhancers" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Tissue-Specific Enhancer Architecture (GATA2 &amp; PROX1)</h2>
+          <p class="section-intro">
+            Predicted chromatin accessibility (DNase) and allelic impact separate myeloid-restricted distal control (-110 kb G2DHE),
+            shared hematopoietic-endothelial autoregulation (+9.5 kb Intron 4), and lymphatic valve induction (<em>PROX1</em> -11 kb).
+          </p>
+          <div id="enhancer-cards" class="enhancer-grid"></div>
+
+          <h2 class="mt-lg">AlphaGenome Saturation Scan (1,452 SNVs across Four GATA2 Windows)</h2>
+          <div class="controls-bar">
+            <label class="field field-grow">
+              <span>Search GRCh38 variant or modality</span>
+              <input type="search" id="snv-search" placeholder="e.g. 128483314, 128483288, Splicing, Cactus" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>Genomic window</span>
+              <select id="snv-window">
+                <option value="ALL">All 4 windows (1,452 SNVs)</option>
+                <option value="Intron4_Enhancer_9p5kb">Intron 4 (+9.5 kb Enhancer, n=273)</option>
+                <option value="Exon4_ZF1">Exon 4 (ZF1, n=483)</option>
+                <option value="Exon5_ZF2">Exon 5 (ZF2, n=408)</option>
+                <option value="Exon6_CTail_NLS">Exon 6 (Basic C-Tail / NLS, n=288)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>AVI threshold</span>
+              <select id="snv-avi">
+                <option value="0">All AVI scores</option>
+                <option value="20" selected>High impact (AVI Phred &ge; 20)</option>
+                <option value="30">Peak impact (AVI Phred &ge; 30)</option>
+              </select>
+            </label>
+          </div>
+          <div class="table-meta">
+            <span id="snv-count">Loading 1,452 SNVs...</span>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="snv-caption" class="table-wrapper">
+            <table id="snv-table" class="data-table">
+              <caption id="snv-caption">AlphaGenome Variant Impact (AVI Phred) across GATA2 Coding and +9.5 kb Intronic Windows</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      GRCh38 Variant <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      Window <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      Position (chr3) <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      AVI Phred <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      Leading Modality <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                      Feature Importance <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="snv-tbody">
+                <tr>
+                  <th scope="row">chr3:128483314:T&gt;C</th>
+                  <td>Intron4_Enhancer_9p5kb</td>
+                  <td data-value="128483314">128,483,314</td>
+                  <td data-value="33.55">33.55</td>
+                  <td>Cactus</td>
+                  <td data-value="0.582">0.582</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="snv-sort-status" class="sr-only" role="status"></div>
+
+          <h2 class="mt-lg">Bone Marrow Progenitor Remodeling (GSE135194 Donor-Level Decomposition)</h2>
+          <p class="section-intro">
+            Across 8 patients with GATA2 deficiency and established MDS compared with 4 healthy donors (34,390 CD34+ cells),
+            shifted progenitor lineage composition accounts for 56.9% of the 18-gene PU.1 score difference and 69.4% after excluding
+            7 overlapping lineage markers.
+          </p>
+          <div id="kitagawa-box"></div>
+
+          <h2 class="mt-lg">Sequence-Verified 68-Variant Clinical &amp; gnomAD Registry</h2>
+          <div class="controls-bar">
+            <label class="field field-grow">
+              <span>Filter registry (HGVS, ClinVar, subgroup)</span>
+              <input type="search" id="reg-search" placeholder="e.g. R398W, c.1017+572C>T, Somatic, Null, gnomAD" autocomplete="off">
+            </label>
+          </div>
+          <div tabindex="0" role="region" aria-labelledby="reg-caption" class="table-wrapper">
+            <table id="reg-table" class="data-table">
+              <caption id="reg-caption">68-Variant Clinical and Population Control Registry (Table S1)</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      Case ID <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      HGVS c. / p. <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      Group <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="text">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      ClinVar <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      AlphaMissense <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col" data-type="number">
+                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                      LOCO-CV Score <span class="sort-icon" aria-hidden="true"></span>
+                    </button>
+                  </th>
+                  <th scope="col">UCSC Locus</th>
+                </tr>
+              </thead>
+              <tbody id="reg-tbody"></tbody>
+            </table>
+          </div>
+          <div id="reg-sort-status" class="sr-only" role="status"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Interactive 3D Structure Viewer (4HCA / 4HC7 Explicit-Zn) -->
+      <div role="tabpanel" id="panel-structure" aria-labelledby="tab-structure" hidden="until-found">
+        <div class="panel-inner">
+          <h2>Interactive 3D Structural Complexes (Explicit Zn(CYM)<sub>4</sub><sup>2-</sup> &amp; Neutral Controls)</h2>
+          <p class="section-intro">
+            Inspect minimized human GATA2 zinc-finger DNA complexes derived from palindromic <code>PDB 4HCA</code> (aa 291-400)
+            and single-site <code>PDB 4HC7</code> (aa 291-397; ends prior to Arg398). Protein backbone is colored by domain
+            (ZF1 amber, Linker violet, ZF2 crimson, Basic C-Tail rose), DNA duplex in slate-blue, Zn<sup>2+</sup> ions as teal spheres,
+            and the selected site in bright gold sticks.
+          </p>
+
+          <div class="viewer-layout">
+            <div class="viewer-stage-wrap">
+              <div class="viewer-toolbar">
+                <label class="field field-grow">
+                  <span>Select Minimized Complex</span>
+                  <select id="pdb-select">
+                    <option value="GATA2_4HCA_ExplicitZn_R398W.pdb|398|R398W">4HCA Palindromic DNA + Explicit Zn: p.Arg398Trp (Minor-Groove Base-Contact Loss)</option>
+                    <option value="GATA2_4HCA_ExplicitZn_WT.pdb|398|WT_4HCA">4HCA Palindromic DNA + Explicit Zn: Wild-Type (aa 291-400)</option>
+                    <option value="GATA2_4HCA_ExplicitZn_T354M.pdb|354|T354M">4HCA Palindromic DNA + Explicit Zn: p.Thr354Met (ZF2 Hypomorphic Beta-Packing)</option>
+                    <option value="GATA2_4HCA_ExplicitZn_R396W.pdb|396|R396W">4HCA Palindromic DNA + Explicit Zn: p.Arg396Trp (Emberger DNA-Core Collapse)</option>
+                    <option value="GATA2_4HCA_ExplicitZn_R361P.pdb|361|R361P">4HCA Palindromic DNA + Explicit Zn: p.Arg361Pro (Emberger ZF2 Helix Break)</option>
+                    <option value="GATA2_4HCA_ExplicitZn_L321F.pdb|321|L321F">4HCA Palindromic DNA + Explicit Zn: p.Leu321Phe (Somatic AML ZF1 Driver)</option>
+                    <option value="GATA2_4HC7_ExplicitZn_WT.pdb|396|WT_4HC7">4HC7 Single-Site DNA + Explicit Zn: Wild-Type (aa 291-397)</option>
+                    <option value="GATA2_4HC7_ExplicitZn_R396W.pdb|396|R396W_4HC7">4HC7 Single-Site DNA + Explicit Zn: p.Arg396Trp (+33.28 kcal/mol)</option>
+                    <option value="GATA2_DNA_C373R.pdb|373|C373R">4HCA Neutral Cys-SH: p.Cys373Arg (Direct Cys4 Zn-Ligand Unfolding)</option>
+                  </select>
+                </label>
+                <div class="toolbar-btns">
+                  <button type="button" id="btn-zoom-site" class="btn btn-secondary">Zoom to Site</button>
+                  <button type="button" id="btn-reset-view" class="btn btn-ghost">Reset View</button>
+                  <a id="btn-download-pdb" class="btn btn-ghost" download href="webapp/pdb/GATA2_4HCA_ExplicitZn_R398W.pdb">Download PDB</a>
+                </div>
+              </div>
+              <div id="mol-viewer" class="mol-canvas" role="img" aria-label="Interactive 3D molecular viewer of GATA2 zinc-finger DNA complex"></div>
+              <div id="mol-status" class="mol-status">Open this tab to initialize the 3D molecular complex.</div>
+            </div>
+
+            <aside id="structure-metrics" class="metrics-sidebar"></aside>
+          </div>
+
+          <h2 class="mt-lg">OpenMM Energetics, Local DNA Contacts &amp; Emberger Lymphedema Matrix (Table S3 / S8D)</h2>
+          <div tabindex="0" role="region" aria-labelledby="energ-caption" class="table-wrapper">
+            <table id="energ-table" class="data-table">
+              <caption id="energ-caption">Minimized Complex Energetics (Cys-SH vs. Hybrid Zn(CYM)4) and Emberger Lymphedema Status</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Variant</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Cys-SH &Delta;&Delta;E (4HCA / 4HC7)</th>
+                  <th scope="col">Explicit Zn &Delta;&Delta;E (4HCA / 4HC7)</th>
+                  <th scope="col">DNA Contacts (&lt;4.0 &Aring;)</th>
+                  <th scope="col">Emberger Lymphedema Status</th>
+                </tr>
+              </thead>
+              <tbody id="energ-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: UCSC Track Hub & Reproducibility -->
+      <div role="tabpanel" id="panel-ucsc" aria-labelledby="tab-ucsc" hidden="until-found">
+        <div class="panel-inner">
+          <h2>GRCh38 / hg38 UCSC Genome Browser Track Hub</h2>
+          <p class="section-intro">
+            Load all six binary tracks directly in the UCSC Genome Browser via one-click locus links or paste the Hub URL into
+            <em>My Data &rarr; Track Hubs &rarr; Connected Hubs</em>.
+          </p>
+
+          <div class="hub-url-box">
+            <label for="hub-url-input" class="hub-url-label">UCSC Track Hub URL (<code>hg38</code>)</label>
+            <div class="hub-url-row">
+              <input id="hub-url-input" type="text" readonly value="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt">
+              <button type="button" id="copy-hub-btn" class="btn btn-primary">Copy Hub URL</button>
+            </div>
+            <span id="copy-feedback" class="copy-feedback" role="status"></span>
+          </div>
+
+          <div class="locus-grid">
+            <article class="locus-card">
+              <h3>GATA2 Coding Exons &amp; +9.5 kb Intron 4 Enhancer</h3>
+              <p><code>chr3:128,480,500-128,488,000</code> (MANE Select <code>NM_032638.5</code> minus strand). Displays ZF1/ZF2 domains, Cys4 ligands, N=68 registry, Kotmayer validation, AlphaGenome AVI, AlphaMissense, and 3D proximity.</p>
+              <a class="btn btn-primary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">Open GATA2 Locus in UCSC</a>
+            </article>
+            <article class="locus-card">
+              <h3>Exon 5-6 Hotspot (ZF2 &amp; Basic C-Tail / NLS)</h3>
+              <p><code>chr3:128,481,200-128,482,000</code>. Zoomed view of <code>p.Thr354Met</code>, <code>p.Arg361Pro</code>, <code>p.Cys373Arg</code>, <code>p.Arg396Trp</code>, and <code>p.Arg398Trp</code>.</p>
+              <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128481200-128482000">Zoom to ZF2 / C-Tail</a>
+            </article>
+            <article class="locus-card">
+              <h3>Distal -110 kb G2DHE Myeloid Enhancer</h3>
+              <p><code>chr3:128,603,400-128,604,500</code>. Human ortholog of murine -77 kb enhancer containing tandem <code>TGATAGATAG</code> and composite E-box motifs (CD34+ DNase 18.6 vs. LEC 0.31).</p>
+              <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128603400-128604500">Open -110 kb G2DHE</a>
+            </article>
+            <article class="locus-card">
+              <h3>PROX1 -11 kb Lymphatic Valve Enhancer</h3>
+              <p><code>chr1:213,977,000-213,978,500</code>. Lymphatic endothelial-specific single <code>AGATAA</code> motif (LEC DNase 41.5 vs. CD34+ 0.21; peak AVI 23.12) linked to Emberger lymphedema.</p>
+              <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr1:213977000-213978500">Open PROX1 -11 kb</a>
+            </article>
+          </div>
+
+          <h2 class="mt-lg">Archive, Code &amp; Citation</h2>
+          <div class="detail-card">
+            <p><strong>Author:</strong> Sebahattin Cirak, MD (<a target="_blank" rel="noopener" href="https://orcid.org/0009-0001-1011-2618">ORCID 0009-0001-1011-2618</a>)</p>
+            <p><strong>Affiliations:</strong> Division of Pediatric Neurology, Metabolic Medicine and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center; German Center for Child and Adolescent Health (DZKJ), partner site Ulm, Ulm, Germany.</p>
+            <p><strong>Zenodo Permanent Dataset &amp; Scripts:</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715173">https://doi.org/10.5281/zenodo.24715173</a> (54 SHA-256 verified files including all Python scripts, 76 PDB / 14 mmCIF structures, 27 PyMOL sessions, and 24-sheet Excel workbook).</p>
+            <p><strong>GitHub Repository (Track Hub &amp; Web Atlas):</strong> <a target="_blank" rel="noopener" href="https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026">https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026</a></p>
+            <p><strong>License:</strong> Creative Commons Attribution 4.0 International (CC BY 4.0).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GATA2 Variant Ranking &amp; Enhancer Architecture Atlas (v1.0.0) &middot; GRCh38/hg38 &middot; MANE Select <code>NM_032638.5</code> &middot; CC BY 4.0</p>
+    </div>
+  </footer>
+</body>
+</html>

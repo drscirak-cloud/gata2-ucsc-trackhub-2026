@@ -1,0 +1,31 @@
+{
+  "title": "GATA2 Variant Ranking, Structural Biophysics, and Tissue-Specific Enhancer Architecture: GRCh38 UCSC Track Hub and Interactive Web Atlas",
+  "description": "Companion GRCh38/hg38 UCSC Genome Browser Track Hub and static interactive web application for GATA2 deficiency (MANE Select NM_032638.5 / ENST00000341105.7, UniProt P23769). Covers 9,120 missense substitutions, 1,452 AlphaGenome regulatory and coding hotspot SNVs, 68 clinical/gnomAD reference variants, 59 independent within-domain validation alleles, explicit-Zn OpenMM structural models (4HCA/4HC7), and multi-organ GATA2 (-110 kb, +9.5 kb) and PROX1 (-11 kb) enhancers.",
+  "upload_type": "software",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Cirak, Sebahattin",
+      "affiliation": "Ulm University Medical Center; German Center for Child and Adolescent Health (DZKJ), partner site Ulm",
+      "orcid": "0009-0001-1011-2618"
+    }
+  ],
+  "keywords": [
+    "GATA2 deficiency",
+    "UCSC Track Hub",
+    "GRCh38",
+    "myelodysplastic syndrome",
+    "Emberger syndrome",
+    "PROX1 enhancer",
+    "AlphaMissense",
+    "AlphaGenome",
+    "variant interpretation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24715173",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}

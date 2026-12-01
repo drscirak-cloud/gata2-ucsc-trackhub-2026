@@ -1,0 +1,465 @@
+{
+  "energetics": [
+    {
+      "Variant (HGVS)": "T354M (p.Thr354Met)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+17.21 / +1.98",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+6.55 / +2.00",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+37.30 / +8.47 (+21.57 / -7.20)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "0\u21920 / 0\u21920"
+    },
+    {
+      "Variant (HGVS)": "T354P (p.Thr354Pro)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+15.08 / +2.30",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+2.02 / +0.77",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+60.46 / +19.87 (+35.98 / -6.36)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "0\u21920 / 0\u21920"
+    },
+    {
+      "Variant (HGVS)": "R361P (p.Arg361Pro)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+31.00 / +21.68",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+24.20 / +20.82",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+101.31 / +56.86 (+94.50 / +50.82)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "18\u21923 / 18\u21923"
+    },
+    {
+      "Variant (HGVS)": "R362Q (p.Arg362Gln)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+28.29 / +11.13",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+3.63 / +6.74",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+37.12 / +37.12 (+31.24 / +31.24)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "10\u219211 / 11\u219211"
+    },
+    {
+      "Variant (HGVS)": "L359V (p.Leu359Val)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+21.24 / +5.61",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+2.78 / +3.86",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+15.05 / +27.01 (+2.17 / +12.94)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "4\u21924 / 5\u21921"
+    },
+    {
+      "Variant (HGVS)": "C370F (p.Cys370Phe)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+4.86 / +3.15",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "Direct Cys4 Zn-ligand substitution",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-25.60 / -41.55 (-30.10 / -42.94)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "0\u21920 / \u2013"
+    },
+    {
+      "Variant (HGVS)": "A372T (p.Ala372Thr)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+15.84 / +4.20",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "-5.11 / +3.58",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-20.21 / +17.91 (-45.93 / -7.26)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "5\u21928 / 5\u219210"
+    },
+    {
+      "Variant (HGVS)": "C373R (p.Cys373Arg)",
+      "Domain": "ZF2",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+8.72 / N/A",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "Direct Cys4 Zn-ligand substitution",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-14.09 / -13.25 (+3.99 / +5.69)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "0\u21920 / \u2013"
+    },
+    {
+      "Variant (HGVS)": "R396Q (p.Arg396Gln)",
+      "Domain": "Basic C-Tail / NLS",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+35.86 / +20.46",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+9.69 / +18.80",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+23.78 / +23.78 (+0.96 / +0.96)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "49\u219229 / 48\u219231"
+    },
+    {
+      "Variant (HGVS)": "R396W (p.Arg396Trp)",
+      "Domain": "Basic C-Tail / NLS",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+24.22 / +12.39",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+13.86 / +33.28",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+230.76 / +29.12 (+228.73 / +25.29)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "49\u219241 / 48\u219242"
+    },
+    {
+      "Variant (HGVS)": "R398W (p.Arg398Trp)",
+      "Domain": "Basic C-Tail / NLS",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+25.78 / N/A",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+5.52 / N/A",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "N/A",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+137.99 / +22.65 (+123.11 / +8.39)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "9\u21921 / 9\u21928"
+    },
+    {
+      "Variant (HGVS)": "R307W (p.Arg307Trp)",
+      "Domain": "ZF1",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+27.64 / +2.39",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+9.08 / +3.91",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "+3.71 / +4.75",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+22.58 / +22.58 (+23.83 / +23.83)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "13\u21926 / 14\u21923"
+    },
+    {
+      "Variant (HGVS)": "A318T (p.Ala318Thr)",
+      "Domain": "ZF1",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+19.04 / +2.37",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "+3.64 / +0.81",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "-6.45 / -5.62",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+18.19 / +18.19 (+8.22 / +8.22)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "6\u21928 / 6\u219210"
+    },
+    {
+      "Variant (HGVS)": "G320D (p.Gly320Asp)",
+      "Domain": "ZF1",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+21.13 / +2.92",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "-2.24 / +1.19",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "+6.78 / +8.13",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+16.27 / +16.27 (+3.03 / +3.03)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "0\u21920 / 0\u21920"
+    },
+    {
+      "Variant (HGVS)": "L321F (p.Leu321Phe)",
+      "Domain": "ZF1",
+      "Cys-SH \u0394\u0394E 4HCA / 4HC7": "+17.54 / +3.99",
+      "Hybrid Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7": "-5.29 / +0.62",
+      "1Y0J \u0394\u0394E (Restr./Unrestr.)": "-1.18 / -2.90",
+      "\u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+14.26 / +14.26 (-10.20 / -10.20)",
+      "Local DNA contacts (<4.0 \u00c5) Cys-SH / explicit Zn": "5\u219210 / 5\u219221"
+    }
+  ],
+  "emberger": [
+    {
+      "Variant": "p.C373R",
+      "Biophysical_Class": "Route 2: Germline ZF2 Zn-core unfolding",
+      "Structural_Mechanism": "Cys373 -> Arg (Zn2+ thiolate loss)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "",
+      "DNA_Contacts_lt4A_WT_to_Mut": "0->0",
+      "Delta_ZF2_Core_SASA_A2": "-14.09",
+      "Homan2021_N_Individuals": "1",
+      "Emberger_Lymphedema_Status": "Yes (Emberger index)",
+      "SingleWGATAR_Threshold_Interpretation": "Complete ZF2 unfolding / LOF (missed by static DNA energy)"
+    },
+    {
+      "Variant": "p.T354P",
+      "Biophysical_Class": "Route 2: Germline ZF2 beta-strand Pro unfolding",
+      "Structural_Mechanism": "Thr354 -> Pro (beta-strand break, +60.5 A2 SASA)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "0.77",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "2.02",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "1.25",
+      "DNA_Contacts_lt4A_WT_to_Mut": "0->0",
+      "Delta_ZF2_Core_SASA_A2": "60.46",
+      "Homan2021_N_Individuals": "2",
+      "Emberger_Lymphedema_Status": "Yes (M/A, ID, L, HA; n=2)",
+      "SingleWGATAR_Threshold_Interpretation": "Low static DNA ddE (+0.77), acts via folding/stability loss"
+    },
+    {
+      "Variant": "p.R396W",
+      "Biophysical_Class": "Route 1: Germline ZF2 DNA-core collapse",
+      "Structural_Mechanism": "Arg396 -> Trp (major-groove collapse)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "33.28",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "13.86",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-19.42",
+      "DNA_Contacts_lt4A_WT_to_Mut": "48->42",
+      "Delta_ZF2_Core_SASA_A2": "230.76",
+      "Homan2021_N_Individuals": "12",
+      "Emberger_Lymphedema_Status": "Yes (L, M/A, ID)",
+      "SingleWGATAR_Threshold_Interpretation": "Severe single-WGATAR collapse (+33.3 kcal/mol)"
+    },
+    {
+      "Variant": "p.R361P",
+      "Biophysical_Class": "Route 1: Germline ZF2 DNA-core collapse",
+      "Structural_Mechanism": "Arg361 -> Pro (recognition helix/G12)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "20.82",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "24.2",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "3.38",
+      "DNA_Contacts_lt4A_WT_to_Mut": "18->3",
+      "Delta_ZF2_Core_SASA_A2": "101.31",
+      "Homan2021_N_Individuals": "1",
+      "Emberger_Lymphedema_Status": "Yes (Emberger archetype; R361L/C/G L; R361H n=8 no L)",
+      "SingleWGATAR_Threshold_Interpretation": "Severe single-WGATAR collapse (-83% DNA contacts)"
+    },
+    {
+      "Variant": "p.R396Q",
+      "Biophysical_Class": "Route 1: Germline ZF2 DNA-core collapse",
+      "Structural_Mechanism": "Arg396 -> Gln (base contact loss 19->7)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "18.8",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "9.69",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-9.11",
+      "DNA_Contacts_lt4A_WT_to_Mut": "48->31",
+      "Delta_ZF2_Core_SASA_A2": "23.78",
+      "Homan2021_N_Individuals": "24",
+      "Emberger_Lymphedema_Status": "Yes (L, M/A, ID; Kazenwadel 2015; R396L n=3 no L)",
+      "SingleWGATAR_Threshold_Interpretation": "Severe single-WGATAR collapse (+18.8 kcal/mol); WP1 control"
+    },
+    {
+      "Variant": "p.R362Q",
+      "Biophysical_Class": "Germline ZF2 DNA-backbone",
+      "Structural_Mechanism": "Arg362 -> Gln (R362P has L; R362Q milder)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "6.74",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "3.63",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-3.11",
+      "DNA_Contacts_lt4A_WT_to_Mut": "11->11",
+      "Delta_ZF2_Core_SASA_A2": "37.12",
+      "Homan2021_N_Individuals": "2",
+      "Emberger_Lymphedema_Status": "R362P: Yes (n=2); R362Q: MDS/ID",
+      "SingleWGATAR_Threshold_Interpretation": "Moderate single-WGATAR perturbation"
+    },
+    {
+      "Variant": "p.R398W",
+      "Biophysical_Class": "Germline C-tail minor groove",
+      "Structural_Mechanism": "Arg398 -> Trp (dT10:O2 H-bond lost)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "5.52",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "",
+      "DNA_Contacts_lt4A_WT_to_Mut": "9->8",
+      "Delta_ZF2_Core_SASA_A2": "137.99",
+      "Homan2021_N_Individuals": "22",
+      "Emberger_Lymphedema_Status": "Occasional L; predominant M/A, ID, CMML",
+      "SingleWGATAR_Threshold_Interpretation": "Moderate C-tail defect (4HC7 terminates <398)"
+    },
+    {
+      "Variant": "p.T354M",
+      "Biophysical_Class": "Germline ZF2 hypomorphic beta-packing",
+      "Structural_Mechanism": "Thr354 -> Met (indirect beta-sheet)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "2.0",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "6.55",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "4.55",
+      "DNA_Contacts_lt4A_WT_to_Mut": "0->0",
+      "Delta_ZF2_Core_SASA_A2": "37.3",
+      "Homan2021_N_Individuals": "53",
+      "Emberger_Lymphedema_Status": "0/52 classical limb L in Homan text (1 vulvar L; n=53 Table 1)",
+      "SingleWGATAR_Threshold_Interpretation": "Preserves single-WGATAR (+2.00) vs tandem (+6.55)"
+    },
+    {
+      "Variant": "p.A372T",
+      "Biophysical_Class": "Germline ZF2 local backbone steric",
+      "Structural_Mechanism": "Ala372 -> Thr (dT8 backbone packing)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "3.58",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "-5.11",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-8.69",
+      "DNA_Contacts_lt4A_WT_to_Mut": "5->10",
+      "Delta_ZF2_Core_SASA_A2": "-20.21",
+      "Homan2021_N_Individuals": "6",
+      "Emberger_Lymphedema_Status": "Yes (L, M/A, ID; small-n exception)",
+      "SingleWGATAR_Threshold_Interpretation": "Local backbone shift (+3.58 single; -5.11 tandem)"
+    },
+    {
+      "Variant": "p.L359V",
+      "Biophysical_Class": "Somatic/CML-BC ZF2 (rare germline)",
+      "Structural_Mechanism": "Leu359 -> Val (hydrophobic pocket)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "3.86",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "2.78",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-1.08",
+      "DNA_Contacts_lt4A_WT_to_Mut": "5->1",
+      "Delta_ZF2_Core_SASA_A2": "15.05",
+      "Homan2021_N_Individuals": "1",
+      "Emberger_Lymphedema_Status": "Rare germline L (1 case) / somatic CML",
+      "SingleWGATAR_Threshold_Interpretation": "Context-dependent (+3.86 single)"
+    },
+    {
+      "Variant": "p.L321F",
+      "Biophysical_Class": "Somatic AML-exclusive ZF1",
+      "Structural_Mechanism": "Leu321 -> Phe (ZF1 hydrophobic gain)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "0.62",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "-5.29",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-5.91",
+      "DNA_Contacts_lt4A_WT_to_Mut": "5->21",
+      "Delta_ZF2_Core_SASA_A2": "14.26",
+      "Homan2021_N_Individuals": "0",
+      "Emberger_Lymphedema_Status": "No (strictly somatic AML, 0 germline)",
+      "SingleWGATAR_Threshold_Interpretation": "Zero single-WGATAR loss (+0.62); tandem gain (-5.29)"
+    },
+    {
+      "Variant": "p.A318T",
+      "Biophysical_Class": "Somatic AML-exclusive ZF1",
+      "Structural_Mechanism": "Ala318 -> Thr (ZF1)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "0.81",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "3.64",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "2.83",
+      "DNA_Contacts_lt4A_WT_to_Mut": "6->10",
+      "Delta_ZF2_Core_SASA_A2": "18.19",
+      "Homan2021_N_Individuals": "0",
+      "Emberger_Lymphedema_Status": "No (strictly somatic AML, 0 germline)",
+      "SingleWGATAR_Threshold_Interpretation": "Zero single-WGATAR loss (+0.81)"
+    },
+    {
+      "Variant": "p.G320D",
+      "Biophysical_Class": "Somatic AML-exclusive ZF1",
+      "Structural_Mechanism": "Gly320 -> Asp (ZF1)",
+      "ExplicitZn_4HC7_SingleWGATAR_ddE_kcal_mol": "1.19",
+      "ExplicitZn_4HCA_Tandem_ddE_kcal_mol": "-2.24",
+      "Context_Shift_4HCA_minus_4HC7_kcal_mol": "-3.43",
+      "DNA_Contacts_lt4A_WT_to_Mut": "0->0",
+      "Delta_ZF2_Core_SASA_A2": "16.27",
+      "Homan2021_N_Individuals": "0",
+      "Emberger_Lymphedema_Status": "No (strictly somatic AML, 0 germline)",
+      "SingleWGATAR_Threshold_Interpretation": "Zero single-WGATAR loss (+1.19)"
+    }
+  ],
+  "enhancers": [
+    {
+      "Element_Name": "GATA2 -110 kb G2DHE (murine -77 kb ortholog)",
+      "Target_Gene": "GATA2",
+      "GRCh38_Motif_Coords": "chr3:128603815-128603824 (tandem) & chr3:128604058-128604063 (TGATAA-Ebox)",
+      "Motif_Topology": "Direct tandem WGATAR repeat (TGATAGATAG) + composite TGATAA-CACCTG E-box",
+      "Core_30bp_Sequence_PlusStrand": "GGAGCAGGGCCCTGATAAGCACCACCTGAC / TGATAGATAG",
+      "Peak_AVI_Phred": "25.85",
+      "DNASE_CD34_CMP": "18.63",
+      "DNASE_Lymphatic_EC": "0.31",
+      "DNASE_Vascular_HUVEC": "0.42",
+      "DNASE_K562": "4.53",
+      "DNASE_Kidney": "1.4",
+      "DNASE_Neural_Progenitor": "0.28",
+      "Lineage_Specificity": "Strictly hematopoietic/myeloid (60.7x CD34+ vs LEC; 66.3x vs Neural)",
+      "WP1_Biophysical_Role": "Composite myeloid dual-ZF / E-box topology (myeloid & alveolar macrophage axis)"
+    },
+    {
+      "Element_Name": "GATA2 +9.5 kb Intron 4 Enhancer",
+      "Target_Gene": "GATA2",
+      "GRCh38_Motif_Coords": "chr3:128483311-128483316 (TTATCT / AGATAA) + chr3:128483288 (c.1017+572C>T ETS)",
+      "Motif_Topology": "Single WGATAR autoregulatory motif + composite E-box (c.1017+532) and ETS (c.1017+572)",
+      "Core_30bp_Sequence_PlusStrand": "Single AGATAA (minus strand) + flanking E-box/ETS composite",
+      "Peak_AVI_Phred": "33.55",
+      "DNASE_CD34_CMP": "42.25",
+      "DNASE_Lymphatic_EC": "32.25",
+      "DNASE_Vascular_HUVEC": "21.0",
+      "DNASE_K562": "14.0",
+      "DNASE_Kidney": "1.98",
+      "DNASE_Neural_Progenitor": "1.64",
+      "Lineage_Specificity": "Bipotential hemato-endothelial (CD34+, LEC, HUVEC open; Neural & Kidney closed)",
+      "WP1_Biophysical_Role": "Single-WGATAR autoregulatory DNA probe; clinical c.1017+572C>T is hypomorphic"
+    },
+    {
+      "Element_Name": "GATA2 Promoter (TSS)",
+      "Target_Gene": "GATA2",
+      "GRCh38_Motif_Coords": "chr3:128492800-128493600 (TSS 128493201, minus strand)",
+      "Motif_Topology": "Pan-lineage core promoter; coding/splicing alleles (e.g. c.351C>G) hit all expressing organs",
+      "Core_30bp_Sequence_PlusStrand": "Canonical promoter / Exon 3 c.351C>G (chr3:128486247:G>C)",
+      "Peak_AVI_Phred": "24.72",
+      "DNASE_CD34_CMP": "8.0",
+      "DNASE_Lymphatic_EC": "4.34",
+      "DNASE_Vascular_HUVEC": "2.38",
+      "DNASE_K562": "6.0",
+      "DNASE_Kidney": "3.14",
+      "DNASE_Neural_Progenitor": "4.41",
+      "Lineage_Specificity": "Pan-organ active across all 6 lineages (coding/RNA-null alleles show zero organ sparing)",
+      "WP1_Biophysical_Role": "Reference pan-tissue dosage-loss control (Null / Exon 3 c.351C>G)"
+    },
+    {
+      "Element_Name": "PROX1 -11 kb (-10.4 kb) Lymphatic Valve Enhancer (Kazenwadel 2015 / 2023)",
+      "Target_Gene": "PROX1",
+      "GRCh38_Motif_Coords": "chr1:213977562-213977567 (AGATAA) within chr1:213977500-213978000 LEC peak",
+      "Motif_Topology": "Single WGATAR (AGATAA) flanked 4 bp upstream by CAGCTG E-box + downstream NFAT/ETS & AP-1",
+      "Core_30bp_Sequence_PlusStrand": "CCCAGCTGCCCCAGATAAGAGGTGGCCCGT",
+      "Peak_AVI_Phred": "23.12",
+      "DNASE_CD34_CMP": "",
+      "DNASE_Lymphatic_EC": "3.53",
+      "DNASE_Vascular_HUVEC": "",
+      "DNASE_K562": "0.34",
+      "DNASE_Kidney": "",
+      "DNASE_Neural_Progenitor": "",
+      "Lineage_Specificity": "Lymphatic-endothelial selective (9.1x-12.1x LEC vs K562; SNV DNASE -0.921 LEC, -0.995 HUVEC)",
+      "WP1_Biophysical_Role": "Proposed 4th WP1 DNA duplex: tests Emberger (R361P/R396Q) vs lymphatic-sparing (T354M) binding"
+    }
+  ],
+  "kitagawa": [
+    {
+      "Panel": "18-gene panel",
+      "Total difference": "\u22120.3434",
+      "Composition component (95% CI)": "\u22120.1954 (\u22120.3065 to \u22120.0677)",
+      "Share": "43.1%",
+      "Within-lineage component (95% CI)": "\u22120.1480 (\u22120.2720 to \u22120.0525)"
+    },
+    {
+      "Panel": "11-gene subset",
+      "Total difference": "\u22120.1919",
+      "Composition component (95% CI)": "\u22120.1332 (\u22120.2106 to \u22120.0474)",
+      "Share": "30.6%",
+      "Within-lineage component (95% CI)": "\u22120.0587 (\u22120.1452 to 0.0136)"
+    },
+    {
+      "Panel": "SPI1 alone",
+      "Total difference": "\u22120.2594",
+      "Composition component (95% CI)": "\u22120.1777 (\u22120.2789 to \u22120.0594)",
+      "Share": "31.5%",
+      "Within-lineage component (95% CI)": "\u22120.0818 (\u22120.2171 to 0.0256)"
+    }
+  ],
+  "donor_pu1": [
+    {
+      "Compartment": "All CD34+",
+      "Panel": "18 genes",
+      "Scale": "Log",
+      "Change, % (95% CI)": "\u221251.61 (\u221268.23 to \u221227.81)",
+      "P value": "0.01616",
+      "Adjusted q": "0.06465"
+    },
+    {
+      "Compartment": "All CD34+",
+      "Panel": "18 genes",
+      "Scale": "Linear",
+      "Change, % (95% CI)": "\u221268.02 (\u221285.55 to \u221236.78)",
+      "P value": "0.02828",
+      "Adjusted q": "0.11313"
+    },
+    {
+      "Compartment": "All CD34+",
+      "Panel": "11 genes",
+      "Scale": "Log",
+      "Change, % (95% CI)": "\u221245.78 (\u221264.35 to \u221219.43)",
+      "P value": "0.02828",
+      "Adjusted q": "\u2013"
+    },
+    {
+      "Compartment": "All CD34+",
+      "Panel": "11 genes",
+      "Scale": "Linear",
+      "Change, % (95% CI)": "\u221254.75 (\u221275.87 to \u221221.87)",
+      "P value": "0.04848",
+      "Adjusted q": "\u2013"
+    },
+    {
+      "Compartment": "HSC/MPP",
+      "Panel": "18 genes",
+      "Scale": "Log",
+      "Change, % (95% CI)": "\u221210.21 (\u221224.63 to 8.45)",
+      "P value": "0.36768",
+      "Adjusted q": "\u2013"
+    },
+    {
+      "Compartment": "HSC/MPP",
+      "Panel": "18 genes",
+      "Scale": "Linear",
+      "Change, % (95% CI)": "\u22129.53 (\u221231.19 to 22.72)",
+      "P value": "0.68283",
+      "Adjusted q": "\u2013"
+    },
+    {
+      "Compartment": "HSC/MPP",
+      "Panel": "11 genes",
+      "Scale": "Log",
+      "Change, % (95% CI)": "+0.59 (\u221215.42 to 21.43)",
+      "P value": "0.93333",
+      "Adjusted q": "\u2013"
+    },
+    {
+      "Compartment": "HSC/MPP",
+      "Panel": "11 genes",
+      "Scale": "Linear",
+      "Change, % (95% CI)": "+2.75 (\u221218.24 to 30.15)",
+      "P value": "0.93333",
+      "Adjusted q": "\u2013"
+    }
+  ]
+}

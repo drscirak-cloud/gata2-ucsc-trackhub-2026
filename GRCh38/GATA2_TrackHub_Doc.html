@@ -1,0 +1,28 @@
+<h2>Description</h2>
+<p>
+  This track hub provides GRCh38/hg38 genomic annotations from the study
+  <em>Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency</em>
+  (Sebahattin Cirak, MD; Ulm University Medical Center and German Center for Child and Adolescent Health, partner site Ulm;
+  Zenodo DOI <a href="https://doi.org/10.5281/zenodo.24715173" target="_blank">10.5281/zenodo.24715173</a>).
+  All coding annotations map to MANE Select transcript <code>NM_032638.5</code> (<code>ENST00000341105.7</code>, UniProt <code>P23769</code>, GRCh38 minus strand).
+</p>
+
+<h2>Display Conventions and Configuration</h2>
+<ul>
+  <li><strong>GATA2 Domains &amp; Enhancers (bigBed 9):</strong> Functional domains are clipped strictly to coding exons (grey: N-TAD/Central/C-terminal IDRs; amber: ZF1 aa 293-322; violet: inter-finger linker aa 323-348; crimson: ZF2 aa 349-388; rose: basic C-tail/NLS aa 389-404; teal: eight Cys4 zinc-coordinating residues). Non-coding enhancers include the myeloid-restricted distal -110 kb G2DHE (blue, <code>chr3:128,603,815-128,604,063</code>), the pan-hematopoietic/endothelial +9.5 kb Intron 4 enhancer (purple, <code>chr3:128,483,270-128,483,360</code>), the TSS promoter (indigo), and the lymphatic valve <em>PROX1</em> -11 kb enhancer (teal, <code>chr1:213,977,500-213,978,000</code>).</li>
+  <li><strong>GATA2 N=68 Registry (bigBed 9):</strong> Crimson = germline ZF2/C-tail/linker pathogenic; dark red = germline null/PTV; orange = somatic AML ZF1/ZF2 driver; purple = +9.5 kb enhancer, splice, or synonymous RNA-loss; amber = N-TAD VUS; teal = gnomAD population control.</li>
+  <li><strong>Within-Domain Benchmark (bigBed 9):</strong> Disjoint Kotmayer 2025 patient missense variants (red: ACMG P/LP; amber: VUS) compared with 40 rare gnomAD v4.1 in-domain controls (teal).</li>
+  <li><strong>AlphaGenome AVI Phred (bigWig):</strong> Nucleotide-level maximum AlphaGenome Variant Impact score across 1,452 SNVs spanning Intron 4 (+9.5 kb), Exon 4, Exon 5, and Exon 6.</li>
+  <li><strong>AlphaMissense Mean &amp; 3D Structural Proximity (bigWig):</strong> Codon-level mean DeepMind AlphaMissense score (0.0-1.0) and inverse 3D distance to DNA or Cys4 zinc ions (<code>1 / (1 + min_dist / 5 A)</code>).</li>
+</ul>
+
+<h2>Methods and Companion Web Explorer</h2>
+<p>
+  Interactive variant lookup across all 9,120 GATA2 missense substitutions, PS3 functional assay routing, and 3D structural models (explicit <code>Zn(CYM)4</code> complexes based on PDB <code>4HCA</code> and <code>4HC7</code>) are hosted at
+  <a href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/" target="_blank">https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/</a>.
+  Full scripts, minimized structures, and primary tables are archived at
+  <a href="https://doi.org/10.5281/zenodo.24715173" target="_blank">https://doi.org/10.5281/zenodo.24715173</a>.
+</p>
+
+<h2>Contact</h2>
+<p>Sebahattin Cirak, MD (ORCID: 0009-0001-1011-2618), Ulm University Medical Center, Ulm, Germany.</p>
