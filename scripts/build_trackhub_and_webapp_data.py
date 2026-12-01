@@ -31,9 +31,7 @@ REPO = ROOT / "gata2-ucsc-trackhub-2026"
 GRCH38_DIR = REPO / "GRCh38"
 WEB_DATA_DIR = REPO / "webapp" / "data"
 WEB_PDB_DIR = REPO / "webapp" / "pdb"
-CHROM_SIZES_PATH = Path(
-    "/Users/sebinho1/.gemini/antigravity/brain/73dabd2f-5fc5-4bfd-82d8-a98efabaae1c/scratch/ucsc_bin/hg38.chrom.sizes"
-)
+CHROM_SIZES_PATH = Path(__file__).resolve().parent / "hg38.chrom.sizes"
 
 # Verified 1-based closed GRCh38 CDS exon intervals on minus strand (5' -> 3')
 # MANE Select ENST00000341105.7 / NM_032638.5 (1,443 bp CDS = 480 aa + stop)
