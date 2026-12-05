@@ -15,7 +15,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
   - Distal `-110 kb` G2DHE myeloid enhancer: [Open in UCSC (`chr3:128,603,400-128,604,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128603400-128604500)
   - 3' Neuronal HCFP1 silencer cluster (`cRE1–cRE3` & 7 clinical `cRE2` SNVs): [Open in UCSC (`chr3:128,456,500-128,469,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128456500-128469500)
   - *PROX1* `-11 kb` lymphatic valve enhancer: [Open in UCSC (`chr1:213,977,000-213,978,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr1:213977000-213978500)
-- **Complete Reproducibility Archive (Scripts, Structures, Tables, Figures):** [Zenodo DOI 10.5281/zenodo.24715173](https://doi.org/10.5281/zenodo.24715173)
+- **Complete Reproducibility Archive (Scripts, Structures, Tables, Figures):** [Zenodo DOI 10.5281/zenodo.24715172](https://doi.org/10.5281/zenodo.24715172)
 
 ## Repository Contents
 
