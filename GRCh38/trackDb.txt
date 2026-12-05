@@ -1,7 +1,7 @@
 track GATA2_Domains_and_Enhancers
 bigDataUrl GATA2_Domains_and_Enhancers_GRCh38.bb
 shortLabel GATA2 Domains/Enh
-longLabel GATA2 Functional Domains (ZF1, ZF2, C-Tail/NLS, Cys4 Zn Ligands) & Multi-Organ Enhancers (-110 kb G2DHE, +9.5 kb Intron 4, PROX1 -11 kb)
+longLabel GATA2 Functional Domains (ZF1, ZF2, C-Tail/NLS, Cys4 Zn Ligands) & Bidirectional Cis-Regulatory Elements (-110 kb G2DHE, +9.5 kb Intron 4, 3' cRE1-cRE3 HCFP1, PROX1 -11 kb)
 type bigBed 9
 itemRgb on
 visibility pack
@@ -64,4 +64,14 @@ autoScale off
 viewLimits 0.0:1.0
 maxHeightPixels 100:48:16
 priority 6
+html GATA2_TrackHub_Doc
+
+track GATA2_HCFP1_cRE2_Silencer_SNVs
+bigDataUrl GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb
+shortLabel HCFP1 cRE2 SNVs
+longLabel Clinical HCFP1 3' cRE2 NR2F1 Silencer Variants (7 SNVs, Tenney et al. 2023; Crimson: Cluster A Full Penetrance, Amber: Cluster B Reduced Penetrance)
+type bigBed 9
+itemRgb on
+visibility pack
+priority 7
 html GATA2_TrackHub_Doc

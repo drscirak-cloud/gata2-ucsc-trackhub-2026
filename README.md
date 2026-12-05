@@ -2,9 +2,9 @@
 
 Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive web application for:
 
-> **Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency**  
-> Sebahattin Cirak, MD ([ORCID 0009-0001-1011-2618](https://orcid.org/0009-0001-1011-2618))  
-> Ulm University Medical Center & German Center for Child and Adolescent Health (DZKJ), partner site Ulm
+> **Structural, Regulatory, and Progenitor Determinants of Phenotypic Diversity in GATA2 Deficiency**  
+> Sebahattin Cirak ([ORCID 0009-0001-1011-2618](https://orcid.org/0009-0001-1011-2618))  
+> Division of Pediatric Neurology, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center & German Center for Child and Adolescent Health (DZKJ), partner site Ulm
 
 ## Live Resources
 
@@ -13,6 +13,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 - **Direct UCSC Genome Browser Views:**
   - *GATA2* coding exons & Intron 4 (`+9.5 kb`) enhancer: [Open in UCSC (`chr3:128,480,500-128,488,000`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128480500-128488000)
   - Distal `-110 kb` G2DHE myeloid enhancer: [Open in UCSC (`chr3:128,603,400-128,604,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128603400-128604500)
+  - 3' Neuronal HCFP1 silencer cluster (`cRE1–cRE3` & 7 clinical `cRE2` SNVs): [Open in UCSC (`chr3:128,456,500-128,469,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128456500-128469500)
   - *PROX1* `-11 kb` lymphatic valve enhancer: [Open in UCSC (`chr1:213,977,000-213,978,500`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr1:213977000-213978500)
 - **Complete Reproducibility Archive (Scripts, Structures, Tables, Figures):** [Zenodo DOI 10.5281/zenodo.24715173](https://doi.org/10.5281/zenodo.24715173)
 
@@ -22,7 +23,8 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 | :--- | :--- |
 | `hub.txt`, `genomes.txt`, `description.html` | UCSC Genome Browser Track Hub manifest (`hg38`) |
 | `GRCh38/trackDb.txt`, `GRCh38/GATA2_TrackHub_Doc.html` | Track configuration and documentation |
-| `GRCh38/GATA2_Domains_and_Enhancers_GRCh38.bb` | Exon-clipped GATA2 domains (`NM_032638.5`), Cys4 Zn ligands, `-110 kb`, `+9.5 kb`, Promoter, and *PROX1* `-11 kb` enhancers (`bigBed 9`) |
+| `GRCh38/GATA2_Domains_and_Enhancers_GRCh38.bb` | Exon-clipped GATA2 domains (`NM_032638.5`), Cys4 Zn ligands (incl. verified Cys316), `-110 kb`, `+9.5 kb`, Promoter, 3' `cRE1–cRE3` HCFP1 elements, and *PROX1* `-11 kb` (`bigBed 9`) |
+| `GRCh38/GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb` | Seven clinical 3' `cRE2` NR2F1 silencer variants causing HCFP1 (Cluster A full vs. Cluster B reduced penetrance; Tenney et al., 2023, `bigBed 9`) |
 | `GRCh38/GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb` | Sequence-verified 68-variant clinical and gnomAD registry (`bigBed 9`) |
 | `GRCh38/GATA2_WithinDomain_Benchmark_GRCh38.bb` | Disjoint Kotmayer 2025 within-domain validation (19 patient vs. 40 rare gnomAD controls, `bigBed 9`) |
 | `GRCh38/GATA2_AlphaGenome_1452_AVI_Phred.bw` | Nucleotide-level maximum AlphaGenome AVI Phred across 1,452 SNVs (`bigWig`) |

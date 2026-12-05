@@ -216,7 +216,7 @@ def write_bigwig(
 
 def route_ps3_assay(resnum: int, domain: str, min_dna: float, min_zn: float) -> Tuple[str, str]:
     """Deterministic functional assay recommendation grounded in structural findings."""
-    cys4_zf1 = {295, 298, 319, 322}
+    cys4_zf1 = {295, 298, 316, 319}
     cys4_zf2 = {349, 352, 370, 373}
     if resnum in cys4_zf1 or resnum in cys4_zf2 or min_zn <= 2.6:
         return (
@@ -283,13 +283,13 @@ def main() -> None:
             seg_name = label if len(ivs) == 1 else f"{label}_part{idx}"
             domain_bed.append(("chr3", s0, e0, seg_name, score, "-", s0, e0, rgb))
 
-    # Add key Cys4 zinc-coordinating codons
-    for c_aa, finger in [(295, "ZF1"), (298, "ZF1"), (319, "ZF1"), (322, "ZF1"), (349, "ZF2"), (352, "ZF2"), (370, "ZF2"), (373, "ZF2")]:
+    # Add verified Cys4 zinc-coordinating codons (ZF1: 295,298,316,319; ZF2: 349,352,370,373)
+    for c_aa, finger in [(295, "ZF1"), (298, "ZF1"), (316, "ZF1"), (319, "ZF1"), (349, "ZF2"), (352, "ZF2"), (370, "ZF2"), (373, "ZF2")]:
         bases = codon_to_bases[c_aa]
         s0, e0 = min(bases) - 1, max(bases)
         domain_bed.append(("chr3", s0, e0, f"Cys{c_aa}_{finger}_ZnLigand", 1000, "-", s0, e0, "15,118,110"))
 
-    # Add verified GATA2 & PROX1 regulatory enhancers & core motifs (Table_S8B)
+    # Add verified GATA2 (-110 kb, TSS, +9.5 kb, 3' cRE1-cRE3 HCFP1) & PROX1 (-11 kb) regulatory elements
     enhancer_recs = [
         ("chr3", 128603814, 128604063, "GATA2_-110kb_G2DHE_Myeloid_Enhancer", 950, ".", 128603814, 128604063, "37,99,235"),
         ("chr3", 128603814, 128603824, "G2DHE_Tandem_WGATAR_TGATAGATAG", 1000, "+", 128603814, 128603824, "29,78,216"),
@@ -298,12 +298,35 @@ def main() -> None:
         ("chr3", 128483269, 128483360, "GATA2_+9.5kb_Intron4_Enhancer_Window", 1000, "-", 128483287, 128483348, "147,51,234"),
         ("chr3", 128483310, 128483316, "GATA2_+9.5kb_Core_AGATAA_Motif", 1000, "-", 128483310, 128483316, "126,34,206"),
         ("chr3", 128483287, 128483293, "GATA2_+9.5kb_ETS_Motif_c1017+572", 1000, "-", 128483287, 128483293, "126,34,206"),
+        ("chr3", 128468246, 128468777, "GATA2_3p_cRE3_HCFP1_Neuronal_Enhancer", 900, "-", 128468246, 128468777, "109,40,217"),
+        ("chr3", 128459314, 128459554, "GATA2_3p_cRE2_HCFP1_NR2F1_Silencer", 1000, "-", 128459416, 128459455, "185,28,28"),
+        ("chr3", 128457173, 128457553, "GATA2_3p_cRE1_Dual_Neuronal_Myeloid_Enhancer", 900, "-", 128457173, 128457553, "109,40,217"),
         ("chr1", 213977499, 213978000, "PROX1_-11kb_Lymphatic_Valve_Enhancer", 1000, "+", 213977561, 213977567, "13,148,136"),
         ("chr1", 213977561, 213977567, "PROX1_-11kb_Single_AGATAA_Core", 1000, "+", 213977561, 213977567, "15,118,110"),
     ]
     domain_bed.extend(enhancer_recs)
     n_dom = write_bigbed(GRCH38_DIR / "GATA2_Domains_and_Enhancers_GRCh38.bb", chrom_sizes, domain_bed)
     print(f"Wrote GATA2_Domains_and_Enhancers_GRCh38.bb: {n_dom} intervals")
+
+    # Track 7 (v2.0.0): Clinical HCFP1 3' cRE2 NR2F1 Silencer SNVs (7 variants, Tenney et al. 2023)
+    hcfp_csv = ROOT / "03_BCJ_Submission_Package_v3_FINAL/04_Main_and_Supplementary_Tables_CSV/Table_S8E.csv"
+    hcfp_bed: List[Tuple[str, int, int, str, int, str, int, int, str]] = []
+    hcfp_web: List[dict] = []
+    with hcfp_csv.open("r", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            ch, pos_s, alleles = r["GRCh38_Variant"].split(":")
+            pos1 = int(pos_s)
+            is_a = "Cluster_A" in r["Cluster"]
+            rgb = "185,28,28" if is_a else "217,119,6"
+            avi = float(r["AVI_Phred"])
+            sc = int(round(min(1000.0, avi * 40.0)))
+            lbl = f"HCFP1_{r['Family']}_{r['Cluster']}_{alleles}|AVI={avi:.1f}"
+            hcfp_bed.append((ch, pos1 - 1, pos1, lbl, sc, "-", pos1 - 1, pos1, rgb))
+            hcfp_web.append(dict(r))
+    n_hcfp = write_bigbed(GRCH38_DIR / "GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb", chrom_sizes, hcfp_bed)
+    print(f"Wrote GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb: {n_hcfp} intervals")
+    with (WEB_DATA_DIR / "hcfp1_7snvs.json").open("w", encoding="utf-8") as fh:
+        json.dump(hcfp_web, fh, indent=2)
 
     # =========================================================================
     # 2. Track 2: GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb (N=68 Registry)
@@ -627,7 +650,19 @@ def main() -> None:
     ]
     for rel_src, dst_name in pdb_sources:
         shutil.copy2(STRUCT_DIR / rel_src, WEB_PDB_DIR / dst_name)
-    print(f"Copied {len(pdb_sources)} lightweight PDB structures to webapp/pdb/")
+    # Copy newly modeled v3 explicit-Zn clinical PDBs (R361L, R361H, R361C, T354K, R398Q)
+    v3_pdb_dir = ROOT / "03_BCJ_Submission_Package_v3_FINAL/models_v3_explicit_zn"
+    v3_pdbs = sorted(v3_pdb_dir.glob("GATA2_4HCA_ExplicitZn_*.pdb"))
+    for vp in v3_pdbs:
+        shutil.copy2(vp, WEB_PDB_DIR / vp.name)
+    print(f"Copied {len(pdb_sources) + len(v3_pdbs)} lightweight PDB structures to webapp/pdb/")
+
+    # Export v3 functional benchmark JSON for webapp transparency
+    fn_csv = ROOT / "03_BCJ_Submission_Package_v3_FINAL/results_v3/v3_noncircular_functional_benchmark_variants.csv"
+    with fn_csv.open("r", encoding="utf-8") as fh:
+        fn_rows = list(csv.DictReader(fh))
+    with (WEB_DATA_DIR / "functional_benchmark_19.json").open("w", encoding="utf-8") as fh:
+        json.dump(fn_rows, fh, indent=2)
 
     # =========================================================================
     # 9. Read-back verification of ALL binary .bb and .bw tracks
@@ -637,6 +672,7 @@ def main() -> None:
         ("GATA2_Domains_and_Enhancers_GRCh38.bb", n_dom),
         ("GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb", n_reg),
         ("GATA2_WithinDomain_Benchmark_GRCh38.bb", n_wd),
+        ("GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb", n_hcfp),
     ]:
         with pybigtools.open(str(GRCH38_DIR / bb_name), "r") as rdr:
             total = 0
