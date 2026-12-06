@@ -2,7 +2,7 @@
 
 Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive web application for:
 
-> **Structural, Regulatory, and Progenitor Determinants of Phenotypic Diversity in GATA2 Deficiency**  
+> **Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture**  
 > Sebahattin Cirak ([ORCID 0009-0001-1011-2618](https://orcid.org/0009-0001-1011-2618))  
 > Division of Pediatric Neurology, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center & German Center for Child and Adolescent Health (DZKJ), partner site Ulm
 
@@ -26,12 +26,21 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 | `GRCh38/GATA2_Domains_and_Enhancers_GRCh38.bb` | Exon-clipped GATA2 domains (`NM_032638.5`), Cys4 Zn ligands (incl. verified Cys316), `-110 kb`, `+9.5 kb`, Promoter, 3' `cRE1–cRE3` HCFP1 elements, and *PROX1* `-11 kb` (`bigBed 9`) |
 | `GRCh38/GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb` | Seven clinical 3' `cRE2` NR2F1 silencer variants causing HCFP1 (Cluster A full vs. Cluster B reduced penetrance; Tenney et al., 2023, `bigBed 9`) |
 | `GRCh38/GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb` | Sequence-verified 68-variant clinical and gnomAD registry (`bigBed 9`) |
-| `GRCh38/GATA2_WithinDomain_Benchmark_GRCh38.bb` | Disjoint Kotmayer 2025 within-domain validation (19 patient vs. 40 rare gnomAD controls, `bigBed 9`) |
+| `GRCh38/GATA2_WithinDomain_Benchmark_GRCh38.bb` | Disjoint Kotmayer 2025 within-domain validation (15 red P/LP & 4 amber VUS vs. 40 rare gnomAD controls [39 modeled excl. N402S]; NIH Hsu 2026 18 vs. 38 in Table S9B, `bigBed 9`) |
 | `GRCh38/GATA2_AlphaGenome_1452_AVI_Phred.bw` | Nucleotide-level maximum AlphaGenome AVI Phred across 1,452 SNVs (`bigWig`) |
 | `GRCh38/GATA2_AlphaMissense_Mean_Score.bw` | Residue-level mean AlphaMissense score across 480 codons (`bigWig`) |
 | `GRCh38/GATA2_3D_Structural_Proximity.bw` | Residue-level 3D proximity to DNA or Cys4 zinc pocket (`bigWig`) |
 | `index.html`, `webapp/` | Static client-side web atlas (9,120 missense lookup, PS3 assay router, 1,452 AlphaGenome SNVs, explicit-Zn 3Dmol.js structure viewer, UCSC deep links) |
 | `scripts/build_trackhub_and_webapp_data.py` | Deterministic builder regenerating all binary tracks and JSON bundles from primary supplementary tables |
+
+## Rebuilding Binary Tracks and Web Data
+
+All seven `GRCh38` binary tracks (`.bb`, `.bw`) and all static `webapp/data/*.json` bundles are committed in ready-to-use form. Rebuilding them from scratch via `scripts/build_trackhub_and_webapp_data.py` requires the tables, results, and structures from the companion Zenodo archive (`03_BCJ_Submission_Package_v3_FINAL/`) plus four pre-extracted reference snapshot files in `00_Primary_Raw_Data/external_reference_snapshots/`:
+
+- `Table_S1_Variant_Registry_N68.json`
+- `Table_S2A_GATA2_9120_Computational_Substitution_Atlas.csv`
+- `Table_S2D_AlphaGenome_1452_Window_Scan_Full.csv`
+- `Table_S4B_Kotmayer2025_Matched_Within_Domain_Validation.json`
 
 ## Reference Standards & License
 

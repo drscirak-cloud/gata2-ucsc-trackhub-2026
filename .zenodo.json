@@ -1,12 +1,12 @@
 {
-  "title": "Structural, Regulatory, and Progenitor Determinants of Phenotypic Diversity in GATA2 Deficiency: GRCh38 UCSC Track Hub and Interactive Web Atlas",
-  "description": "Companion GRCh38/hg38 UCSC Genome Browser Track Hub (v2.0.0) and static interactive web application for GATA2 deficiency (MANE Select NM_032638.5 / ENST00000341105.7, UniProt P23769). Covers 9,120 missense substitutions, 1,452 AlphaGenome regulatory and coding hotspot SNVs, 68 clinical/gnomAD reference variants, Kotmayer 2025, independent NIH Hsu 2026, and non-circular experimental functional benchmarks, explicit-Zn OpenMM structural models across 18 clinical/somatic alleles (4HCA/4HC7), and bidirectional multi-organ GATA2 (-110 kb, +9.5 kb, 3' cRE1-cRE3 HCFP1 silencer + 7 clinical HCFP1 SNVs) and PROX1 (-11 kb) enhancers.",
+  "title": "Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture: GRCh38 UCSC Track Hub and Interactive Web Atlas",
+  "description": "Companion GRCh38/hg38 UCSC Genome Browser Track Hub (v2.0.0) and static interactive web application for GATA2 deficiency (MANE Select NM_032638.5 / ENST00000341105.7, UniProt P23769). Covers 9,120 missense substitutions, 1,452 AlphaGenome regulatory and coding hotspot SNVs, 68 clinical/gnomAD reference variants, Kotmayer 2025, NIH Hsu 2026 (10/18 shared with Kotmayer), and experimental functional benchmarks, explicit-Zn OpenMM structural models across 18 clinical/somatic alleles (4HCA/4HC7), and bidirectional multi-organ GATA2 (-110 kb, +9.5 kb, 3' cRE1-cRE3 HCFP1 silencer + 7 clinical HCFP1 SNVs) and PROX1 (-11 kb) enhancers.",
   "upload_type": "software",
   "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Cirak, Sebahattin",
-      "affiliation": "Ulm University Medical Center; German Center for Child and Adolescent Health (DZKJ), partner site Ulm",
+      "affiliation": "Division of Pediatric Neurology, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center; German Center for Child and Adolescent Health (DZKJ), partner site Ulm",
       "orcid": "0009-0001-1011-2618"
     }
   ],

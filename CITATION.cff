@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this GATA2 UCSC Track Hub or interactive web application, please cite the dataset and manuscript."
-title: "Structural, Regulatory, and Progenitor Determinants of Phenotypic Diversity in GATA2 Deficiency: GRCh38 UCSC Track Hub and Interactive Web Atlas"
+title: "Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture: GRCh38 UCSC Track Hub and Interactive Web Atlas"
 version: "2.0.0"
-date-released: "2026-12-05"
+date-released: "2026-12-06"
 doi: "10.5281/zenodo.24715172"
 url: "https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/"
 repository-code: "https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026"

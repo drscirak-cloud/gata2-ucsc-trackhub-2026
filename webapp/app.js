@@ -195,16 +195,16 @@
     const [resnum, vid, hgvsP, domain, snv, plddt, dna, zn, d3d, ceff, am, amc, inGn, gnAc, gpos, ps3] = row;
     const card = document.getElementById("variant-detail-card");
     const energ = energeticsByVar.get(vid);
-    const emb = embergerByVar.get(`p.${vid}`);
+    const emb = embergerByVar.get(vid);
 
     let extraHtml = "";
     if (energ || emb) {
       extraHtml = `
         <div class="detail-grid" style="margin-top:0.65rem">
-          ${energ ? `<div class="detail-stat"><span>Explicit Zn(CYM)4 &Delta;&Delta;E (4HCA / 4HC7)</span><strong>${esc(energ["Hybrid Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7"])} kcal/mol</strong></div>` : ""}
-          ${energ ? `<div class="detail-stat"><span>Local DNA Contacts (&lt;4.0 &Aring;)</span><strong>${esc(energ["Local DNA contacts (<4.0 Å) Cys-SH / explicit Zn"])}</strong></div>` : ""}
-          ${emb ? `<div class="detail-stat"><span>Biophysical Mechanism</span><strong>${esc(emb.Biophysical_Class)}</strong></div>` : ""}
-          ${emb ? `<div class="detail-stat"><span>Emberger Lymphedema Status</span><strong>${esc(emb.Emberger_Lymphedema_Status)}</strong></div>` : ""}
+          ${energ ? `<div class="detail-stat"><span>Explicit Zn(CYM)4 &Delta;&Delta;E (4HCA / 4HC7)</span><strong>${esc(energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"])} kcal/mol</strong></div>` : ""}
+          ${energ ? `<div class="detail-stat"><span>4HCA DNA Contacts (&lt;4.0 &Aring;, Explicit Zn / Cys-SH)</span><strong>${esc(energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"])}</strong></div>` : ""}
+          ${emb ? `<div class="detail-stat"><span>Biophysical Charge Class</span><strong>${esc(emb.Variant_and_Charge_Class)}</strong></div>` : ""}
+          ${emb ? `<div class="detail-stat"><span>Clinical Context</span><strong>${esc(emb.Clinical_Context)}</strong></div>` : ""}
         </div>`;
     }
 
@@ -250,7 +250,7 @@
       if (sub === "SNV" && !snv) return false;
       if (sub === "GNOMAD" && !inGn) return false;
       if (sub === "AM_LP" && amc !== "LP") return false;
-      if (sub === "DNA_CLOSE" && Math.min(dna, zn) > 5.0) return false;
+      if (sub === "DNA_CLOSE" && Math.min(dna, zn) > 4.5) return false;
       if (q) {
         const hay = `${vid} ${hgvsP} ${resnum} ${domain}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -296,23 +296,16 @@
    * ====================================================================== */
   function renderEnhancersAndKitagawa() {
     const cardsEl = document.getElementById("enhancer-cards");
-    const lociLinks = {
-      "GATA2 -110 kb G2DHE (murine -77 kb ortholog)": ucscLink("chr3", 128603940, 550),
-      "GATA2 +9.5 kb Intron 4 Enhancer": ucscLink("chr3", 128483314, 150),
-      "GATA2 Promoter (TSS)": ucscLink("chr3", 128493200, 600),
-      "PROX1 -11 kb (-10.4 kb) Lymphatic Valve Enhancer (Kazenwadel 2015 / 2023)": ucscLink("chr1", 213977650, 750),
-    };
-
     cardsEl.innerHTML = summaryData.enhancers
       .map((e) => {
-        const href = lociLinks[e.Element_Name] || ucscLink("chr3", 128483314, 400);
+        const href = e.UCSC_Chrom ? ucscLink(e.UCSC_Chrom, e.UCSC_Pos, e.UCSC_Pad || 500) : ucscLink("chr3", 128483314, 400);
         return `
           <article class="enh-card">
             <span class="tag tag-violet">Peak AVI Phred: ${esc(e.Peak_AVI_Phred)}</span>
             <h3>${esc(e.Element_Name)}</h3>
             <p><strong>Coordinates:</strong> <code>${esc(e.GRCh38_Motif_Coords)}</code></p>
             <p><strong>Motif Grammar:</strong> ${esc(e.Motif_Topology)}</p>
-            <p><strong>Predicted DNase (CD34+ CMP vs. Lymphatic EC):</strong> ${esc(e.DNASE_CD34_CMP)} vs. ${esc(e.DNASE_Lymphatic_EC)}</p>
+            <p><strong>Predicted 1-bp Peak DNase (CD34+ CMP / Dermal LEC / SK-N-SH):</strong> ${esc(e.DNASE_CD34_CMP)} / ${esc(e.DNASE_Lymphatic_EC)} / ${esc(e.DNASE_SK_N_SH)}</p>
             <p><strong>Specificity:</strong> ${esc(e.Lineage_Specificity)}</p>
             <div style="margin-top:auto;padding-top:0.4rem">
               <a class="btn btn-secondary" target="_blank" rel="noopener" href="${href}">Open Locus in UCSC</a>
@@ -322,15 +315,18 @@
       .join("");
 
     const kitBox = document.getElementById("kitagawa-box");
+    const kitFeatured = summaryData.kitagawa.filter(
+      (k) => k.Comparison.includes("PU1_18Gene") || k.Comparison.includes("PU1_Disjoint11")
+    );
     kitBox.innerHTML = `
       <div class="kpi-grid" style="margin-top:0">
-        ${summaryData.kitagawa
+        ${kitFeatured
           .map(
             (k) => `
           <article class="kpi-card">
-            <span class="kpi-label">${esc(k.Panel)}</span>
-            <strong class="kpi-value">${esc(k.Share)}</strong>
-            <span class="kpi-note">Composition: ${esc(k["Composition component (95% CI)"])} | Within-lineage: ${esc(k["Within-lineage component (95% CI)"])}</span>
+            <span class="kpi-label">${esc(k.Comparison)} &middot; ${esc(k.Weighting)}</span>
+            <strong class="kpi-value">${esc(k.Composition_Share_Pct)}% comp / ${esc(k.Within_Lineage_Share_Pct)}% within</strong>
+            <span class="kpi-note">Total &Delta;: ${esc(k.Total_Diff_log1p)} | Comp: ${esc(k.Composition_Term)} ${esc(k.Composition_95CI)} | Within: ${esc(k.Within_Lineage_Term)} ${esc(k.Within_Lineage_95CI)}</span>
           </article>`
           )
           .join("")}
@@ -411,15 +407,15 @@
     const frag = document.createDocumentFragment();
     summaryData.energetics.forEach((e) => {
       const shortKey = e["Variant (HGVS)"].split(" ")[0];
-      const emb = embergerByVar.get(`p.${shortKey}`);
+      const emb = embergerByVar.get(shortKey);
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <th scope="row">${esc(e["Variant (HGVS)"])}</th>
         <td>${esc(e.Domain)}</td>
-        <td>${esc(e["Cys-SH ΔΔE 4HCA / 4HC7"])}</td>
-        <td>${esc(e["Hybrid Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7"])}</td>
-        <td>${esc(e["Local DNA contacts (<4.0 Å) Cys-SH / explicit Zn"])}</td>
-        <td>${esc(emb ? emb.Emberger_Lymphedema_Status : "See Table S8D")}</td>
+        <td>${esc(e["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"])}</td>
+        <td>${esc(e["Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)"])}</td>
+        <td>${esc(e["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"])}</td>
+        <td>${esc(emb ? emb.Clinical_Context : "See Table S8D")}</td>
       `;
       frag.appendChild(tr);
     });
@@ -430,7 +426,7 @@
     const side = document.getElementById("structure-metrics");
     const cleanKey = key.replace("_4HC7", "");
     const energ = energeticsByVar.get(cleanKey);
-    const emb = embergerByVar.get(`p.${cleanKey}`);
+    const emb = embergerByVar.get(cleanKey);
 
     if (key.startsWith("WT")) {
       side.innerHTML = `
@@ -448,11 +444,11 @@
       <h3>${esc(energ ? energ["Variant (HGVS)"] : cleanKey)} (Residue ${resnum})</h3>
       <dl class="metrics-list">
         <div><dt>Domain</dt><dd>${esc(energ ? energ.Domain : "GATA2 Zinc Finger Core")}</dd></div>
-        <div><dt>Explicit Zn(CYM)<sub>4</sub><sup>2-</sup> &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Hybrid Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7"] : "N/A")} kcal/mol</dd></div>
-        <div><dt>Neutral Cys-SH &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Cys-SH ΔΔE 4HCA / 4HC7"] : "N/A")} kcal/mol</dd></div>
-        <div><dt>Local DNA Contacts (&lt;4.0 &Aring;)</dt><dd>${esc(energ ? energ["Local DNA contacts (<4.0 Å) Cys-SH / explicit Zn"] : "N/A")}</dd></div>
-        <div><dt>Emberger Lymphedema Status</dt><dd>${esc(emb ? emb.Emberger_Lymphedema_Status : "See Table S8D")}</dd></div>
-        <div><dt>Mechanistic Class</dt><dd>${esc(emb ? emb.Biophysical_Class : "Direct structural complex")}</dd></div>
+        <div><dt>Explicit Zn(CYM)<sub>4</sub><sup>2-</sup> &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
+        <div><dt>Neutral Cys-SH Control &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
+        <div><dt>4HCA DNA Contacts (&lt;4.0 &Aring;)</dt><dd>${esc(energ ? energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"] : "N/A")}</dd></div>
+        <div><dt>Charge / Mechanism Class</dt><dd>${esc(emb ? emb.Variant_and_Charge_Class : "Direct structural complex")}</dd></div>
+        <div><dt>Clinical Context</dt><dd>${esc(emb ? emb.Clinical_Context : "See Table S8D")}</dd></div>
       </dl>`;
   }
 
@@ -490,8 +486,8 @@
       molViewer.setStyle({ chain: "A", resi: "323-348" }, { cartoon: { color: "#8b5cf6" } });
       molViewer.setStyle({ chain: "A", resi: "349-388" }, { cartoon: { color: "#ef4444" } });
       molViewer.setStyle({ chain: "A", resi: "389-404" }, { cartoon: { color: "#f43f5e" } });
-      // Highlight coordinated Cys4 cysteines and Zn ions
-      molViewer.addStyle({ chain: "A", resi: [295, 298, 319, 322, 349, 352, 370, 373] }, { stick: { color: "#2dd4bf", radius: 0.18 } });
+      // Highlight coordinated Cys4 cysteines (ZF1: 295,298,316,319; ZF2: 349,352,370,373) and Zn ions
+      molViewer.addStyle({ chain: "A", resi: [295, 298, 316, 319, 349, 352, 370, 373] }, { stick: { color: "#2dd4bf", radius: 0.18 } });
       molViewer.setStyle({ resn: "ZN" }, { sphere: { color: "#14b8a6", radius: 0.9 } });
       // Highlight selected variant site in bright gold sticks + label
       molViewer.addStyle({ chain: "A", resi: currentSiteResnum }, { stick: { color: "#facc15", radius: 0.28 } });
@@ -590,7 +586,8 @@
         energeticsByVar.set(key, e);
       });
       summaryData.emberger.forEach((e) => {
-        embergerByVar.set(e.Variant.trim(), e);
+        const sk = (e.Substitution || e.Variant || "").replace(/^p\./, "").trim();
+        if (sk) embergerByVar.set(sk, e);
       });
 
       renderAtlas();

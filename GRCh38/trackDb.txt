@@ -21,7 +21,7 @@ html GATA2_TrackHub_Doc
 track GATA2_WithinDomain_Benchmark_N59
 bigDataUrl GATA2_WithinDomain_Benchmark_GRCh38.bb
 shortLabel GATA2 ZF1-CTail Val
-longLabel Kotmayer 2025 Disjoint Within-Domain Missense Validation (19 Patient Variants in Red/Amber vs. 40 Rare gnomAD Controls in Teal)
+longLabel Kotmayer 2025 Disjoint Within-Domain Missense Validation (15 P/LP in Red, 4 VUS in Amber vs. 40 Rare gnomAD Controls in Teal [39 Modeled])
 type bigBed 9
 itemRgb on
 visibility pack

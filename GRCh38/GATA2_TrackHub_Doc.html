@@ -1,7 +1,7 @@
 <h2>Description</h2>
 <p>
   This track hub provides GRCh38/hg38 genomic annotations from the study
-  <em>Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency</em>
+  <em>Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture</em>
   (Sebahattin Cirak, MD; Ulm University Medical Center and German Center for Child and Adolescent Health, partner site Ulm;
   Zenodo DOI <a href="https://doi.org/10.5281/zenodo.24715172" target="_blank">10.5281/zenodo.24715172</a>).
   All coding annotations map to MANE Select transcript <code>NM_032638.5</code> (<code>ENST00000341105.7</code>, UniProt <code>P23769</code>, GRCh38 minus strand).
@@ -9,11 +9,12 @@
 
 <h2>Display Conventions and Configuration</h2>
 <ul>
-  <li><strong>GATA2 Domains &amp; Enhancers (bigBed 9):</strong> Functional domains are clipped strictly to coding exons (grey: N-TAD/Central/C-terminal IDRs; amber: ZF1 aa 293-322; violet: inter-finger linker aa 323-348; crimson: ZF2 aa 349-388; rose: basic C-tail/NLS aa 389-404; teal: eight Cys4 zinc-coordinating residues). Non-coding enhancers include the myeloid-restricted distal -110 kb G2DHE (blue, <code>chr3:128,603,815-128,604,063</code>), the pan-hematopoietic/endothelial +9.5 kb Intron 4 enhancer (purple, <code>chr3:128,483,270-128,483,360</code>), the TSS promoter (indigo), and the lymphatic valve <em>PROX1</em> -11 kb enhancer (teal, <code>chr1:213,977,500-213,978,000</code>).</li>
-  <li><strong>GATA2 N=68 Registry (bigBed 9):</strong> Crimson = germline ZF2/C-tail/linker pathogenic; dark red = germline null/PTV; orange = somatic AML ZF1/ZF2 driver; purple = +9.5 kb enhancer, splice, or synonymous RNA-loss; amber = N-TAD VUS; teal = gnomAD population control.</li>
-  <li><strong>Within-Domain Benchmark (bigBed 9):</strong> Disjoint Kotmayer 2025 patient missense variants (red: ACMG P/LP; amber: VUS) compared with 40 rare gnomAD v4.1 in-domain controls (teal).</li>
+  <li><strong>GATA2 Domains &amp; Enhancers (bigBed 9):</strong> Functional domains are clipped strictly to coding exons (grey: N-TAD/Central/C-terminal IDRs; amber: ZF1 aa 293-322; violet: inter-finger linker aa 323-348; crimson: ZF2 aa 349-388; rose: basic C-tail/NLS aa 389-404; teal: eight Cys4 zinc-coordinating residues [ZF1: 295, 298, 316, 319; ZF2: 349, 352, 370, 373]). Non-coding elements include the myeloid-enriched distal -110 kb G2DHE (blue, <code>chr3:128,603,815-128,604,063</code>), the shared hemato-endothelial +9.5 kb Intron 4 enhancer (purple, <code>chr3:128,483,270-128,483,360</code>), the TSS promoter (indigo), the 3' neuronal HCFP1 elements <code>cRE1</code>, <code>cRE2</code> NR2F1 silencer (crimson), and <code>cRE3</code> (violet, <code>chr3:128,457,174-128,468,777</code>), and the lymphatic valve <em>PROX1</em> -11 kb enhancer (teal, <code>chr1:213,977,500-213,978,000</code>).</li>
+  <li><strong>GATA2 N=68 Registry (bigBed 9):</strong> Crimson = germline ZF2/C-tail pathogenic &amp; linker in-frame insertion; dark red = germline null/PTV; orange = somatic AML ZF1/ZF2 driver; purple = +9.5 kb enhancer, splice, or synonymous RNA-loss; amber = N-TAD VUS; teal = gnomAD population control.</li>
+  <li><strong>Within-Domain Benchmark (bigBed 9):</strong> Disjoint Kotmayer 2025 patient missense variants (red: 15 ACMG P/LP; amber: 4 VUS) compared with 40 rare gnomAD v4.1 in-domain controls (teal; 39 modeled in 4HCA excluding unmodeled p.Asn402Ser; NIH Hsu 2026 18 vs. 38 [10/18 shared with Kotmayer] in Table S9B).</li>
   <li><strong>AlphaGenome AVI Phred (bigWig):</strong> Nucleotide-level maximum AlphaGenome Variant Impact score across 1,452 SNVs spanning Intron 4 (+9.5 kb), Exon 4, Exon 5, and Exon 6.</li>
   <li><strong>AlphaMissense Mean &amp; 3D Structural Proximity (bigWig):</strong> Codon-level mean DeepMind AlphaMissense score (0.0-1.0) and inverse 3D distance to DNA or Cys4 zinc ions (<code>1 / (1 + min_dist / 5 A)</code>).</li>
+  <li><strong>HCFP1 cRE2 Silencer SNVs (bigBed 9):</strong> Seven clinical 3' <code>cRE2</code> NR2F1 silencer variants causing isolated hereditary congenital facial paresis type 1 (Tenney et al., 2023; crimson: Cluster A full penetrance; amber: Cluster B reduced penetrance).</li>
 </ul>
 
 <h2>Methods and Companion Web Explorer</h2>

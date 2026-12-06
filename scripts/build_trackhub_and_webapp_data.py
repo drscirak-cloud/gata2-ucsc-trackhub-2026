@@ -2,7 +2,7 @@
 """Build GRCh38 UCSC Track Hub binaries and static Web App data bundles for GATA2.
 
 Reads exclusively verified primary data tables and minimized PDB structures from
-01_Journal_Submission_Bundle_FINAL and writes:
+00_Primary_Raw_Data and 03_BCJ_Submission_Package_v3_FINAL and writes:
   1. GRCh38 UCSC Track Hub binary tracks (.bb bigBed 9 with itemRgb; .bw bigWig)
   2. UCSC Hub configuration files (hub.txt, genomes.txt, GRCh38/trackDb.txt)
   3. Compact static JSON datasets and lightweight 3D PDB copies for webapp/
@@ -23,11 +23,13 @@ from typing import Dict, List, Tuple
 
 import pybigtools
 
-ROOT = Path("/Users/sebinho1/Documents/gata2")
-BUNDLE = ROOT / "01_Journal_Submission_Bundle_FINAL"
-DATA_DIR = BUNDLE / "05_Supplementary_Data_Files_S1_to_S8"
-STRUCT_DIR = BUNDLE / "06_Analysis_Code_and_3D_Structures"
-REPO = ROOT / "gata2-ucsc-trackhub-2026"
+ROOT = Path(os.environ.get("GATA2_ROOT", Path(__file__).resolve().parents[2]))
+DATA_DIR = ROOT / "00_Primary_Raw_Data" / "external_reference_snapshots"
+PKG_V3 = ROOT / "03_BCJ_Submission_Package_v3_FINAL"
+STRUCT_DIR = PKG_V3 / "04_Structures_3D"
+V3_CSV_DIR = PKG_V3 / "04_Main_and_Supplementary_Tables_CSV"
+V3_RES_DIR = PKG_V3 / "results_v3"
+REPO = Path(__file__).resolve().parents[1]
 GRCH38_DIR = REPO / "GRCh38"
 WEB_DATA_DIR = REPO / "webapp" / "data"
 WEB_PDB_DIR = REPO / "webapp" / "pdb"
@@ -233,7 +235,7 @@ def route_ps3_assay(resnum: int, domain: str, min_dna: float, min_zn: float) -> 
             "Palindromic / PROX1 -11 kb DNA Binding + Nuclear Localization",
             "Basic C-tail/NLS contacts the DNA minor groove and mediates nuclear import; test full-length GATA2 on palindromic WGATAR and PROX1 -11 kb probes plus subcellular localization.",
         )
-    if "ZF2" in domain and min_dna <= 5.0:
+    if "ZF2" in domain and min_dna <= 4.5:
         return (
             "Paired Single-Site (PROX1 -11 kb) & Tandem WGATAR DNA Binding",
             "ZF2 DNA-interface residue; quantify binding across both single-site lymphatic (PROX1 -11 kb) and tandem hematopoietic WGATAR elements.",
@@ -325,14 +327,21 @@ def main() -> None:
             hcfp_web.append(dict(r))
     n_hcfp = write_bigbed(GRCH38_DIR / "GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb", chrom_sizes, hcfp_bed)
     print(f"Wrote GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb: {n_hcfp} intervals")
-    with (WEB_DATA_DIR / "hcfp1_7snvs.json").open("w", encoding="utf-8") as fh:
-        json.dump(hcfp_web, fh, indent=2)
+    (WEB_DATA_DIR / "hcfp1_7snvs.json").write_text(json.dumps(hcfp_web, indent=2), encoding="utf-8")
 
     # =========================================================================
     # 2. Track 2: GATA2_Clinical_and_gnomAD_Variants_GRCh38.bb (N=68 Registry)
     # =========================================================================
     with (DATA_DIR / "Table_S1_Variant_Registry_N68.json").open("r", encoding="utf-8") as fh:
         s1_json = json.load(fh)
+    # Harmonize REVEL scores with canonical allele-specific GRCh38 dbNSFP 4.8a (T354M=0.914, R396Q=0.948)
+    revel_v3_map: Dict[str, float] = {}
+    revel_v3_path = V3_RES_DIR / "v3_table_s1_dbnsfp_revel_reconciled.json"
+    if revel_v3_path.exists():
+        rv_data = json.loads(revel_v3_path.read_text(encoding="utf-8"))
+        for hgvs_p_key, item in rv_data.items():
+            if isinstance(item, dict) and item.get("dbnsfp_revel") is not None:
+                revel_v3_map[hgvs_p_key] = float(item["dbnsfp_revel"])
 
     reg_bed: List[Tuple[str, int, int, str, int, str, int, int, str]] = []
     reg_web: List[dict] = []
@@ -379,7 +388,7 @@ def main() -> None:
                 "clinvar_class": c.get("clinvar_germline_classification") or "",
                 "primary_source": c.get("primary_source") or "",
                 "cadd": c.get("cadd"),
-                "revel": c.get("revel"),
+                "revel": revel_v3_map.get(c["hgvs_p"], c.get("revel")),
                 "am": c.get("am"),
                 "oof_c_eff": oof_pct,
                 "oof_pred": bool(c.get("loco_cv_evaluation", {}).get("oof_Predicted_Pathogenic")),
@@ -399,17 +408,43 @@ def main() -> None:
     with (DATA_DIR / "Table_S4B_Kotmayer2025_Matched_Within_Domain_Validation.json").open("r", encoding="utf-8") as fh:
         s4b = json.load(fh)
 
+    revel_v4_path = V3_RES_DIR / "v4_dbnsfp48a_revel_allele_specific.json"
+    if not revel_v4_path.exists():
+        raise FileNotFoundError(f"Required allele-specific REVEL cache missing: {revel_v4_path}")
+    rv4_by_pv: Dict[str, List[dict]] = json.loads(revel_v4_path.read_text(encoding="utf-8"))["by_protein_variant"]
+
+    def _allele_revel(entry: dict, start1: int) -> float:
+        vid = str(entry["vid"]).strip()
+        cdna = str(entry["cdna"]).strip()
+        snvs = rv4_by_pv.get(vid)
+        if not snvs:
+            raise ValueError(f"Missing allele-specific dbNSFP 4.8a REVEL entry for {vid} ({cdna})")
+        # Match exact cDNA (hgvsc list) and genomic position
+        exact = [
+            s for s in snvs
+            if s.get("revel") is not None
+            and (cdna in [str(x).strip() for x in s.get("hgvsc", [])] or int(s.get("pos", -1)) == int(start1))
+        ]
+        # Prefer exact cDNA match if multiple SNVs share the genomic base
+        exact_cdna = [s for s in exact if cdna in [str(x).strip() for x in s.get("hgvsc", [])]]
+        hits = exact_cdna if exact_cdna else exact
+        revels = sorted({round(float(s["revel"]), 4) for s in hits})
+        if len(revels) == 1:
+            return revels[0]
+        raise ValueError(f"Ambiguous or unmatched allele-specific REVEL for {vid} ({cdna}, pos={start1}): hits={hits}")
+
     wd_bed: List[Tuple[str, int, int, str, int, str, int, int, str]] = []
     wd_web: List[dict] = []
     for pv in s4b["patient_missense_variants"]:
         if not pv.get("in_zf_ctail_domain") or pv.get("in_bench68"):
             continue
         chrom, s0, e0 = hgvs_c_to_interval_0based(pv["cdna"], cdna_map)
-        is_plp = pv["acmg_class"] in ("Pathogenic", "Likely pathogenic", "P", "LP")
+        is_plp = pv["acmg_class"] in ("Pathogenic", "Likely pathogenic", "P", "LP", "PAT", "LPAT")
         rgb = "220,38,38" if is_plp else "217,119,6"
         sc = int(round((pv.get("alphamissense") or 0.5) * 1000))
         tag = f"Kotmayer2025_{pv['vid']}_{pv['acmg_class'].replace(' ', '_')}"
         wd_bed.append((chrom, s0, e0, tag, sc, "-", s0, e0, rgb))
+        is_mod = 291 <= int(pv["resnum"]) <= 400
         wd_web.append(
             {
                 "cohort": "Kotmayer_2025_Patient",
@@ -417,12 +452,13 @@ def main() -> None:
                 "hgvs_c": pv["cdna"],
                 "hgvs_p": pv["aa"],
                 "resnum": pv["resnum"],
+                "modeled_4hca": is_mod,
                 "acmg_class": pv["acmg_class"],
-                "revel": pv.get("revel"),
+                "revel": _allele_revel(pv, s0 + 1),
                 "cadd": pv.get("cadd"),
                 "am": pv.get("alphamissense"),
                 "d3d": pv.get("gata2_d3d"),
-                "min_dist_A": pv.get("min_dna_or_cys4_dist_A"),
+                "min_dist_A": pv.get("min_dna_or_cys4_dist_A") if is_mod else None,
                 "start1": s0 + 1,
             }
         )
@@ -432,6 +468,7 @@ def main() -> None:
         sc = int(round((gv.get("alphamissense") or 0.1) * 1000))
         tag = f"gnomAD_ZF_Ctrl_{gv['vid']}"
         wd_bed.append((chrom, s0, e0, tag, sc, "-", s0, e0, "13,148,136"))
+        is_mod = 291 <= int(gv["resnum"]) <= 400
         wd_web.append(
             {
                 "cohort": "gnomAD_v4_Within_ZF_Control",
@@ -439,12 +476,13 @@ def main() -> None:
                 "hgvs_c": gv["cdna"],
                 "hgvs_p": gv["aa"],
                 "resnum": gv["resnum"],
+                "modeled_4hca": is_mod,
                 "acmg_class": "Population_Control",
-                "revel": gv.get("revel"),
+                "revel": _allele_revel(gv, s0 + 1),
                 "cadd": gv.get("cadd"),
                 "am": gv.get("alphamissense"),
                 "d3d": gv.get("gata2_d3d"),
-                "min_dist_A": gv.get("min_dna_or_cys4_dist_A"),
+                "min_dist_A": gv.get("min_dna_or_cys4_dist_A") if is_mod else None,
                 "start1": s0 + 1,
             }
         )
@@ -583,46 +621,156 @@ def main() -> None:
     # =========================================================================
     # 7. Write static JSON files for webapp/data/
     # =========================================================================
-    with (WEB_DATA_DIR / "atlas_9120.json").open("w", encoding="utf-8") as fh:
-        json.dump({"cols": atlas_cols, "rows": atlas_rows}, fh, separators=(",", ":"))
+    (WEB_DATA_DIR / "atlas_9120.json").write_text(
+        json.dumps({"cols": atlas_cols, "rows": atlas_rows}, separators=(",", ":")), encoding="utf-8"
+    )
+    (WEB_DATA_DIR / "snv_1452.json").write_text(json.dumps(snv_web, separators=(",", ":")), encoding="utf-8")
+    (WEB_DATA_DIR / "registry_68.json").write_text(json.dumps(reg_web, separators=(",", ":")), encoding="utf-8")
+    (WEB_DATA_DIR / "within_domain_59.json").write_text(json.dumps(wd_web, separators=(",", ":")), encoding="utf-8")
 
-    with (WEB_DATA_DIR / "snv_1452.json").open("w", encoding="utf-8") as fh:
-        json.dump(snv_web, fh, separators=(",", ":"))
-
-    with (WEB_DATA_DIR / "registry_68.json").open("w", encoding="utf-8") as fh:
-        json.dump(reg_web, fh, separators=(",", ":"))
-
-    with (WEB_DATA_DIR / "within_domain_59.json").open("w", encoding="utf-8") as fh:
-        json.dump(wd_web, fh, separators=(",", ":"))
-
-    # Energetics + Emberger + Enhancers + Single-cell summary bundle
+    # Energetics + Clinical Context + Harmonized Multi-Organ Enhancers + Single-Cell v3 Bundle
     energetics_rows = []
-    with (DATA_DIR / "Table_S3_OpenMM_Energetics_Contacts_SASA.csv").open("r", encoding="utf-8") as fh:
+    with (V3_CSV_DIR / "Table_S3.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             energetics_rows.append(dict(r))
 
     emberger_rows = []
-    with (DATA_DIR / "Table_S8D_Biophysical_Missense_Class_vs_Emberger_Lymphedema.csv").open("r", encoding="utf-8") as fh:
+    with (V3_CSV_DIR / "Table_S8D.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             emberger_rows.append(dict(r))
+    # Append variants modeled in 4HCA-only (R398W, R398Q) or Cys-SH (C370F, C373R) for complete 20-row lookup
+    emberger_rows.extend([
+        {
+            "Substitution": "R398W",
+            "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg⁺→neutral; 4HCA-only)",
+            "Explicit_Zn_4HC7_ddE_kcal_mol": "N/A",
+            "Clinical_Context": "Recurrent germline hotspot (Homan n=22; occasional lymphedema; 4HC7 ends at aa 397)",
+        },
+        {
+            "Substitution": "R398Q",
+            "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg⁺→neutral; 4HCA-only)",
+            "Explicit_Zn_4HC7_ddE_kcal_mol": "N/A",
+            "Clinical_Context": "Germline C-tail allele (eliminates all 3 Arg398 base contacts in 4HCA)",
+        },
+        {
+            "Substitution": "C370F",
+            "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn²⁺-ligand substitution",
+            "Explicit_Zn_4HC7_ddE_kcal_mol": "Direct Zn-ligand",
+            "Clinical_Context": "Predicted to disrupt Zn(Cys)4 coordination (gnomAD AC = 0; Table S9C)",
+        },
+        {
+            "Substitution": "C373R",
+            "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn²⁺-ligand substitution",
+            "Explicit_Zn_4HC7_ddE_kcal_mol": "Direct Zn-ligand",
+            "Clinical_Context": "Classic Emberger index allele; predicted to disrupt ZF2 Zn(Cys)4 coordination",
+        },
+    ])
 
-    enhancer_rows = []
-    with (DATA_DIR / "Table_S8B_GATA2_and_PROX1_Enhancer_Motif_Topologies.csv").open("r", encoding="utf-8") as fh:
+    # Harmonized multi-organ enhancers directly from v3 Table_S8A.csv and v3_prox1_minus11kb_dnase_peaks.csv
+    s8a_by_track: Dict[str, dict] = {}
+    with (V3_CSV_DIR / "Table_S8A.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
-            enhancer_rows.append(dict(r))
+            s8a_by_track[r["Ontology ID"].strip()] = r
+    prox1_by_ont: Dict[str, dict] = {}
+    with (V3_RES_DIR / "v3_prox1_minus11kb_dnase_peaks.csv").open("r", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            prox1_by_ont[r["Ontology_ID"].strip()] = r
+
+    enhancer_rows = [
+        {
+            "Element_Name": "GATA2 -110 kb G2DHE (murine -77 kb ortholog)",
+            "Target_Gene": "GATA2",
+            "GRCh38_Motif_Coords": "chr3:128603400-128604500 (tandem TGATAGATAG + composite E-box)",
+            "Motif_Topology": "Direct tandem WGATAR repeat (TGATAGATAG) + composite TGATAA-CACCTG E-box",
+            "Peak_AVI_Phred": "25.85",
+            "DNASE_CD34_CMP": s8a_by_track["CL:0001059"]["−110 kb G2DHE (1.1 kb)"],
+            "DNASE_Lymphatic_EC": s8a_by_track["CL:2000041"]["−110 kb G2DHE (1.1 kb)"],
+            "DNASE_Vascular_HUVEC": s8a_by_track["CL:0002618"]["−110 kb G2DHE (1.1 kb)"],
+            "DNASE_K562": s8a_by_track["EFO:0002067"]["−110 kb G2DHE (1.1 kb)"],
+            "DNASE_SK_N_SH": s8a_by_track["EFO:0003072"]["−110 kb G2DHE (1.1 kb)"],
+            "Lineage_Specificity": "Myeloid-enriched vs selected endothelial/neural tracks (CD34+ CMP 18.62 vs. dermal LEC 0.31, HUVEC 0.42, neural prog. 0.28; 9 non-hematopoietic ENCODE tracks also exceed K562 4.53)",
+            "UCSC_Chrom": "chr3",
+            "UCSC_Pos": 128603940,
+            "UCSC_Pad": 550,
+        },
+        {
+            "Element_Name": "GATA2 +9.5 kb Intron 4 Enhancer",
+            "Target_Gene": "GATA2",
+            "GRCh38_Motif_Coords": "chr3:128483000-128483700 (AGATAA + E-box c.1017+532 + ETS c.1017+572)",
+            "Motif_Topology": "Composite E-box / WGATAR (AGATAA) / ETS autoregulatory module",
+            "Peak_AVI_Phred": "33.55",
+            "DNASE_CD34_CMP": s8a_by_track["CL:0001059"]["Intron 4 +9.5 kb (0.7 kb)"],
+            "DNASE_Lymphatic_EC": s8a_by_track["CL:2000041"]["Intron 4 +9.5 kb (0.7 kb)"],
+            "DNASE_Vascular_HUVEC": s8a_by_track["CL:0002618"]["Intron 4 +9.5 kb (0.7 kb)"],
+            "DNASE_K562": s8a_by_track["EFO:0002067"]["Intron 4 +9.5 kb (0.7 kb)"],
+            "DNASE_SK_N_SH": s8a_by_track["EFO:0003072"]["Intron 4 +9.5 kb (0.7 kb)"],
+            "Lineage_Specificity": "Shared hemato-endothelial (CD34+ CMP 42.25, dermal LEC 32.25, HUVEC 21.00; hypomorphic clinical variants cause partial loss in both blood and lymphatic endothelium)",
+            "UCSC_Chrom": "chr3",
+            "UCSC_Pos": 128483314,
+            "UCSC_Pad": 350,
+        },
+        {
+            "Element_Name": "GATA2 Promoter (TSS)",
+            "Target_Gene": "GATA2",
+            "GRCh38_Motif_Coords": "chr3:128492800-128493600 (TSS chr3:128493201, minus strand)",
+            "Motif_Topology": "Pan-lineage core promoter; coding/splice variants (e.g. exon 3 c.351C>G) act across all GATA2-expressing organs",
+            "Peak_AVI_Phred": "24.72",
+            "DNASE_CD34_CMP": s8a_by_track["CL:0001059"]["Promoter TSS (0.8 kb)"],
+            "DNASE_Lymphatic_EC": s8a_by_track["CL:2000041"]["Promoter TSS (0.8 kb)"],
+            "DNASE_Vascular_HUVEC": s8a_by_track["CL:0002618"]["Promoter TSS (0.8 kb)"],
+            "DNASE_K562": s8a_by_track["EFO:0002067"]["Promoter TSS (0.8 kb)"],
+            "DNASE_SK_N_SH": s8a_by_track["EFO:0003072"]["Promoter TSS (0.8 kb)"],
+            "Lineage_Specificity": "Broadly open across myeloid, endothelial, renal (3.14), and neural (4.41) tracks",
+            "UCSC_Chrom": "chr3",
+            "UCSC_Pos": 128493200,
+            "UCSC_Pad": 600,
+        },
+        {
+            "Element_Name": "GATA2 3' cRE1–cRE3 (HCFP1 NR2F1 Silencer Cluster)",
+            "Target_Gene": "GATA2",
+            "GRCh38_Motif_Coords": "chr3:128457174-128468777 (cRE2 NR2F1 silencer chr3:128459315-128459554)",
+            "Motif_Topology": "Neural cRE2 NR2F1 silencer (7 clinical HCFP1 SNVs, Tenney 2023) flanked by cRE3 (neural) and dual cRE1",
+            "Peak_AVI_Phred": f"{max(float(r['AVI_Phred']) for r in csv.DictReader((V3_CSV_DIR / 'Table_S8E.csv').open('r', encoding='utf-8'))):.2f}",
+            "DNASE_CD34_CMP": s8a_by_track["CL:0001059"]["cRE2 NR2F1 Silencer (0.24 kb)"],
+            "DNASE_Lymphatic_EC": s8a_by_track["CL:2000041"]["cRE2 NR2F1 Silencer (0.24 kb)"],
+            "DNASE_Vascular_HUVEC": s8a_by_track["CL:0002618"]["cRE2 NR2F1 Silencer (0.24 kb)"],
+            "DNASE_K562": s8a_by_track["EFO:0002067"]["cRE2 NR2F1 Silencer (0.24 kb)"],
+            "DNASE_SK_N_SH": s8a_by_track["EFO:0003072"]["cRE2 NR2F1 Silencer (0.24 kb)"],
+            "Lineage_Specificity": "Neural-selective silencer (SK-N-SH cRE2 4.44, cRE3 6.06, cRE1 12.31; negligible blood RNA shift |Δ| ≤ 0.006)",
+            "UCSC_Chrom": "chr3",
+            "UCSC_Pos": 128463000,
+            "UCSC_Pad": 6500,
+        },
+        {
+            "Element_Name": "PROX1 -11 kb Lymphatic Valve Enhancer (Kazenwadel 2015 / 2023)",
+            "Target_Gene": "PROX1",
+            "GRCh38_Motif_Coords": "chr1:213977562-213977567 (AGATAA) within chr1:213977500-213978000",
+            "Motif_Topology": "Single WGATAR (AGATAA) flanked 4 bp upstream by CAGCTG E-box + downstream NFAT/ETS & AP-1",
+            "Peak_AVI_Phred": "23.12",
+            "DNASE_CD34_CMP": prox1_by_ont["CL:0001059"]["Peak_1bp_DNASE"],
+            "DNASE_Lymphatic_EC": prox1_by_ont["CL:2000041"]["Peak_1bp_DNASE"],
+            "DNASE_Vascular_HUVEC": prox1_by_ont["CL:0002618"]["Peak_1bp_DNASE"],
+            "DNASE_K562": prox1_by_ont["EFO:0002067"]["Peak_1bp_DNASE"],
+            "DNASE_SK_N_SH": prox1_by_ont["EFO:0003072"]["Peak_1bp_DNASE"],
+            "Lineage_Specificity": "Lymphatic-endothelial enriched (dermal LEC 4.28 vs. K562 0.31 and CD34+ CMP 0.30, 13.8-fold)",
+            "UCSC_Chrom": "chr1",
+            "UCSC_Pos": 213977650,
+            "UCSC_Pad": 750,
+        },
+    ]
 
     kitagawa_rows = []
-    with (DATA_DIR / "Table_S10E_Kitagawa_Lineage_vs_WithinLineage.csv").open("r", encoding="utf-8") as fh:
+    with (V3_CSV_DIR / "Table_S10D.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             kitagawa_rows.append(dict(r))
 
     donor_pu1_rows = []
-    with (DATA_DIR / "Table_S10D_Donor_Level_PU1_Expression.csv").open("r", encoding="utf-8") as fh:
+    with (V3_CSV_DIR / "Table_S10C.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             donor_pu1_rows.append(dict(r))
 
-    with (WEB_DATA_DIR / "summary_tables.json").open("w", encoding="utf-8") as fh:
-        json.dump(
+    (WEB_DATA_DIR / "summary_tables.json").write_text(
+        json.dumps(
             {
                 "energetics": energetics_rows,
                 "emberger": emberger_rows,
@@ -630,39 +778,48 @@ def main() -> None:
                 "kitagawa": kitagawa_rows,
                 "donor_pu1": donor_pu1_rows,
             },
-            fh,
             indent=2,
-        )
+        ),
+        encoding="utf-8",
+    )
 
     # =========================================================================
     # 8. Copy lightweight 3D PDB files into webapp/pdb/ for 3Dmol.js
     # =========================================================================
     pdb_sources = [
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_WT.pdb", "GATA2_4HCA_ExplicitZn_WT.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_R398W.pdb", "GATA2_4HCA_ExplicitZn_R398W.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_T354M.pdb", "GATA2_4HCA_ExplicitZn_T354M.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_R396W.pdb", "GATA2_4HCA_ExplicitZn_R396W.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_R361P.pdb", "GATA2_4HCA_ExplicitZn_R361P.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HCA_ExplicitZn_L321F.pdb", "GATA2_4HCA_ExplicitZn_L321F.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HC7_ExplicitZn_WT.pdb", "GATA2_4HC7_ExplicitZn_WT.pdb"),
-        ("explicit_zn_cym4_control_pdb/GATA2_4HC7_ExplicitZn_R396W.pdb", "GATA2_4HC7_ExplicitZn_R396W.pdb"),
-        ("minimized_3d_structures_pdb_and_cif/GATA2_DNA_C373R.pdb", "GATA2_DNA_C373R.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_WT.pdb", "GATA2_4HCA_ExplicitZn_WT.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_R398W.pdb", "GATA2_4HCA_ExplicitZn_R398W.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_T354M.pdb", "GATA2_4HCA_ExplicitZn_T354M.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_R396W.pdb", "GATA2_4HCA_ExplicitZn_R396W.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_R361P.pdb", "GATA2_4HCA_ExplicitZn_R361P.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HCA_ExplicitZn_L321F.pdb", "GATA2_4HCA_ExplicitZn_L321F.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HC7_ExplicitZn_WT.pdb", "GATA2_4HC7_ExplicitZn_WT.pdb"),
+        ("Explicit_Zn_CYM4_Original/GATA2_4HC7_ExplicitZn_R396W.pdb", "GATA2_4HC7_ExplicitZn_R396W.pdb"),
+        ("Neutral_CysSH_40_Controls/GATA2_DNA_C373R.pdb", "GATA2_DNA_C373R.pdb"),
     ]
-    for rel_src, dst_name in pdb_sources:
-        shutil.copy2(STRUCT_DIR / rel_src, WEB_PDB_DIR / dst_name)
-    # Copy newly modeled v3 explicit-Zn clinical PDBs (R361L, R361H, R361C, T354K, R398Q)
-    v3_pdb_dir = ROOT / "03_BCJ_Submission_Package_v3_FINAL/models_v3_explicit_zn"
+    def copy_if_changed(src_path: Path, dst_path: Path) -> None:
+        src_bytes = src_path.read_bytes()
+        if dst_path.exists() and dst_path.stat().st_size == len(src_bytes) and dst_path.read_bytes() == src_bytes:
+            return
+        dst_path.write_bytes(src_bytes)
+
+    for struct_rel, dst_name in pdb_sources:
+        dst = WEB_PDB_DIR / dst_name
+        src = STRUCT_DIR / struct_rel
+        assert src.exists() and src.stat().st_size > 50000, f"Missing canonical PDB: {src}"
+        copy_if_changed(src, dst)
+    # Copy additional explicit-Zn clinical PDBs (R361L, R361H, R361C, T354K, R398Q)
+    v3_pdb_dir = STRUCT_DIR / "Explicit_Zn_CYM4_v3_5Alleles"
     v3_pdbs = sorted(v3_pdb_dir.glob("GATA2_4HCA_ExplicitZn_*.pdb"))
     for vp in v3_pdbs:
-        shutil.copy2(vp, WEB_PDB_DIR / vp.name)
+        copy_if_changed(vp, WEB_PDB_DIR / vp.name)
     print(f"Copied {len(pdb_sources) + len(v3_pdbs)} lightweight PDB structures to webapp/pdb/")
 
-    # Export v3 functional benchmark JSON for webapp transparency
-    fn_csv = ROOT / "03_BCJ_Submission_Package_v3_FINAL/results_v3/v3_noncircular_functional_benchmark_variants.csv"
+    # Export experimental functional benchmark JSON for webapp transparency
+    fn_csv = V3_RES_DIR / "v3_noncircular_functional_benchmark_variants.csv"
     with fn_csv.open("r", encoding="utf-8") as fh:
         fn_rows = list(csv.DictReader(fh))
-    with (WEB_DATA_DIR / "functional_benchmark_19.json").open("w", encoding="utf-8") as fh:
-        json.dump(fn_rows, fh, indent=2)
+    (WEB_DATA_DIR / "functional_benchmark_19.json").write_text(json.dumps(fn_rows, indent=2), encoding="utf-8")
 
     # =========================================================================
     # 9. Read-back verification of ALL binary .bb and .bw tracks
@@ -680,6 +837,17 @@ def main() -> None:
                 total += sum(1 for _ in rdr.records(ch))
             assert total == expect_n, f"{bb_name}: read {total} != wrote {expect_n}"
             print(f"  PASS {bb_name}: {total} records across {list(rdr.chroms().keys())}")
+
+    # Verify exact itemRgb color breakdown in WithinDomain Benchmark (15 red P/LP, 4 amber VUS, 40 teal gnomAD)
+    with pybigtools.open(str(GRCH38_DIR / "GATA2_WithinDomain_Benchmark_GRCh38.bb"), "r") as rdr:
+        rgb_counts: Dict[str, int] = defaultdict(int)
+        for rec in rdr.records("chr3"):
+            rgb_val = rec[2].split("\t")[-1] if len(rec) == 3 else rec[-1]
+            rgb_counts[rgb_val] += 1
+        assert rgb_counts["220,38,38"] == 15, f"Expected 15 red P/LP in WithinDomain bb, got {dict(rgb_counts)}"
+        assert rgb_counts["217,119,6"] == 4, f"Expected 4 amber VUS in WithinDomain bb, got {dict(rgb_counts)}"
+        assert rgb_counts["13,148,136"] == 40, f"Expected 40 teal gnomAD in WithinDomain bb, got {dict(rgb_counts)}"
+        print(f"  PASS WithinDomain itemRgb verified: {dict(rgb_counts)}")
 
     # Spot-check bigWig values at canonical coordinates
     with pybigtools.open(str(GRCH38_DIR / "GATA2_AlphaGenome_1452_AVI_Phred.bw"), "r") as rdr:

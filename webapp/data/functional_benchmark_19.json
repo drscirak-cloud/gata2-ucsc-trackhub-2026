@@ -11,6 +11,7 @@
     "AlphaMissense": "0.9998",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.952",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -25,6 +26,7 @@
     "AlphaMissense": "0.9996",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.971",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -39,6 +41,7 @@
     "AlphaMissense": "0.9996",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.943",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "1"
   },
   {
@@ -47,12 +50,13 @@
     "Domain": "ZF2",
     "Functional_Class": "Impaired_LoF",
     "Primary_Source": "Hsu 2026; Chong 2018; Katsumura 2024",
-    "Assay_Summary": "Impaired luciferase transactivation (P<0.001), 1.7-5.7x lower DNA affinity",
+    "Assay_Summary": "Impaired luciferase transactivation (P<0.001), 1.7-fold lower ITC DNA affinity (Chong 2018)",
     "Min_3D_Dist_DNA_or_Zn_A": "4.38",
     "D_3D_Score": "0.884",
     "AlphaMissense": "0.9976",
     "AlphaMissense_Class": "likely_pathogenic",
-    "REVEL": "0.981",
+    "REVEL": "0.914",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "1"
   },
   {
@@ -66,7 +70,8 @@
     "D_3D_Score": "0.98",
     "AlphaMissense": "1.0",
     "AlphaMissense_Class": "likely_pathogenic",
-    "REVEL": "0.971",
+    "REVEL": "0.975",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "1"
   },
   {
@@ -80,7 +85,8 @@
     "D_3D_Score": "0.925",
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
-    "REVEL": "0.987",
+    "REVEL": "0.994",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -95,6 +101,7 @@
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.987",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -109,6 +116,7 @@
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.978",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -123,6 +131,7 @@
     "AlphaMissense": "0.9993",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.961",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -137,6 +146,7 @@
     "AlphaMissense": "1.0",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.955",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -145,12 +155,13 @@
     "Domain": "Basic C-tail",
     "Functional_Class": "Impaired_LoF",
     "Primary_Source": "Hsu 2026; Chong 2018",
-    "Assay_Summary": "Class III 13x lower ITC DNA affinity, impaired luciferase (P<0.0001)",
+    "Assay_Summary": "Class III 13-fold lower ITC DNA affinity, impaired luciferase (P<0.0001)",
     "Min_3D_Dist_DNA_or_Zn_A": "2.76",
     "D_3D_Score": "0.886",
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
-    "REVEL": "0.957",
+    "REVEL": "0.948",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -165,6 +176,7 @@
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.912",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -173,12 +185,13 @@
     "Domain": "Basic C-tail",
     "Functional_Class": "Impaired_LoF",
     "Primary_Source": "Hsu 2026; Chong 2018",
-    "Assay_Summary": "Class II reduced DNA affinity, severely impaired luciferase (P<0.0001)",
+    "Assay_Summary": "Class II 5.7-fold lower ITC DNA affinity (Chong 2018), severely impaired luciferase (P<0.0001)",
     "Min_3D_Dist_DNA_or_Zn_A": "2.89",
     "D_3D_Score": "0.941",
     "AlphaMissense": "0.9999",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.888",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "1"
   },
   {
@@ -187,12 +200,13 @@
     "Domain": "Linker",
     "Functional_Class": "NonImpaired_WTlike",
     "Primary_Source": "Hsu 2026 (Haematologica)",
-    "Assay_Summary": "WT-like luciferase transactivation (ns vs WT; gnomAD AC=2)",
+    "Assay_Summary": "Retained luciferase transactivation (ns vs WT; familial allele c.1040_1041CC>AT in Hsu 2026; gnomAD v4 SNV c.1040C>A AC=2)",
     "Min_3D_Dist_DNA_or_Zn_A": "7.78",
     "D_3D_Score": "0.223",
     "AlphaMissense": "0.9934",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.763",
+    "REVEL_Allele_Note": "REVEL 0.763 applies to SNV c.1040C>A (gnomAD AC=2); familial allele is c.1040_1041CC>AT (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "2"
   },
   {
@@ -201,12 +215,13 @@
     "Domain": "ZF2",
     "Functional_Class": "NonImpaired_WTlike",
     "Primary_Source": "Hsu 2026 (Haematologica)",
-    "Assay_Summary": "WT-like luciferase transactivation (ns vs WT; gnomAD AC=21)",
+    "Assay_Summary": "WT-like luciferase transactivation (ns vs WT; gnomAD v4 AC=21)",
     "Min_3D_Dist_DNA_or_Zn_A": "7.05",
     "D_3D_Score": "0.741",
     "AlphaMissense": "0.177",
     "AlphaMissense_Class": "likely_benign",
     "REVEL": "0.511",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "21"
   },
   {
@@ -215,26 +230,28 @@
     "Domain": "Basic C-tail",
     "Functional_Class": "NonImpaired_WTlike",
     "Primary_Source": "Hsu 2026 (Haematologica)",
-    "Assay_Summary": "No loss of transactivation (mildly increased ** vs WT; gnomAD AC=7)",
+    "Assay_Summary": "Increased reporter activity (** vs WT in Hsu 2026 Fig 3B; gnomAD v4 AC=7)",
     "Min_3D_Dist_DNA_or_Zn_A": "6.03",
     "D_3D_Score": "0.95",
     "AlphaMissense": "0.9991",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.851",
+    "REVEL_Allele_Note": "Multi-SNV equal/allele-matched (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "7"
   },
   {
     "Variant": "S447R",
     "HGVS_p": "p.Ser447Arg",
     "Domain": "C-term IDR",
-    "Functional_Class": "NonImpaired_WTlike",
-    "Primary_Source": "Hsu 2026 (Haematologica)",
-    "Assay_Summary": "WT-like luciferase transactivation (ns vs WT)",
-    "Min_3D_Dist_DNA_or_Zn_A": "99.9",
+    "Functional_Class": "C-IDR_PKC_Pathogenic",
+    "Primary_Source": "Hsu 2026; Sakai 2021; Mir 2015; Haddox 2019; Kotmayer 2025",
+    "Assay_Summary": "Basal-intact luciferase transactivation in Hsu 2026 (ns vs WT) but impaired PKC-stimulated transactivation in Sakai 2021 (PMID 34576178); recurrent familial pathogenic C-IDR variant (gnomAD AC=0 across 3 SNVs)",
+    "Min_3D_Dist_DNA_or_Zn_A": "Outside modeled region",
     "D_3D_Score": "0.188",
     "AlphaMissense": "0.9533",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.72",
+    "REVEL_Allele_Note": "c.1339A>C: 0.854; c.1341C>A/G: 0.720 (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -249,6 +266,7 @@
     "AlphaMissense": "0.9987",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.887",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   },
   {
@@ -263,6 +281,7 @@
     "AlphaMissense": "1.0",
     "AlphaMissense_Class": "likely_pathogenic",
     "REVEL": "0.979",
+    "REVEL_Allele_Note": "Single GRCh38 SNV (dbNSFP 4.8a)",
     "gnomAD_v4_AC": "0"
   }
 ]

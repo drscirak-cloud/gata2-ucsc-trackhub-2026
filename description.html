@@ -64,7 +64,7 @@
   <h1>GATA2 Variant Ranking &amp; Tissue-Specific Enhancer Hub (GRCh38/hg38)</h1>
   <p>
     Companion UCSC Genome Browser Track Hub and interactive variant explorer for
-    <strong>Progenitor remodeling, within-domain variant ranking, and tissue-specific enhancer architecture in GATA2 deficiency</strong>
+    <strong>Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture</strong>
     (Sebahattin Cirak, MD; Ulm University Medical Center &amp; DZKJ partner site Ulm, 2026).
   </p>
 
@@ -74,6 +74,7 @@
       <li><strong>Interactive Web App &amp; 3D Structure Viewer:</strong> <a href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/">drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/</a></li>
       <li><strong>Open GATA2 Coding &amp; +9.5 kb Locus in UCSC (hg38):</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">chr3:128,480,500-128,488,000</a></li>
       <li><strong>Open Distal -110 kb G2DHE Myeloid Enhancer in UCSC:</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128603400-128604500">chr3:128,603,400-128,604,500</a></li>
+      <li><strong>Open 3' Neuronal HCFP1 Silencer Cluster (cRE1&ndash;cRE3) in UCSC:</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128456500-128469500">chr3:128,456,500-128,469,500</a></li>
       <li><strong>Open PROX1 -11 kb Lymphatic Valve Enhancer in UCSC:</strong> <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr1:213977000-213978500">chr1:213,977,000-213,978,500</a></li>
       <li><strong>Zenodo Permanent Data Archive:</strong> <a href="https://doi.org/10.5281/zenodo.24715172">doi:10.5281/zenodo.24715172</a></li>
     </ul>
@@ -85,12 +86,13 @@
       <tr><th>Track</th><th>Type</th><th>Contents</th></tr>
     </thead>
     <tbody>
-      <tr><td><code>GATA2_Domains_and_Enhancers</code></td><td>bigBed 9</td><td>Exon-mapped GATA2 functional domains (NM_032638.5 / ENST00000341105.7), eight Cys4 Zn ligands, -110 kb G2DHE, Promoter, +9.5 kb Intron 4 enhancer, and PROX1 -11 kb valve enhancer (chr1).</td></tr>
+      <tr><td><code>GATA2_Domains_and_Enhancers</code></td><td>bigBed 9</td><td>Exon-mapped GATA2 functional domains (NM_032638.5 / ENST00000341105.7), eight Cys4 Zn ligands (ZF1: 295, 298, 316, 319; ZF2: 349, 352, 370, 373), -110 kb G2DHE, Promoter, +9.5 kb Intron 4 enhancer, 3' cRE1&ndash;cRE3 HCFP1 elements, and PROX1 -11 kb valve enhancer (chr1).</td></tr>
       <tr><td><code>GATA2_Clinical_Registry_N68</code></td><td>bigBed 9</td><td>68 sequence-verified clinical and gnomAD reference alleles spanning germline ZF2/C-tail, null/PTV, somatic ZF1 AML drivers, synonymous RNA-loss, +9.5 kb enhancer, and benign population controls.</td></tr>
-      <tr><td><code>GATA2_WithinDomain_Benchmark_N59</code></td><td>bigBed 9</td><td>Independent within-domain missense validation set (19 Kotmayer 2025 patient variants vs. 40 rare gnomAD v4.1 controls inside ZF1, linker, ZF2, and basic C-tail).</td></tr>
+      <tr><td><code>GATA2_WithinDomain_Benchmark_N59</code></td><td>bigBed 9</td><td>Disjoint within-domain missense validation set (19 Kotmayer 2025 patient variants [15 P/LP red, 4 VUS amber] vs. 40 rare gnomAD v4.1 in-domain controls [39 modeled in 4HCA excluding unmodeled p.Asn402Ser]; complemented by NIH Hsu 2026 18 vs. 38 [10/18 shared with Kotmayer] in Table S9B).</td></tr>
       <tr><td><code>GATA2_AlphaGenome_AVI_Phred</code></td><td>bigWig</td><td>Maximum AlphaGenome Variant Impact (AVI Phred) per nucleotide across 1,452 SNVs covering Intron 4 (+9.5 kb), Exon 4 (ZF1), Exon 5 (ZF2), and Exon 6 (C-tail/NLS).</td></tr>
       <tr><td><code>GATA2_AlphaMissense_Mean</code></td><td>bigWig</td><td>Residue-level mean DeepMind AlphaMissense pathogenicity score (0.0-1.0) across all 480 GATA2 codons.</td></tr>
       <tr><td><code>GATA2_3D_Structural_Proximity</code></td><td>bigWig</td><td>Inverse 3D distance score (<code>1 / (1 + min_dist / 5 A)</code>) to the DNA duplex or Cys4 zinc coordination pocket derived from 4HCA/4HC7 templates.</td></tr>
+      <tr><td><code>GATA2_HCFP1_cRE2_Silencer_SNVs</code></td><td>bigBed 9</td><td>Seven clinical 3' cRE2 NR2F1 silencer variants causing isolated hereditary congenital facial paresis type 1 (HCFP1; Tenney et al., 2023; crimson: Cluster A full penetrance; amber: Cluster B reduced penetrance).</td></tr>
     </tbody>
   </table>
 
