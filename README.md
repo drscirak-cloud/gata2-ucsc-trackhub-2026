@@ -8,6 +8,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 
 ## Live Resources
 
+- **Preprint (Research Square, posted December 8, 2026):** [DOI 10.21203/rs.3.rs-12007760/v1](https://doi.org/10.21203/rs.3.rs-12007760/v1) ([researchsquare.com/article/rs-12007760/v1](https://www.researchsquare.com/article/rs-12007760/v1))
 - **Interactive Web Atlas & 3D Structure Viewer:** [https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/](https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/)
 - **UCSC Track Hub URL (`hg38`):** `https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt`
 - **Direct UCSC Genome Browser Views:**
