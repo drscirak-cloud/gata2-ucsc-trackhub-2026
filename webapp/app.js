@@ -14,6 +14,100 @@
   let molViewer = null;
   let viewerInitialized = false;
   let currentSiteResnum = 398;
+  let currentDetailRow = null;
+  let activateTabFn = null;
+  let viewMode = "clinician";
+
+  const GLOSSARY_TIPS = {
+    atlas: {
+      title: "9,120 Computational Missense Atlas",
+      body: "Covers all 19 possible amino-acid substitutions at every position of human GATA2 (480 codons, MANE Select NM_032638.5). 2,812 changes are reachable by a single-nucleotide variant (SNV) in GRCh38.",
+      href: "clinical-guide.html#term-mane",
+      linkText: "Clinician Guide: MANE Select & Atlas"
+    },
+    domains: {
+      title: "GATA2 Protein Domains",
+      body: "ZF2 (aa 349-388) and Basic C-Tail/NLS (aa 389-404) are the primary germline MDS/immunodeficiency hotspots; ZF1 (aa 293-322) binds palindromic DNA and LMO4/FOG1 cofactors; Inter-Finger Linker (aa 323-348) is prone to sequence-predictor false positives.",
+      href: "clinical-guide.html#term-domains",
+      linkText: "Full domain map"
+    },
+    alphamissense: {
+      title: "AlphaMissense Score (0 to 1)",
+      body: "Deep-learning pathogenicity score (LP >= 0.564, Amb intermediate, LB likely benign). Strong across the full protein, but flags 95.2% (20/21) of healthy gnomAD variants in the Inter-Finger Linker (aa 323-348) as LP.",
+      href: "clinical-guide.html#term-alphamissense",
+      linkText: "Read about the Linker Trap"
+    },
+    dist45: {
+      title: "3D Distance to DNA or Zn2+ (4.5 A Cutoff)",
+      body: "Shortest atomic distance (in Angstroms) from the mutated amino acid to DNA or Zn2+ in PDB 4HCA. Values <= 4.5 A captured 13/13 functionally impaired alleles and excluded 3/3 wild-type-like controls.",
+      href: "clinical-guide.html#term-dist",
+      linkText: "Explain 4.5 A proximity rule"
+    },
+    zinc: {
+      title: "Explicit Zn(CYM)4(2-) vs. Neutral Cys-SH",
+      body: "Each zinc finger requires a tetrahedral Zn2+ ion coordinated by four negatively charged cysteine thiolates. Neutral Cys-SH approximations add a +17.81 kcal/mol offset and can invert energy signs.",
+      href: "clinical-guide.html#term-zinc",
+      linkText: "Explain zinc coordination"
+    },
+    gnomad: {
+      title: "gnomAD v4.1 Allele Count (AC)",
+      body: "Number of times this allele was observed across ~807,000 population individuals. AC = 0 means absent from gnomAD; repeated population observations (especially in the linker) argue against high-penetrance early disease.",
+      href: "clinical-guide.html#term-gnomad",
+      linkText: "Explain gnomAD AC"
+    },
+    ps3: {
+      title: "Recommended ACMG PS3 Functional Assay",
+      body: "Suggests the laboratory functional experiment (ACMG/AMP PS3 category) best suited to test this variant's structural mechanism (DNA binding, zinc folding, LMO4/FOG1 binding, splicing, or PKC signaling).",
+      href: "clinical-guide.html#term-ps3",
+      linkText: "Clinician PS3 guide"
+    },
+    dde: {
+      title: "Static Binding Energy Difference (ddE, kcal/mol)",
+      body: "Potential-energy difference between mutant and wild-type DNA complexes in minimized 3D models. Larger positive values reflect modeled electrostatic disruption (mainly Arg+ loss), NOT full thermodynamic free energy (ddG) or clinical severity.",
+      href: "science-guide.html#section-dde",
+      linkText: "Scientific theory: ddE vs. ddG"
+    },
+    pdb: {
+      title: "PDB 4HCA (Palindromic) vs. 4HC7 (Single-Site)",
+      body: "4HCA covers aa 291-400 (including Arg398) on a two-site palindromic DNA motif; 4HC7 covers aa 291-397 (ending before Arg398) on a single WGATAR site. Contacts < 4.0 A count direct atomic touches to DNA.",
+      href: "clinical-guide.html#term-pdb",
+      linkText: "Explain 4HCA vs. 4HC7"
+    },
+    plddt: {
+      title: "AlphaFold pLDDT Confidence (0 to 100)",
+      body: "Per-residue structural confidence. Values > 80 mark well-folded zinc fingers; values < 50 in N-terminal, central, or C-terminal IDRs reflect native protein flexibility rather than modeling error.",
+      href: "clinical-guide.html#term-plddt",
+      linkText: "Explain pLDDT"
+    },
+    d3d: {
+      title: "3D Structural Damage (D3D) & Benchmark Score",
+      body: "Research ranking indices integrating 3D DNA/Zn proximity and structural context to prioritize variants for experimental validation. Not a clinical diagnostic probability.",
+      href: "clinical-guide.html#term-d3d",
+      linkText: "Explain D3D & Priority Score"
+    },
+    avi: {
+      title: "AlphaGenome Variant Impact (AVI Phred)",
+      body: "Phred-scaled non-coding variant impact score (20 = top 1%, 30 = top 0.1%). Always inspect alongside tissue-specific DNase/RNA tracks because 82.5% of non-coding AVI hits are conservation-led (Cactus).",
+      href: "clinical-guide.html#term-alphagenome",
+      linkText: "Explain AlphaGenome & AVI"
+    },
+    modality: {
+      title: "Leading Modality & Feature Importance",
+      body: "Shows which AlphaGenome data track (e.g., Splicing, Cactus evolutionary conservation, DNase, ChIP, RNA) contributed the highest share of the overall AVI Phred score for that SNV.",
+      href: "science-guide.html#section-cis",
+      linkText: "Scientific cis-regulation methods"
+    },
+    kitagawa: {
+      title: "Kitagawa Composition Share (Single-Cell)",
+      body: "Separates bone marrow cell-type loss (fewer monocytic-dendritic progenitors, 56.9% to 69.4% of the PU.1 score drop in GATA2-MDS) from transcriptional change inside surviving matched cells.",
+      href: "clinical-guide.html#term-kitagawa",
+      linkText: "Explain Kitagawa decomposition"
+    }
+  };
+
+  function tipBtn(key, label) {
+    return `<button type="button" class="info-tip-btn" data-tip="${esc(key)}" aria-label="Explain ${esc(label)}">i</button>`;
+  }
 
   const esc = (s) =>
     String(s ?? "")
@@ -110,6 +204,163 @@
     panels.forEach((panel, i) => {
       panel.addEventListener("beforematch", () => activateTab(tabs[i]));
     });
+
+    activateTabFn = (tabId) => {
+      const target = document.getElementById(tabId);
+      if (target) activateTab(target);
+    };
+  }
+
+  /* ========================================================================
+   * 2b. Interactive Hover/Click/Keyboard Floating Tooltips (Viewport-Safe)
+   * ====================================================================== */
+  function initTooltips() {
+    const tip = document.createElement("div");
+    tip.id = "floating-tooltip";
+    tip.className = "floating-tooltip";
+    tip.setAttribute("role", "dialog");
+    tip.setAttribute("aria-live", "polite");
+    tip.hidden = true;
+    document.body.appendChild(tip);
+
+    let activeTrigger = null;
+    let pinned = false;
+    let hideTimer = null;
+
+    function clearHide() {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    }
+
+    function hideTip() {
+      clearHide();
+      if (activeTrigger) {
+        activeTrigger.setAttribute("aria-expanded", "false");
+        activeTrigger = null;
+      }
+      pinned = false;
+      tip.hidden = true;
+    }
+
+    function positionTip(trigger) {
+      const rect = trigger.getBoundingClientRect();
+      tip.hidden = false;
+      const tipRect = tip.getBoundingClientRect();
+      const pad = 12;
+      let left = rect.left + rect.width / 2 - tipRect.width / 2;
+      left = Math.max(pad, Math.min(left, window.innerWidth - tipRect.width - pad));
+      let top = rect.bottom + 8;
+      if (top + tipRect.height > window.innerHeight - pad) {
+        top = Math.max(pad, rect.top - tipRect.height - 8);
+      }
+      tip.style.left = `${left}px`;
+      tip.style.top = `${top}px`;
+    }
+
+    function showTip(trigger, shouldPin = false) {
+      const key = trigger.dataset.tip;
+      const info = GLOSSARY_TIPS[key];
+      if (!info) return;
+      clearHide();
+      if (activeTrigger && activeTrigger !== trigger) {
+        activeTrigger.setAttribute("aria-expanded", "false");
+      }
+      activeTrigger = trigger;
+      pinned = shouldPin;
+      trigger.setAttribute("aria-expanded", "true");
+      tip.innerHTML = `
+        <div class="floating-tooltip-head">
+          <span class="floating-tooltip-title">${esc(info.title)}</span>
+          <button type="button" class="floating-tooltip-close" aria-label="Close explanation">&times;</button>
+        </div>
+        <p class="floating-tooltip-body">${esc(info.body)}</p>
+        <div class="floating-tooltip-foot">
+          <span style="color:var(--fg-muted)">Research Resource Only</span>
+          <a href="${esc(info.href)}">${esc(info.linkText)} &rarr;</a>
+        </div>
+      `;
+      tip.querySelector(".floating-tooltip-close").addEventListener("click", hideTip);
+      positionTip(trigger);
+    }
+
+    function scheduleHide() {
+      if (pinned) return;
+      clearHide();
+      hideTimer = setTimeout(hideTip, 180);
+    }
+
+    document.addEventListener("mouseover", (e) => {
+      const btn = e.target.closest(".info-tip-btn[data-tip]");
+      if (btn && !pinned) {
+        showTip(btn, false);
+      }
+    });
+    document.addEventListener("mouseout", (e) => {
+      const btn = e.target.closest(".info-tip-btn[data-tip]");
+      if (btn && !pinned) {
+        scheduleHide();
+      }
+    });
+    tip.addEventListener("mouseenter", clearHide);
+    tip.addEventListener("mouseleave", scheduleHide);
+
+    document.addEventListener("focusin", (e) => {
+      const btn = e.target.closest(".info-tip-btn[data-tip]");
+      if (btn) showTip(btn, false);
+    });
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(".info-tip-btn[data-tip]");
+      if (btn) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeTrigger === btn && pinned) {
+          hideTip();
+        } else {
+          showTip(btn, true);
+        }
+        return;
+      }
+      if (!tip.hidden && !tip.contains(e.target)) {
+        hideTip();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !tip.hidden) hideTip();
+    });
+    window.addEventListener("scroll", () => {
+      if (activeTrigger && !tip.hidden) positionTip(activeTrigger);
+    }, { passive: true });
+    window.addEventListener("resize", () => {
+      if (activeTrigger && !tip.hidden) positionTip(activeTrigger);
+    });
+  }
+
+  /* ========================================================================
+   * 2c. Clinician vs. Full Biophysics View Mode
+   * ====================================================================== */
+  function initViewMode() {
+    const btnClin = document.getElementById("mode-clinician");
+    const btnSci = document.getElementById("mode-scientist");
+    if (!btnClin || !btnSci) return;
+
+    function setMode(mode) {
+      viewMode = mode === "scientist" ? "scientist" : "clinician";
+      document.body.setAttribute("data-view-mode", viewMode);
+      btnClin.setAttribute("aria-pressed", String(viewMode === "clinician"));
+      btnSci.setAttribute("aria-pressed", String(viewMode === "scientist"));
+      localStorage.setItem("gata2-view-mode", viewMode);
+      if (currentDetailRow && !document.getElementById("variant-detail-card").hidden) {
+        showVariantDetail(currentDetailRow);
+      }
+    }
+
+    btnClin.addEventListener("click", () => setMode("clinician"));
+    btnSci.addEventListener("click", () => setMode("scientist"));
+    setMode(localStorage.getItem("gata2-view-mode") || "clinician");
   }
 
   /* ========================================================================
@@ -192,21 +443,53 @@
   }
 
   function showVariantDetail(row) {
+    currentDetailRow = row;
     const [resnum, vid, hgvsP, domain, snv, plddt, dna, zn, d3d, ceff, am, amc, inGn, gnAc, gpos, ps3] = row;
     const card = document.getElementById("variant-detail-card");
     const energ = energeticsByVar.get(vid);
     const emb = embergerByVar.get(vid);
 
+    const minDist = Math.min(dna, zn);
+    const outsideCore = dna >= 90 && zn >= 90;
+    const isDirectContact = !outsideCore && minDist <= 4.5;
+    const isLinkerTrap = domain === "Linker" && amc === "LP";
+
+    const contactPill = outsideCore
+      ? '<span class="tag tag-violet">Outside Crystallized ZF Core (IDR)</span>'
+      : isDirectContact
+      ? `<span class="tag tag-red">Direct DNA/Zn Contact (${minDist.toFixed(2)} &Aring; &le; 4.5 &Aring;)</span>`
+      : `<span class="tag tag-teal">Outside 4.5 &Aring; DNA/Zn Shell (${minDist.toFixed(2)} &Aring;)</span>`;
+
+    const popPill = inGn
+      ? `<span class="tag tag-amber">Observed in gnomAD v4.1 (AC = ${gnAc})</span>`
+      : '<span class="tag tag-red">Absent in gnomAD v4.1 (AC = 0)</span>';
+
+    const plainText = outsideCore
+      ? `This substitution sits in the flexible ${esc(domain)} outside the crystallized zinc-finger DNA core (aa 291 to 400). Sequence scores alone do not distinguish benign flexibility from specific signaling motifs (such as C-terminal PKC sites); follow the recommended assay below.`
+      : isDirectContact
+      ? `This residue sits ${minDist.toFixed(2)} &Aring; from DNA or a structural Zn<sup>2+</sup> ion (within the 4.5 &Aring; functional contact shell). Substitutions inside this shell directly perturb DNA recognition or zinc-finger stability in benchmarked alleles.`
+      : `This residue sits ${minDist.toFixed(2)} &Aring; away from DNA and Zn<sup>2+</sup> (beyond the 4.5 &Aring; direct-contact shell). Check cofactor-surface exceptions (such as ZF1 LMO4/FOG1 sites) and population allele count before assigning functional impairment.`;
+
+    const linkerAlertHtml = isLinkerTrap
+      ? `<div class="linker-alert-box" role="note">
+          <strong>Inter-Finger Linker False-Positive Alert (aa 323 to 348):</strong>
+          AlphaMissense labels this linker substitution as Likely Pathogenic (${Number(am).toFixed(4)}). Across the flexible Inter-Finger Linker (aa 323 to 348), AlphaMissense flags 97.2% (480/494) of all possible substitutions and 95.2% (20/21) of healthy gnomAD v4.1 alleles as LP despite zero curated germline pathogenic linker alleles in Kotmayer 2025 / ClinVar${isDirectContact ? " (note: flexible linker loop residues aa 336 to 346 were reconstructed in 4HCA)" : `, and this site lies ${minDist.toFixed(2)} &Aring; (&gt; 4.5 &Aring;) from DNA and Zn<sup>2+</sup>`}. Avoid classifying linker VUS as pathogenic without orthogonal functional or segregation evidence.
+          <a href="clinical-guide.html#term-linker">Learn why &rarr;</a>
+        </div>`
+      : "";
+
     let extraHtml = "";
     if (energ || emb) {
       extraHtml = `
         <div class="detail-grid" style="margin-top:0.65rem">
-          ${energ ? `<div class="detail-stat"><span>Explicit Zn(CYM)4 &Delta;&Delta;E (4HCA / 4HC7)</span><strong>${esc(energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"])} kcal/mol</strong></div>` : ""}
-          ${energ ? `<div class="detail-stat"><span>4HCA DNA Contacts (&lt;4.0 &Aring;, Explicit Zn / Cys-SH)</span><strong>${esc(energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"])}</strong></div>` : ""}
+          ${energ ? `<div class="detail-stat"><span>Explicit Zn(CYM)4 &Delta;&Delta;E (4HCA / 4HC7) ${tipBtn("dde", "Explicit Zn ddE")}</span><strong>${esc(energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"])} kcal/mol</strong></div>` : ""}
+          ${energ ? `<div class="detail-stat"><span>4HCA DNA Contacts (&lt;4.0 &Aring;, Explicit Zn / Cys-SH) ${tipBtn("pdb", "4HCA DNA Contacts")}</span><strong>${esc(energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"])}</strong></div>` : ""}
           ${emb ? `<div class="detail-stat"><span>Biophysical Charge Class</span><strong>${esc(emb.Variant_and_Charge_Class)}</strong></div>` : ""}
           ${emb ? `<div class="detail-stat"><span>Clinical Context</span><strong>${esc(emb.Clinical_Context)}</strong></div>` : ""}
         </div>`;
     }
+
+    const sciOpenAttr = viewMode === "scientist" ? " open" : "";
 
     card.innerHTML = `
       <div class="detail-header">
@@ -216,20 +499,33 @@
         </div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
           <a class="btn btn-primary" target="_blank" rel="noopener" href="${ucscLink("chr3", gpos, 30)}">View Codon in UCSC</a>
+          <a class="btn btn-secondary" href="clinical-guide.html#glossary">Glossary</a>
           <button type="button" class="btn btn-ghost" id="close-detail-btn">Close</button>
         </div>
       </div>
-      <div class="detail-grid">
-        <div class="detail-stat"><span>AlphaMissense Score</span><strong>${amTag(am, amc)}</strong></div>
-        <div class="detail-stat"><span>3D Dist to DNA / Zn<sup>2+</sup></span><strong>${dna >= 90 ? "Outside ZF core" : `${dna.toFixed(2)} &Aring; / ${zn.toFixed(2)} &Aring;`}</strong></div>
-        <div class="detail-stat"><span>AlphaFold pLDDT</span><strong>${plddt.toFixed(1)}</strong></div>
-        <div class="detail-stat"><span>gnomAD v4.1 Allele Count</span><strong>${inGn ? `${gnAc} (observed)` : "0 (absent)"}</strong></div>
-        <div class="detail-stat"><span>3D Structural Damage (D<sub>3D</sub>)</span><strong>${d3d.toFixed(3)}</strong></div>
-        <div class="detail-stat"><span>Benchmark Priority Score</span><strong>${ceff.toFixed(1)}%</strong></div>
+      <div class="clinical-summary-box">
+        <h4>Plain-Language Clinical &amp; Structural Summary</h4>
+        <div class="clinical-pills">${contactPill} ${popPill} ${amTag(am, amc)}</div>
+        <p style="margin:0;color:var(--fg)">${plainText}</p>
       </div>
-      ${extraHtml}
+      ${linkerAlertHtml}
       <div class="ps3-box">
-        <strong>Recommended PS3 Functional Assay Routing:</strong> ${esc(ps3)}
+        <strong>Recommended ACMG PS3 Functional Assay ${tipBtn("ps3", "Recommended PS3 Assay")}:</strong> ${esc(ps3)}
+      </div>
+      <details class="biophysics-details"${sciOpenAttr}>
+        <summary>Biophysical &amp; Computational Metrics (3D distance, pLDDT, D<sub>3D</sub>, OpenMM &Delta;&Delta;E)</summary>
+        <div class="detail-grid" style="margin-top:0.7rem">
+          <div class="detail-stat"><span>AlphaMissense Score ${tipBtn("alphamissense", "AlphaMissense")}</span><strong>${amTag(am, amc)}</strong></div>
+          <div class="detail-stat"><span>3D Dist to DNA / Zn<sup>2+</sup> ${tipBtn("dist45", "3D Distance")}</span><strong>${outsideCore ? "Outside ZF core" : `${dna.toFixed(2)} &Aring; / ${zn.toFixed(2)} &Aring;`}</strong></div>
+          <div class="detail-stat"><span>AlphaFold pLDDT ${tipBtn("plddt", "AlphaFold pLDDT")}</span><strong>${plddt.toFixed(1)}</strong></div>
+          <div class="detail-stat"><span>gnomAD v4.1 Allele Count ${tipBtn("gnomad", "gnomAD AC")}</span><strong>${inGn ? `${gnAc} (observed)` : "0 (absent)"}</strong></div>
+          <div class="detail-stat"><span>3D Structural Damage (D<sub>3D</sub>) ${tipBtn("d3d", "D3D Score")}</span><strong>${d3d.toFixed(3)}</strong></div>
+          <div class="detail-stat"><span>Benchmark Priority Score ${tipBtn("d3d", "Benchmark Priority")}</span><strong>${ceff.toFixed(1)}%</strong></div>
+        </div>
+        ${extraHtml}
+      </details>
+      <div class="disclaimer-inline">
+        <strong>Research Use Only:</strong> Computational annotation supporting variant prioritization and PS3 assay selection; not a standalone diagnostic classification.
       </div>
     `;
     card.hidden = false;
@@ -286,7 +582,12 @@
     for (const th of document.querySelectorAll("#atlas-table thead th")) {
       th.removeAttribute("aria-sort");
     }
-    if (filtered.length === 1) {
+    const exactMatch = q
+      ? filtered.find((r) => r[1].toLowerCase() === q || r[2].toLowerCase() === q)
+      : null;
+    if (exactMatch) {
+      showVariantDetail(exactMatch);
+    } else if (filtered.length === 1) {
       showVariantDetail(filtered[0]);
     }
   }
@@ -443,13 +744,14 @@
     side.innerHTML = `
       <h3>${esc(energ ? energ["Variant (HGVS)"] : cleanKey)} (Residue ${resnum})</h3>
       <dl class="metrics-list">
-        <div><dt>Domain</dt><dd>${esc(energ ? energ.Domain : "GATA2 Zinc Finger Core")}</dd></div>
-        <div><dt>Explicit Zn(CYM)<sub>4</sub><sup>2-</sup> &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
-        <div><dt>Neutral Cys-SH Control &Delta;&Delta;E (4HCA / 4HC7)</dt><dd>${esc(energ ? energ["Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
-        <div><dt>4HCA DNA Contacts (&lt;4.0 &Aring;)</dt><dd>${esc(energ ? energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"] : "N/A")}</dd></div>
+        <div><dt>Domain ${tipBtn("domains", "GATA2 Domain")}</dt><dd>${esc(energ ? energ.Domain : "GATA2 Zinc Finger Core")}</dd></div>
+        <div><dt>Explicit Zn(CYM)<sub>4</sub><sup>2-</sup> &Delta;&Delta;E (4HCA / 4HC7) ${tipBtn("dde", "Explicit Zn ddE")}</dt><dd>${esc(energ ? energ["Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
+        <div><dt>Neutral Cys-SH Control &Delta;&Delta;E (4HCA / 4HC7) ${tipBtn("zinc", "Neutral Cys-SH Control")}</dt><dd>${esc(energ ? energ["Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)"] : "N/A")} kcal/mol</dd></div>
+        <div><dt>4HCA DNA Contacts (&lt;4.0 &Aring;) ${tipBtn("pdb", "4HCA DNA Contacts")}</dt><dd>${esc(energ ? energ["4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH"] : "N/A")}</dd></div>
         <div><dt>Charge / Mechanism Class</dt><dd>${esc(emb ? emb.Variant_and_Charge_Class : "Direct structural complex")}</dd></div>
         <div><dt>Clinical Context</dt><dd>${esc(emb ? emb.Clinical_Context : "See Table S8D")}</dd></div>
-      </dl>`;
+      </dl>
+      <p class="disclaimer-inline">Research Use Only. Static &Delta;&Delta;E values are not clinical severity scores. <a href="science-guide.html#section-dde">Theory &rarr;</a></p>`;
   }
 
   async function loadSelectedStructure() {
@@ -507,15 +809,59 @@
     }
   }
 
+  function applyUrlParams() {
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get("tab");
+    const variantParam = params.get("variant");
+
+    const tabMap = {
+      atlas: "tab-atlas",
+      enhancers: "tab-enhancers",
+      structure: "tab-structure",
+      ucsc: "tab-ucsc",
+      guide: "tab-guide"
+    };
+    if (tabParam && tabMap[tabParam] && activateTabFn) {
+      activateTabFn(tabMap[tabParam]);
+    }
+    if (variantParam) {
+      if (activateTabFn) activateTabFn("tab-atlas");
+      document.getElementById("atlas-search").value = variantParam;
+      document.getElementById("atlas-domain").value = "ALL";
+      document.getElementById("atlas-subset").value = "ALL";
+      renderAtlas();
+    }
+  }
+
   /* ========================================================================
    * 7. Boot & Event Wiring
    * ====================================================================== */
   async function boot() {
     initTheme();
     initTabs();
+    initTooltips();
+    initViewMode();
     initSortableTable("atlas-table", "atlas-sort-status");
     initSortableTable("snv-table", "snv-sort-status");
     initSortableTable("reg-table", "reg-sort-status");
+
+    // In-app walkthrough jump buttons (Guide tab)
+    document.querySelectorAll("[data-jump-variant]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (activateTabFn) activateTabFn("tab-atlas");
+        document.getElementById("atlas-search").value = btn.dataset.jumpVariant;
+        document.getElementById("atlas-domain").value = "ALL";
+        document.getElementById("atlas-subset").value = "ALL";
+        renderAtlas();
+        document.getElementById("variant-detail-card").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+    document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (activateTabFn) activateTabFn(btn.dataset.jumpTab);
+        document.querySelector(".tabs-shell").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
 
     // Copy Hub URL button
     document.getElementById("copy-hub-btn").addEventListener("click", async () => {
@@ -595,6 +941,7 @@
       renderSnvs();
       renderRegistry();
       renderEnergeticsTable();
+      applyUrlParams();
     } catch (err) {
       document.getElementById("atlas-count").textContent = `Data loading error: ${err.message}`;
     }

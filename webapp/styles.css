@@ -205,6 +205,10 @@ a:hover { text-decoration: underline; }
 }
 
 .kpi-label {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -251,9 +255,9 @@ a:hover { text-decoration: underline; }
   border: 0;
   color: var(--fg-muted);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 0.9rem 1.1rem;
+  padding: 0.85rem 0.95rem;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -788,3 +792,399 @@ th[aria-sort="descending"] .sort-icon::after {
   font-size: 0.84rem;
   text-align: center;
 }
+
+/* ============================================================================
+ * v2.1.0 Clinical/Scientific Guides, Research Disclaimer, View Toggle & Tooltips
+ * ========================================================================== */
+
+.disclaimer-banner {
+  background: var(--amber-soft);
+  color: var(--fg);
+  border: 1px solid var(--amber);
+  border-inline-start: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 0.85rem 1.05rem;
+  margin-block: 1rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.disclaimer-banner strong {
+  color: var(--amber);
+}
+.disclaimer-inline {
+  margin-block-start: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--amber);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--fg-muted);
+}
+
+/* Audience / View Mode Bar */
+.audience-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-block: 0.9rem 1rem;
+  box-shadow: var(--shadow);
+}
+.mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.mode-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fg-muted);
+}
+.mode-switch {
+  display: inline-flex;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.mode-btn:hover { color: var(--fg); }
+.mode-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .mode-btn[aria-pressed="true"] { color: #042f2e; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mode-btn[aria-pressed="true"] { color: #042f2e; }
+}
+.guide-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Clinician vs Scientist KPI visibility */
+body[data-view-mode="clinician"] .kpi-note-sci { display: none; }
+body[data-view-mode="scientist"] .kpi-note-clin { display: none; }
+
+/* Quick-start collapsible 3-step banner */
+.quickstart-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  margin-block-end: 1rem;
+}
+.quickstart-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--fg);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.quickstart-box summary::-webkit-details-marker { display: none; }
+.quickstart-box summary::after {
+  content: "Show steps";
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.quickstart-box[open] summary::after {
+  content: "Hide steps";
+}
+.quickstart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+  margin-block-start: 0.8rem;
+}
+.quickstart-step {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.84rem;
+}
+.quickstart-step strong {
+  display: block;
+  margin-block-end: 0.2rem;
+  color: var(--accent);
+}
+
+/* Clinical Plain-Language Summary & Linker Warning in Detail Card */
+.clinical-summary-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 0.95rem;
+  margin-block-end: 0.85rem;
+  font-size: 0.88rem;
+}
+.clinical-summary-box h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  color: var(--fg);
+}
+.clinical-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-block-end: 0.5rem;
+}
+.linker-alert-box {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  margin-block: 0.6rem 0.8rem;
+  font-size: 0.84rem;
+}
+.biophysics-details {
+  margin-block-start: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+}
+.biophysics-details summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Interactive Info Tooltip Button & Floating Popover */
+.th-flex {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.th-flex > button[command="--sort"] {
+  flex: 1 1 auto;
+}
+.info-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 18px;
+  block-size: 18px;
+  min-inline-size: 18px;
+  margin-inline-start: 0.25rem;
+  margin-inline-end: 0.25rem;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 0.72rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  vertical-align: middle;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.info-tip-btn:hover,
+.info-tip-btn:focus-visible,
+.info-tip-btn[aria-expanded="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  outline: none;
+}
+:root[data-theme="dark"] .info-tip-btn:hover,
+:root[data-theme="dark"] .info-tip-btn:focus-visible,
+:root[data-theme="dark"] .info-tip-btn[aria-expanded="true"] {
+  color: #042f2e;
+}
+
+.floating-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-inline-size: min(350px, calc(100vw - 24px));
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 0.8rem 0.95rem;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 0.22);
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+.floating-tooltip[hidden] { display: none; }
+.floating-tooltip-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-block-end: 0.35rem;
+}
+.floating-tooltip-title {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--accent);
+}
+.floating-tooltip-close {
+  border: 0;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+.floating-tooltip-close:hover { color: var(--fg); }
+.floating-tooltip-body {
+  margin: 0 0 0.45rem;
+  color: var(--fg);
+}
+.floating-tooltip-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+  border-block-start: 1px solid var(--border-subtle);
+  padding-block-start: 0.4rem;
+}
+
+/* Standalone & In-App Guide / Glossary Layouts */
+.guide-main {
+  padding-block: 0.5rem 2.25rem;
+}
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.85rem 1.4rem;
+}
+.guide-toc a {
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+.guide-toc a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+.guide-section {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+  margin-block-end: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.guide-section h2 {
+  margin-block: 0 0.65rem;
+  font-size: 1.22rem;
+}
+.guide-section p {
+  margin-block: 0 0.8rem;
+  font-size: 0.93rem;
+}
+.guide-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.9rem;
+  margin-block-start: 0.65rem;
+}
+.two-col-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-block-start: 0.65rem;
+}
+.guide-card {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.guide-card h3 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1rem;
+}
+.guide-card p {
+  margin: 0 0 0.45rem;
+  font-size: 0.87rem;
+  color: var(--fg-muted);
+}
+.step-list {
+  margin: 0;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+.clean-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+}
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 0.85rem;
+  margin-block-start: 0.5rem;
+}
+.glossary-item {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.05rem;
+  scroll-margin-top: 1.25rem;
+}
+.glossary-item:target {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+.glossary-item h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.96rem;
+  color: var(--accent);
+}
+.glossary-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--fg);
+}
+.mt-sm { margin-block-start: 0.85rem !important; }

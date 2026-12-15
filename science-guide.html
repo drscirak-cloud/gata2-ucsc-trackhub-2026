@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Scientific Theory, Biophysics &amp; Methods Guide | GATA2 Variant Atlas (GRCh38)</title>
+  <meta name="description" content="Detailed biophysical theory, explicit bonded-zinc structural modeling, Kitagawa single-cell decomposition, AlphaGenome cis-regulatory benchmarks, and methodological limitations for the GATA2 Atlas (Research Use Only).">
+  <meta name="author" content="Sebahattin Cirak, MD">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/science-guide.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EG2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="webapp/styles.css">
+  <script src="webapp/guides.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-pill">Scientific Theory · Biophysics · Computational Methods</span>
+        <h1>Theoretical Framework, Benchmarks &amp; Methodological Limits</h1>
+        <p class="subtitle">
+          Technical documentation for hematologists, structural biophysicists, bioinformaticians, and peer reviewers inspecting the GATA2 Variant Ranking &amp; Enhancer Architecture Atlas.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="index.html">Back to Interactive Atlas</a>
+        <a class="btn btn-secondary" href="clinical-guide.html">Clinician Guide &amp; Glossary</a>
+        <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">Zenodo Archive</a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Cycle color theme">Theme: Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container guide-main">
+    <div class="disclaimer-banner" role="note" aria-label="Research tool disclaimer">
+      <strong>Research Resource Only:</strong>
+      All computational outputs presented in this atlas are academic research annotations derived from frozen, reproducible study code (Zenodo <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">DOI 10.5281/zenodo.24715172</a>; Research Square Preprint <a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">DOI 10.21203/rs.3.rs-12007760/v1</a>). They are not validated as a standalone clinical diagnostic device and must be interpreted within the documented physical and statistical boundaries below.
+    </div>
+
+    <nav class="guide-toc" aria-label="Scientific guide sections">
+      <a href="#section-dde">1. Explicit-Zn Biophysics &amp; &Delta;&Delta;E vs. &Delta;&Delta;G</a>
+      <a href="#section-atlas">2. 9,120 Atlas, 4.5 &Aring; Filter &amp; Benchmarks</a>
+      <a href="#section-singlecell">3. Single-Cell Kitagawa Decomposition &amp; Clonal Audit</a>
+      <a href="#section-cis">4. Bidirectional Multi-Organ Cis-Regulation</a>
+      <a href="#section-limits">5. Methodological Boundaries &amp; Reproducibility</a>
+    </nav>
+
+    <section id="section-dde" class="guide-section">
+      <h2>1. Explicit Bonded-Zinc Structural Biophysics (&Delta;&Delta;E, &Delta;SASA &amp; Force Audits)</h2>
+      <p>
+        GATA2 binds target DNA through two C4-type zinc fingers (ZF1: aa 293 to 322; ZF2: aa 349 to 388) connected by a 26-residue inter-finger linker (aa 323 to 348) and flanked by a basic C-terminal tail / nuclear localization signal (aa 389 to 404). Structural models in this atlas were built on two experimental templates: palindromic two-site DNA complex <code>PDB 4HCA</code> (human GATA2 span aa 291 to 400, 283 wild-type heavy-atom contacts &lt; 4.0 &Aring;, including <code>Arg398</code>) and single-site WGATAR DNA complex <code>PDB 4HC7</code> (aa 291 to 397, ending prior to <code>Arg398</code>; 172 contacts, 0 ZF1 contacts).
+      </p>
+      <div class="two-col-grid">
+        <article class="guide-card">
+          <h3>Why Explicit <code>Zn(CYM)<sub>4</sub><sup>2&minus;</sup></code> Parameterization Matters</h3>
+          <p>
+            Each Zn<sup>2+</sup> ion is tetrahedrally coordinated by four deprotonated cysteine thiolates (<code>CYM<sup>&minus;</sup></code>), modeled with AMBER14SB and bonded ZAFF zinc parameters in OpenMM 8.6.1 (neutral <code>CYS</code> at non-coordinating <code>Cys348</code>). Across all 36 minimized explicit-Zn complexes (wild-type plus 18 non-cysteine clinical and somatic alleles on 4HCA and 4HC7), tetrahedral S&ndash;Zn&ndash;S angles remained within 99.5&deg; to 119.1&deg; (max peptide &omega; deviation 4.86&deg;).
+          </p>
+          <p>
+            By contrast, 40 matched <strong>neutral Cys-SH control models</strong> (which omit metal charge polarization) produced a systematic <strong>+17.81 kcal/mol</strong> baseline offset on 4HCA, weak context-shift correlation (<code>r = 0.38, P = 0.23</code>; raw 4HCA <code>r = 0.66, P = 0.014</code>), and single-snapshot sign inversions for <code>p.Leu321Phe</code> (&minus;5.29), <code>p.Gly320Asp</code> (&minus;2.24), and <code>p.Ala372Thr</code> (&minus;5.11 kcal/mol).
+          </p>
+        </article>
+        <article class="guide-card">
+          <h3>What Static &Delta;&Delta;E Measures (and Why It Is Not &Delta;&Delta;G)</h3>
+          <p>
+            Static minimized interaction energies (&Delta;&Delta;E, kcal/mol, computed under implicit GBn2 solvent) capture local enthalpic and electrostatic perturbation on a single relaxed structure, without conformational entropy or explicit solvent reorganization. Consequently:
+          </p>
+          <ul class="clean-list">
+            <li><strong>Arginine electrostatics dominate 4HC7 &Delta;&Delta;E:</strong> <code>p.Arg361His</code> (+19.20 kcal/mol) exceeds Emberger-associated <code>p.Arg361Leu</code> (+15.85 kcal/mol), separating static electrostatic charge loss from lymphedema specificity.</li>
+            <li><strong>Non-arginine ZF2 alleles sit within ZF1 background:</strong> <code>p.Thr354Met</code> (+2.00), <code>p.Thr354Pro</code> (+0.77), <code>p.Thr354Lys</code> (+3.29), and <code>p.Ala372Thr</code> (+3.58) overlap the distal ZF1 4HC7 noise band (0.62 to 3.91 kcal/mol).</li>
+            <li><strong>Known implicit-solvent artifacts are audited explicitly:</strong> GBn2 compresses bonded Zn&ndash;S distances to 2.25 &Aring; vs. 2.34 &Aring; ZAFF equilibrium (&minus;836.0 kJ mol<sup>&minus;1</sup> nm<sup>&minus;1</sup> inward force), and DNA-free ZF2 hydrophobic &Delta;SASA drifts by +14.3 to +22.6 &Aring;<sup>2</sup> even for distal ZF1 controls.</li>
+            <li><strong>NMR &amp; species checks:</strong> Solution NMR audits confirm ZF2 (<code>PDB 5O9B</code>: 0.84 &Aring; on 4HCA, 0.89 &Aring; on 4HC7) and the ZF1 core (<code>PDB 6ZFV</code>: knuckle 1.25 &Aring;, helix 1.35 &Aring;, overall 4.12 &Aring; due to flexible &beta;-loop aa 303 to 312 at 4.53 &Aring;). Conversely, the Drosophila GATA1/FOG1 template (<code>1Y0J</code>) misses the selective human LMO4 disruption of <code>p.Gly320Asp</code>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="section-atlas" class="guide-section">
+      <h2>2. 9,120 Substitution Atlas, 4.5 &Aring; Proximity Filter &amp; Dual-Cohort Benchmarks</h2>
+      <p>
+        To evaluate variant prioritization without overfitting, we compared our parameter-free <strong>minimum 3D distance to DNA or Zn<sup>2+</sup></strong> (on explicit-Zn <code>4HCA</code>) against AlphaMissense and allele-specific GRCh38 REVEL (<code>dbNSFP 4.8a</code>) across three complementary benchmarks:
+      </p>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption>Summary of Structural and Sequence Predictor Performance across Functional and Clinical Cohorts</caption>
+          <thead>
+            <tr>
+              <th scope="col">Benchmark / Cohort</th>
+              <th scope="col">Sample Composition</th>
+              <th scope="col">3D Distance / 4.5 &Aring; Filter</th>
+              <th scope="col">AlphaMissense</th>
+              <th scope="col">GRCh38 REVEL</th>
+              <th scope="col">Key Takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Functional Assay Benchmark</th>
+              <td>16 core/adjacent tested alleles (13 LoF vs. 3 WT-like)</td>
+              <td>13/13 sens (75.3&ndash;100%), 3/3 spec (29.2&ndash;100%), AUC 1.000</td>
+              <td>Misflags 2/3 WT-like controls (&ge; 0.564: T347N, G392R)</td>
+              <td>Misflags 2/3 WT-like controls (&ge; 0.70: T347N, G392R)</td>
+              <td>4.5 &Aring; filter removes linker/flank threshold false positives</td>
+            </tr>
+            <tr>
+              <th scope="row">Kotmayer et al. (2025)</th>
+              <td>15 clinical P/LP vs. 39 gnomAD (post-hoc +3 Zn-Cys: 17 vs. 39)</td>
+              <td>AUC 0.908 (ZF2: 0.926; +3 Zn-Cys: 0.944; ZF2/tail: 0.963)</td>
+              <td>AUC 0.985</td>
+              <td>AUC 0.950</td>
+              <td>AlphaMissense leads global rank; 3D adds mechanistic class &amp; linker filter</td>
+            </tr>
+            <tr>
+              <th scope="row">NIH Hsu et al. (2026)</th>
+              <td>18 clinical vs. 38 gnomAD (8 alleles disjoint from Kotmayer)</td>
+              <td>AUC 0.890 (ZF2: 0.924; 8 disjoint: 0.845)</td>
+              <td>AUC 0.943 (8 disjoint: 0.914)</td>
+              <td>AUC 0.841 (8 disjoint: 0.837)</td>
+              <td>Replicates independently; 3D outperforms REVEL on NIH cohort</td>
+            </tr>
+            <tr>
+              <th scope="row">Inter-Finger Linker Audit</th>
+              <td>aa 323&ndash;348 (494 possible; 21 observed in gnomAD v4.1)</td>
+              <td>15/21 gnomAD alleles &gt; 4.5 &Aring; (6/21 in flexible loop / Lys324 &le; 4.5 &Aring;)</td>
+              <td>97.2% (480/494) all &amp; 95.2% (20/21) gnomAD flagged LP</td>
+              <td>High false-positive burden at fixed thresholds</td>
+              <td>Major calibration gap in sequence predictors flagged by 3D distance + linker context</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-sm">
+        Cross-database auditing also uncovered <strong>16 ClinVar/gnomAD discrepancies</strong>, including three direct Zn-coordinating cysteine substitutions (<code>p.Cys352Gly</code>, <code>p.Cys370Phe</code>, <code>p.Cys370Trp</code>). Three boundary alleles lie outside simple DNA/Zn loss-of-function classification and require dedicated mechanism-matched assays: activating somatic <code>p.Leu359Val</code> (3.47 &Aring;), LMO4-selective ZF1 surface variant <code>p.Gly320Asp</code> (6.14 &Aring;), and PKC-dependent C-terminal IDR variant <code>p.Ser447Arg</code> (outside the crystallized zinc-finger core).
+      </p>
+    </section>
+
+    <section id="section-singlecell" class="guide-section">
+      <h2>3. Donor-Balanced Single-Cell Kitagawa Decomposition &amp; Clonal Audit</h2>
+      <p>
+        In bone marrow CD34<sup>+</sup> scRNA-seq from 8 patients with manifest GATA2-MDS versus 4 healthy donors (<code>GSE135194</code>, 34,390 cells), bulk-averaged myeloid PU.1 (<em>SPI1</em>) target scores drop markedly (&minus;51.6% log1p on the 18-gene panel, exact two-sided Mann-Whitney <code>P = 0.0162, q<sub>4</sub> = 0.0646</code>; 7/8 patients below all controls). However, donor-balanced monocytic-dendritic progenitor proportions simultaneously collapse from 25.4% to 8.7% while megakaryocytic-erythroid progenitors expand from 20.2% to 39.6%.
+      </p>
+      <p>
+        Applying a proportion-weighted <strong>Kitagawa decomposition</strong> separates total donor difference into a <em>composition term</em> (shift in progenitor lineage proportions) and a <em>within-lineage term</em> (transcriptional shift inside matched progenitor states):
+      </p>
+      <ul class="clean-list">
+        <li><strong>18-gene PU.1 target panel:</strong> 56.9% of the total drop is attributable to progenitor composition (<code>Mono_DC_Prog</code> alone accounts for 53.5%).</li>
+        <li><strong>Marker-disjoint 11-gene PU.1 panel (excluding 7 lineage-defining markers):</strong> 69.4% is compositional, leaving a within-lineage estimate spanning zero (<code>&minus;0.0587</code>, 95% bootstrap CI <code>&minus;0.144 to +0.013</code>, 495-permutation <code>P = 0.1495</code>). Inside annotated HSC/MPPs, the difference is +0.6% (<code>P = 0.933</code>).</li>
+        <li><strong>Independent bulk cord-blood validation (<code>GSE282250</code>, day-10 CRISPR <code>p.Arg398Trp</code>, n = 3 vs. 2):</strong> Bulk <em>SPI1</em> stays flat (&minus;1.8%, PyDESeq2 <code>padj = 0.994</code>) because strong granulocytic expansion (<em>ELANE</em> +421.5%, Welch <code>P = 0.0032</code>) masks severe monocytic-dendritic depletion (<em>CD34</em> &minus;99.0%, <em>IRF8</em> &minus;97.4%, <em>CSF1R</em> &minus;91.1%, <em>CD14</em> &minus;69.9%).</li>
+        <li><strong>Exploratory chromosome-7q subclone audit (<code>PT1</code>, N = 1, 1,599 cells without single-cell cytogenetics):</strong> A reference-adjusted 2-component Gaussian mixture model separates 1,121 RNA-low (70.1%) from 478 RNA-high cells (Ashman <code>D = 2.20</code>, 18.7% ambiguous at posterior &lt; 0.80). All 6 expressed chr7q genes (<em>EZH2, CUX1, SAMD9L, SAMD9, KMT2C, CDK6</em>; <em>LUC7L2</em> 0 counts) drop significantly (HC3 <code>P &le; 6.95 &times; 10<sup>&minus;5</sup></code>) while the 14-gene PRC2 target panel stays neutral (overall <code>&beta; = &minus;0.0036</code>; 362 erythroid cells with 9 covariates <code>&beta; = +0.0157</code>). Unadjusted 2-GMMs fail on trisomy 8 (<code>PT2</code>) and der(1;7) (<code>PT8</code>, <code>&Delta;BIC = &minus;4.47</code>), demonstrating why RNA-only subclone assignments require explicit posterior uncertainty checks.</li>
+      </ul>
+    </section>
+
+    <section id="section-cis" class="guide-section">
+      <h2>4. Bidirectional Multi-Organ Cis-Regulatory Architecture (AlphaGenome)</h2>
+      <p>
+        Across a harmonized 524-kb GRCh38 window spanning six <em>GATA2</em> cis-regulatory elements (&minus;110 kb, Promoter, +9.5 kb, and 3' cRE1&ndash;cRE3) plus the lymphatic <em>PROX1</em> &minus;11 kb valve enhancer, tissue-resolved AlphaGenome scoring reveals bidirectional organ specificity that uncalibrated conservation scores obscure:
+      </p>
+      <ul class="clean-list">
+        <li><strong>AVI Phred conservation bias:</strong> Across 1,452 saturation SNVs in four windows (Intron 4 +9.5 kb and Exons 4&ndash;6), 0/1,452 variants were led by DNase, ATAC, ChIP, or RNA tracks; instead, 82.5% of non-coding hits were led by Cactus evolutionary conservation.</li>
+        <li><strong>Directional cell-type scoring (<code>GeneMaskLFCScorer</code>, 1-Mb window):</strong> Clinical Intron 4 (+9.5 kb) variants (<code>c.1017+532T&gt;A</code> &minus;0.28 to &minus;0.32; <code>c.1017+572C&gt;T</code> &minus;0.40 to &minus;0.54; +9.5 kb core SNV &minus;1.44 to &minus;1.62) selectively repress <em>GATA2</em> RNA in HSPCs, monocytes, dermal lymphatic endothelial cells (LEC), and vascular endothelium while sparing lung, kidney, neural, and liver epithelial lineages (+0.01 to +0.38). By contrast, synonymous Exon 3 <code>c.351C&gt;G</code> disrupts pan-organ splicing (+2.48 to +5.11).</li>
+        <li><strong>Opposite-sign neuronal silencer derepression (3' <code>cRE2</code> HCFP1):</strong> The 7 clinical HCFP1 SNVs (Tenney et al., 2023) in full-penetrance Cluster A cause <code>NR2F1</code> ChIP loss (&minus;0.50 to &minus;0.56) and neural DNase gain (+0.41 to +0.54) with near-zero hematopoietic <em>GATA2</em> RNA change (<code>|&Delta;| &le; 0.006</code>).</li>
+        <li><strong>Lymphatic valve axis (<em>PROX1</em> &minus;11 kb):</strong> Predicted 1-bp peak DNase reaches 4.28 in dermal LECs versus 0.31 in K562 and 0.30 in CD34<sup>+</sup> CMPs (13.8-fold enrichment), mirroring clinical lymphedema patterns across separate Kotmayer (2025, n = 218) and NIH Hsu (2026, n = 232) cohorts.</li>
+      </ul>
+    </section>
+
+    <section id="section-limits" class="guide-section">
+      <h2>5. Methodological Boundaries &amp; Open Reproducibility</h2>
+      <p>
+        Scientists reusing this dataset should account for three structural and statistical boundaries documented in the study: (1) static minimized implicit-solvent energies (&Delta;&Delta;E) are single-conformation approximations and cannot substitute for charge-corrected explicit-solvent alchemical free-energy perturbation (&Delta;&Delta;G) or QM/MM treatment of direct Cys4 zinc-bond breakage; (2) the functional benchmark includes 3 wild-type-like controls (yielding wide binomial specificity confidence intervals, 29.2% to 100%) and external cohorts have partial overlap (10/18 NIH alleles shared with Kotmayer, handled explicitly via the 8-allele disjoint analysis); and (3) published bone marrow scRNA-seq cohorts represent manifest MDS (N = 8 vs. 4) without paired single-cell DNA genotyping for chr7q copy-number confirmation.
+      </p>
+      <div class="detail-card">
+        <p><strong>Preprint (Research Square):</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">https://doi.org/10.21203/rs.3.rs-12007760/v1</a></p>
+        <p><strong>Frozen Zenodo Reproducibility Archive (SHA-256 verified):</strong> <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">https://doi.org/10.5281/zenodo.24715172</a></p>
+        <p><strong>UCSC Track Hub Manifest (GRCh38/hg38):</strong> <code>https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt</code></p>
+        <p><strong>Source Repository:</strong> <a target="_blank" rel="noopener" href="https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026">https://github.com/drscirak-cloud/gata2-ucsc-trackhub-2026</a> (CC BY 4.0)</p>
+      </div>
+    </section>
+
+    <div class="disclaimer-banner" role="note" aria-label="Footer research tool disclaimer">
+      <strong>Research Use Only:</strong>
+      This website and its underlying datasets are open academic research resources. They are not intended for autonomous clinical diagnosis, donor clearance, or therapeutic decision-making. For a plain-language clinical walkthrough and glossary, see the <a href="clinical-guide.html">Clinician &amp; Geneticist Guide</a>.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <a href="index.html">Interactive Atlas</a> &middot;
+        <a href="clinical-guide.html">Clinician Guide &amp; Glossary</a> &middot;
+        <a href="science-guide.html">Scientific Theory &amp; Methods</a> &middot;
+        <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">Zenodo DOI 10.5281/zenodo.24715172</a> &middot;
+        CC BY 4.0
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

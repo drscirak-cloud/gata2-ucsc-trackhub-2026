@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Clinician &amp; Geneticist Guide + Glossary | GATA2 Variant Atlas (GRCh38)</title>
+  <meta name="description" content="Plain-language clinical guide, 3-step variant interpretation walkthrough, and searchable glossary for the GATA2 Variant Ranking & Enhancer Architecture Atlas (Research Use Only).">
+  <meta name="author" content="Sebahattin Cirak, MD">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/clinical-guide.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EG2%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="webapp/styles.css">
+  <script src="webapp/guides.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="badge-pill">Clinician &amp; Geneticist Guide · Plain-Language Glossary</span>
+        <h1>How to Use the GATA2 Atlas in Clinical &amp; Genetic Practice</h1>
+        <p class="subtitle">
+          A practical guide to reading structural proximity, avoiding inter-finger linker false positives, selecting functional assays (ACMG PS3), and understanding every term in plain clinical language.
+        </p>
+      </div>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="index.html">Back to Interactive Atlas</a>
+        <a class="btn btn-secondary" href="science-guide.html">Scientific Theory &amp; Methods</a>
+        <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">Preprint</a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Cycle color theme">Theme: Auto</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container guide-main">
+    <div class="disclaimer-banner" role="note" aria-label="Research tool disclaimer">
+      <strong>Research Resource Only (Not a Diagnostic Device):</strong>
+      This atlas and companion guide are provided strictly for academic research, variant prioritization, and functional assay planning (ACMG/AMP PS3). They are not a certified medical device (IVD/CE/FDA) and must never be used alone to diagnose GATA2 deficiency, clear or exclude a family stem-cell donor, or replace formal ACMG/AMP classification, family segregation, hematologic evaluation, and genetic counseling.
+    </div>
+
+    <nav class="guide-toc" aria-label="Page sections">
+      <a href="#what-was-done">1. What This Study Did</a>
+      <a href="#three-steps">2. How to Use the Atlas (3 Steps)</a>
+      <a href="#case-examples">3. Three Clinical Examples</a>
+      <a href="#what-is-useful">4. What Is Useful vs. Limitations</a>
+      <a href="#glossary">5. Searchable Glossary (A–Z)</a>
+    </nav>
+
+    <section id="what-was-done" class="guide-section">
+      <h2>1. What This Study Did (Plain-Language Overview)</h2>
+      <p>
+        Heterozygous germline variants in <em>GATA2</em> (reference transcript <code>NM_032638.5</code>, UniProt <code>P23769</code>) cause a remarkably variable clinical spectrum: immunodeficiency (MonoMAC/DCML), myelodysplastic syndrome (MDS), acute myeloid leukemia (AML), primary lymphedema (Emberger syndrome), congenital hearing loss, and pulmonary alveolar proteinosis. In contrast, rare non-coding variants downstream of <em>GATA2</em> cause isolated hereditary congenital facial paresis (HCFP1) without blood disease.
+      </p>
+      <p>
+        Standard sequence-based variant predictors (such as AlphaMissense or REVEL) give a single probability score. While they perform strongly across the whole gene, they do not tell a clinician or geneticist <em>how</em> a variant damages GATA2, they frequently over-call benign population variants in the flexible inter-finger linker (residues 323 to 348) as "likely pathogenic", and they do not cover non-coding regulatory regions. This research atlas combines three complementary layers so that each variant can be inspected in biological context:
+      </p>
+      <div class="guide-cards-grid">
+        <article class="guide-card">
+          <span class="tag tag-teal">Layer 1 · Protein 3D Structure</span>
+          <h3>Direct DNA &amp; Zinc Contact Mapping</h3>
+          <p>
+            Every one of the 9,120 possible single amino-acid changes in GATA2 is mapped onto atomic 3D structures of the two zinc-finger domains bound to DNA. Variants within <strong>4.5 &Aring;</strong> of DNA or a structural zinc ion directly disrupt core binding or folding, whereas variants farther away in the inter-finger linker are frequently false positives from sequence predictors.
+          </p>
+        </article>
+        <article class="guide-card">
+          <span class="tag tag-violet">Layer 2 · Non-Coding DNA Regulation</span>
+          <h3>Organ-Specific Enhancers &amp; Silencers</h3>
+          <p>
+            Regulatory DNA switches around <em>GATA2</em> behave differently across organs. Intron 4 (+9.5 kb) enhancer variants lower GATA2 transcription in blood progenitors and lymphatic endothelium while sparing lung, kidney, and brain cells. By contrast, downstream 3' <code>cRE2</code> silencer variants act in the opposite direction in cranial motor neurons (HCFP1) while leaving blood expression unchanged.
+          </p>
+        </article>
+        <article class="guide-card">
+          <span class="tag tag-amber">Layer 3 · Bone Marrow Single Cells</span>
+          <h3>Progenitor Remodeling Context</h3>
+          <p>
+            Reanalysis of 34,390 published CD34<sup>+</sup> bone marrow cells shows that much of the apparent drop in myeloid PU.1 (<em>SPI1</em>) target expression in manifest GATA2-MDS (56.9% overall, 69.4% after removing overlapping markers) reflects loss of monocytic-dendritic progenitor cells rather than uniform transcriptional shutdown inside stem cells.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="three-steps" class="guide-section">
+      <h2>2. How to Use the Atlas in 3 Steps</h2>
+      <ol class="step-list">
+        <li>
+          <strong>Step 1: Search the variant in the Variant Lookup tab.</strong>
+          Enter the protein change (for example <code>p.Arg398Trp</code>, <code>R398W</code>, or residue <code>354</code>) in the <a href="index.html">Variant Lookup &amp; PS3 Router</a> tab. For intronic or non-coding variants (such as <code>c.1017+572C&gt;T</code>), open the <a href="index.html?tab=enhancers">Enhancers &amp; AlphaGenome</a> tab or search the 68-variant clinical registry at the bottom of that tab.
+        </li>
+        <li>
+          <strong>Step 2: Read the four key clinical indicators together.</strong>
+          Click any row to open the detail card. Check: (a) <strong>Domain</strong> (ZF1, Inter-Finger Linker, ZF2, Basic C-Tail/NLS, or disordered IDR), (b) <strong>3D Distance to DNA or Zn<sup>2+</sup></strong> (<code>&le; 4.5 &Aring;</code> indicates direct structural contact), (c) <strong>gnomAD v4.1 Allele Count</strong> (presence in large population cohorts argues against high-penetrance early disease, though incomplete penetrance must always be considered), and (d) whether the variant falls inside the <strong>Inter-Finger Linker Trap (aa 323 to 348)</strong>, where AlphaMissense flags 95.2% (20/21) of gnomAD population variants despite zero confirmed germline pathogenic variants in curated cohorts.
+        </li>
+        <li>
+          <strong>Step 3: Check the mechanism and Recommended PS3 Functional Assay.</strong>
+          Use the recommended assay box to see which laboratory test matches the variant's location (for example DNA-binding EMSA/luciferase for ZF2 DNA-contact sites, zinc-folding stability for Cys4 ligands, LMO4/FOG1 interaction assays for ZF1 surface sites like <code>p.Gly320Asp</code>, or PKC-stimulated transactivation for C-terminal IDR variants like <code>p.Ser447Arg</code>). Optionally click <em>View Codon in UCSC</em> or switch to the <em>3D Structure Viewer</em> to inspect the site visually.
+        </li>
+      </ol>
+    </section>
+
+    <section id="case-examples" class="guide-section">
+      <h2>3. Three Clinical Walkthrough Examples</h2>
+      <p>Click any example below to open it directly inside the interactive atlas:</p>
+      <div class="guide-cards-grid">
+        <article class="guide-card">
+          <span class="tag tag-red">Example A · Canonical Pathogenic Contact</span>
+          <h3><code>p.Arg396Trp</code> &amp; <code>p.Arg398Trp</code> (Basic C-Tail / NLS)</h3>
+          <p>
+            <code>p.Arg396Trp</code> sits <strong>2.76 &Aring;</strong> from DNA and is absent in gnomAD (<code>AC = 0</code>); <code>p.Arg398Trp</code> sits <strong>2.89 &Aring;</strong> from DNA (<code>gnomAD AC = 1</code>, reflecting rare adult-onset penetrance), both AlphaMissense <code>0.9999 (LP)</code> with direct minor-groove DNA contact loss.
+          </p>
+          <p><a class="btn btn-secondary" href="index.html?variant=R396W">Inspect p.Arg396Trp in Atlas</a></p>
+        </article>
+        <article class="guide-card">
+          <span class="tag tag-amber">Example B · AlphaMissense Linker Trap</span>
+          <h3><code>p.Thr347Asn</code> &amp; <code>p.Ala342Thr</code> (Linker)</h3>
+          <p>
+            AlphaMissense flags both linker substitutions as "Likely Pathogenic", yet <code>p.Thr347Asn</code> sits <strong>7.78 &Aring;</strong> from DNA/Zn<sup>2+</sup> (<code>&gt; 4.5 &Aring;</code>, wild-type-like in functional assays, <code>gnomAD AC = 2</code>) and <code>p.Ala342Thr</code> occurs 35 times in gnomAD v4.1 (<code>AC = 35</code>, flexible linker loop at 3.82 &Aring;). Prevents over-calling linker VUS without functional evidence.
+          </p>
+          <p><a class="btn btn-secondary" href="index.html?variant=T347N">Inspect p.Thr347Asn in Atlas</a></p>
+        </article>
+        <article class="guide-card">
+          <span class="tag tag-violet">Example C · Non-Coding Regulatory Contrast</span>
+          <h3><code>c.1017+572C&gt;T</code> vs. 3' <code>cRE2</code> HCFP1</h3>
+          <p>
+            The Intron 4 (+9.5 kb) enhancer variant suppresses <em>GATA2</em> in blood progenitors and lymphatic endothelium while sparing epithelial organs; many carriers remain asymptomatic (42.9% to 46.0% in published cohorts). Downstream 3' <code>cRE2</code> variants instead derepress neural <em>GATA2</em> (facial paresis) with unchanged blood RNA.
+          </p>
+          <p><a class="btn btn-secondary" href="index.html?tab=enhancers">Open Enhancers Tab</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="what-is-useful" class="guide-section">
+      <h2>4. What This Atlas Is Useful For vs. What It Cannot Do</h2>
+      <div class="two-col-grid">
+        <article class="guide-card">
+          <h3>Clinically &amp; Genetically Useful</h3>
+          <ul class="clean-list">
+            <li>Rapidly checking whether a rare <em>GATA2</em> VUS directly touches DNA or a structural Zn<sup>2+</sup> ion (<code>&le; 4.5 &Aring;</code>).</li>
+            <li>Spotting potential <strong>AlphaMissense false positives</strong> in the inter-finger linker (aa 323 to 348) before over-interpreting an incidental or family-donor VUS.</li>
+            <li>Selecting the biologically appropriate <strong>ACMG PS3 functional assay</strong> (avoiding false-negative assays when a variant acts via cofactor binding, splicing, or PKC signaling rather than simple DNA binding).</li>
+            <li>Distinguishing hemato-endothelial Intron 4 (+9.5 kb) enhancer variants from non-hematologic 3' neuronal silencer variants (HCFP1).</li>
+            <li>Viewing exact GRCh38 coordinates and curated clinical/gnomAD reference alleles directly in the UCSC Genome Browser.</li>
+          </ul>
+        </article>
+        <article class="guide-card">
+          <h3>Important Boundaries (Research Tool Only)</h3>
+          <ul class="clean-list">
+            <li><strong>Not a diagnostic classifier:</strong> Scores do not replace formal ACMG/AMP curation, clinical correlation, or multidisciplinary variant boards.</li>
+            <li><strong>Does not predict individual onset age or leukemia timing:</strong> Penetrance and MDS/AML progression depend heavily on secondary somatic events (such as monosomy 7, <em>ASXL1</em>, <em>SETBP1</em>, <em>STAG2</em>) and age.</li>
+            <li><strong>Static energy numbers (&Delta;&Delta;E) are not clinical severity scores:</strong> Positive &Delta;&Delta;E values reflect electrostatic charge changes in static 3D models (see <a href="science-guide.html#section-dde">Scientific Theory Guide</a>) and must not be read as a direct clinical prognosis scale.</li>
+            <li><strong>Cofactor &amp; C-IDR exceptions exist:</strong> Variants outside the 4.5 &Aring; DNA/Zn shell (such as ZF1 <code>p.Gly320Asp</code> or C-terminal <code>p.Ser447Arg</code>) can still alter protein-partner binding or signaling and require dedicated assays.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="glossary" class="guide-section">
+      <h2>5. Searchable Plain-Language Glossary (A–Z)</h2>
+      <p class="section-intro">
+        Type any abbreviation or symbol seen in the atlas (for example <code>Delta</code>, <code>PS3</code>, <code>AVI</code>, <code>linker</code>, <code>4HCA</code>, <code>SASA</code>) to filter definitions instantly.
+      </p>
+      <div class="controls-bar">
+        <label class="field field-grow">
+          <span>Filter glossary terms</span>
+          <input type="search" id="glossary-search" placeholder="e.g. ddE, 4.5 A, AlphaMissense, AVI, PS3, Kitagawa, SASA, gnomAD" autocomplete="off">
+        </label>
+      </div>
+      <p id="glossary-count" class="table-meta"></p>
+
+      <div id="glossary-list" class="glossary-grid">
+        <article class="glossary-item" id="term-ps3" data-keywords="ps3 acmg amp functional assay routing evidence">
+          <h3>ACMG PS3 Functional Assay Routing</h3>
+          <p>Under ACMG/AMP clinical genetics guidelines, <strong>PS3</strong> refers to well-established functional laboratory evidence showing that a variant impairs gene function. Because GATA2 variants disrupt different mechanisms (DNA binding, zinc-finger folding, LMO4/FOG1 partner binding, RNA splicing, or PKC signaling), this field recommends the specific experimental assay most likely to detect an effect for the selected variant.</p>
+        </article>
+
+        <article class="glossary-item" id="term-alphamissense" data-keywords="alphamissense am lp amb lb sequence predictor linker trap">
+          <h3>AlphaMissense Score (LP / Amb / LB)</h3>
+          <p>A deep-learning sequence-and-structure pathogenicity score ranging from 0 (likely benign, <code>LB</code>) to 1 (likely pathogenic, <code>LP</code>; threshold &ge; 0.564; intermediate values are ambiguous, <code>Amb</code>). Across GATA2 clinical cohorts AlphaMissense has high overall discrimination (AUC 0.914 to 0.985), but inside the <strong>Inter-Finger Linker (aa 323 to 348)</strong> it flags 95.2% (20/21) of healthy gnomAD variants as LP despite zero curated germline pathogenic variants there.</p>
+        </article>
+
+        <article class="glossary-item" id="term-alphagenome" data-keywords="alphagenome avi phred regulatory non-coding leading modality feature importance cactus">
+          <h3>AlphaGenome &amp; AVI Phred Score</h3>
+          <p><strong>AlphaGenome</strong> predicts how DNA sequence changes alter chromatin openness (DNase/ATAC), transcription-factor binding (ChIP), RNA expression, and RNA splicing across cell types. <strong>AVI Phred</strong> (AlphaGenome Variant Impact on a Phred scale, where 20 corresponds to top 1% and 30 to top 0.1%) summarizes overall impact. <em>Important caveat:</em> in our 1,452-SNV scan, 82.5% of non-coding AVI hits were led by evolutionary conservation (<em>Cactus</em>) rather than cell-type-specific chromatin or RNA tracks, so AVI Phred must always be read alongside tissue-specific RNA/DNase tracks.</p>
+        </article>
+
+        <article class="glossary-item" id="term-d3d" data-keywords="d3d structural damage benchmark priority ceff score">
+          <h3>3D Structural Damage (D<sub>3D</sub>) &amp; Benchmark Priority</h3>
+          <p>Composite research indices combining 3D proximity to DNA and Zn<sup>2+</sup> with structural confidence to rank missense substitutions within the zinc-finger core for experimental follow-up. Higher values indicate greater proximity to functional DNA/zinc contacts. These are research ranking scores, not clinical diagnostic probabilities.</p>
+        </article>
+
+        <article class="glossary-item" id="term-dde" data-keywords="dde delta e energy kcal mol binding affinity openmm implicit solvent delta g">
+          <h3>&Delta;&Delta;E (kcal/mol): Static Binding Energy Difference</h3>
+          <p>Shown in the 3D Structure tab and detail card for 18 modeled alleles. <strong>&Delta;&Delta;E</strong> measures the static potential-energy change between mutant and wild-type GATA2 bound to DNA in a minimized 3D computer model (in kilocalories per mole). Larger positive numbers mean stronger modeled disruption of DNA binding. <em>Clinical caution:</em> static &Delta;&Delta;E is <strong>not</strong> the full thermodynamic free energy (&Delta;&Delta;G) and is dominated by loss of positively charged arginines (for example <code>p.Arg361His</code> scores higher than Emberger-associated <code>p.Arg361Leu</code>). Never use &Delta;&Delta;E alone to rank clinical severity. See the <a href="science-guide.html#section-dde">Scientific Theory Guide</a> for full biophysical details.</p>
+        </article>
+
+        <article class="glossary-item" id="term-dsasa" data-keywords="dsasa delta s delta sasa solvent accessible surface area hydrophobic unfolding">
+          <h3>&Delta;SASA<sub>hyd</sub> (&Aring;<sup>2</sup>): Hydrophobic Surface Area Change</h3>
+          <p>Measures how much water-repelling (hydrophobic) interior of the zinc-finger core becomes exposed to solvent when a mutation is introduced in a DNA-free 3D model. In our study, this metric drifted positively even for distant control variants (+14.3 to +22.6 &Aring;<sup>2</sup>), showing why simple static surface-area scores cannot reliably replace experimental stability assays or explicit-solvent dynamics.</p>
+        </article>
+
+        <article class="glossary-item" id="term-dist" data-keywords="dna dist zn dist 4.5 angstrom proximity threshold filter">
+          <h3>DNA Distance &amp; Zn<sup>2+</sup> Distance (&Aring;, 4.5 &Aring; Threshold)</h3>
+          <p>The shortest 3D atomic distance (in &Aring;ngstr&ouml;ms; 1 &Aring; = 0.1 nm) from the mutated amino acid to either the DNA duplex or one of the two structural zinc ions (Zn<sup>2+</sup>) in the palindromic human GATA2 complex (<code>PDB 4HCA</code>). In our benchmark of 16 functionally tested core/adjacent alleles, a simple <strong>&le; 4.5 &Aring;</strong> cutoff captured all 13 loss-of-function variants (100% sensitivity) while excluding all 3 wild-type-like controls (100% specificity), including two linker/adjacent controls misflagged by AlphaMissense and REVEL. Variants marked <em>Outside core</em> lie in flexible regions outside the crystallized zinc-finger domain (aa 291 to 400).</p>
+        </article>
+
+        <article class="glossary-item" id="term-enhancers" data-keywords="enhancer +9.5 kb -110 kb intron 4 prox1 -11 kb 3' cre2 hcfp1 silencer">
+          <h3>Enhancers &amp; Silencers (+9.5 kb, &minus;110 kb, 3' cRE2, <em>PROX1</em> &minus;11 kb)</h3>
+          <p>Non-coding DNA switches that control where and how strongly <em>GATA2</em> (or its lymphatic target <em>PROX1</em>) is transcribed:
+          <strong>&minus;110 kb (G2DHE)</strong> is active almost exclusively in blood stem/progenitor cells;
+          <strong>+9.5 kb (Intron 4)</strong> drives GATA2 in both blood progenitors and lymphatic/vascular endothelial cells (clinical variants such as <code>c.1017+572C&gt;T</code> cause GATA2 deficiency, though ~43% to 46% of carriers remain asymptomatic);
+          <strong>3' cRE2</strong> is a neuronal silencer whose disruption causes isolated hereditary congenital facial paresis (HCFP1) without hematologic disease;
+          <strong><em>PROX1</em> &minus;11 kb</strong> is a lymphatic-valve enhancer regulated by GATA2 (13.8-fold enriched in lymphatic endothelium over blood progenitors).</p>
+        </article>
+
+        <article class="glossary-item" id="term-zinc" data-keywords="explicit zn cym4 neutral cys-sh zaff zinc finger coordination cys4">
+          <h3>Explicit Zn(CYM)<sub>4</sub><sup>2&minus;</sup> vs. Neutral Cys-SH Control</h3>
+          <p>Each GATA2 zinc finger is held in shape by one Zn<sup>2+</sup> ion covalently coordinated by four negatively charged cysteine sulfur atoms (<code>Zn(CYM)<sub>4</sub><sup>2&minus;</sup></code>). Standard automated software often omits the zinc charge and treats cysteines as neutral (<code>Cys-SH</code>), which introduced a systematic +17.81 kcal/mol energy offset and reversed energy signs for some variants. Our atlas therefore reports explicit bonded-zinc models alongside neutral controls for full transparency. Direct substitutions of the four zinc-coordinating cysteines (<code>Cys295/298/316/319</code> in ZF1; <code>Cys349/352/370/373</code> in ZF2) destroy the metal bridge directly.</p>
+        </article>
+
+        <article class="glossary-item" id="term-gnomad" data-keywords="gnomad ac allele count population frequency control">
+          <h3>gnomAD v4.1 Allele Count (AC)</h3>
+          <p>The number of times a specific variant was observed among ~807,000 sequenced individuals in the Genome Aggregation Database (gnomAD v4.1). An <code>AC = 0</code> means the variant is absent from the general population reference. Higher allele counts (especially in the inter-finger linker, such as <code>p.Ala342Thr</code> with AC = 35) argue against high-penetrance childhood disease, although ultra-rare pathogenic GATA2 alleles with incomplete penetrance can occasionally appear once (AC = 1) in population databases.</p>
+        </article>
+
+        <article class="glossary-item" id="term-kitagawa" data-keywords="kitagawa composition share within lineage single cell scrna pu1 spi1 gse135194">
+          <h3>Kitagawa Composition Share (Single-Cell Remodeling)</h3>
+          <p>A statistical decomposition separating two explanations for a lower gene-expression score in patient bone marrow: (1) <strong>Composition share</strong> (the patient has fewer monocytic-dendritic progenitor cells that normally express PU.1 target genes) versus (2) <strong>Within-lineage share</strong> (expression dropped inside each surviving cell type). In published GATA2-MDS bone marrow scRNA-seq data (<code>GSE135194</code>), shifted progenitor composition explained 56.9% of the 18-gene PU.1 score reduction (and 69.4% after removing overlapping lineage markers).</p>
+        </article>
+
+        <article class="glossary-item" id="term-linker" data-keywords="inter-finger linker trap aa 323 348 false positive">
+          <h3>Inter-Finger Linker Trap (aa 323 to 348)</h3>
+          <p>The flexible 26-amino-acid segment connecting Zinc Finger 1 and Zinc Finger 2. Although AlphaMissense labels 97.2% (480/494) of all possible substitutions and 95.2% (20/21) of gnomAD population alleles in this segment as "Likely Pathogenic", large curated clinical cohorts (Kotmayer 2025, ClinVar) contain zero confirmed germline pathogenic missense variants in the linker. Combining AlphaMissense with the 3D 4.5 &Aring; proximity check helps prevent false-positive pathogenicity calls in this region.</p>
+        </article>
+
+        <article class="glossary-item" id="term-mane" data-keywords="mane select nm_032638.5 p23769 grch38 hg38 transcript">
+          <h3>MANE Select (<code>NM_032638.5</code>) &amp; GRCh38 / hg38</h3>
+          <p><strong>MANE Select</strong> is the international clinical consensus reference transcript for human <em>GATA2</em> (480 amino acids, UniProt <code>P23769</code>, coding sequence on the minus strand of chromosome 3 in genome build <code>GRCh38/hg38</code>). Anchoring all variant reports to <code>NM_032638.5</code> avoids exon-numbering mismatches across laboratories.</p>
+        </article>
+
+        <article class="glossary-item" id="term-pdb" data-keywords="4hca 4hc7 pdb palindromic single site dna contacts">
+          <h3>PDB 4HCA vs. PDB 4HC7 &amp; DNA Contacts (&lt; 4.0 &Aring;)</h3>
+          <p>The two experimental X-ray crystal structures of GATA2-family zinc fingers bound to DNA used for 3D modeling: <strong>PDB 4HCA</strong> contains both zinc fingers bound to a two-site (palindromic) DNA motif and spans amino acids 291 to 400 (including hotspot <code>Arg398</code>); <strong>PDB 4HC7</strong> shows a single WGATAR DNA motif and ends at residue 397 (before <code>Arg398</code>). <strong>Local DNA contacts (&lt; 4.0 &Aring;)</strong> counts how many direct atomic touches the mutated residue makes with DNA before and after substitution.</p>
+        </article>
+
+        <article class="glossary-item" id="term-plddt" data-keywords="plddt alphafold confidence idr disordered">
+          <h3>AlphaFold pLDDT (0 to 100)</h3>
+          <p>Per-residue structural confidence score from AlphaFold (0 = unstructured/disordered, 100 = high atomic confidence). Inside the folded zinc fingers (ZF1 and ZF2), pLDDT is high (&gt; 80). In the N-terminal, central, and C-terminal intrinsically disordered regions (IDRs), low pLDDT (&lt; 50) reflects genuine native protein flexibility rather than modeling failure.</p>
+        </article>
+
+        <article class="glossary-item" id="term-domains" data-keywords="zf1 zf2 basic c-tail nls idr domain">
+          <h3>GATA2 Protein Domains (ZF1, Linker, ZF2, C-Tail/NLS, IDRs)</h3>
+          <p><strong>ZF1 (aa 293 to 322):</strong> stabilizes palindromic DNA binding and binds protein cofactors (FOG1, LMO4); hotspot for somatic AML mutations (e.g., <code>p.Leu321Phe</code>, <code>p.Gly320Asp</code>).
+          <strong>Linker (aa 323 to 348):</strong> flexible bridge between fingers (prone to AlphaMissense false positives).
+          <strong>ZF2 (aa 349 to 388):</strong> primary DNA-recognition zinc finger; major germline MDS/immunodeficiency/Emberger hotspot (<code>Thr354</code>, <code>Arg361</code>, <code>Cys373</code>).
+          <strong>Basic C-Tail / NLS (aa 389 to 404):</strong> positively charged DNA minor-groove anchor and nuclear localization signal (<code>Arg396</code>, <code>Arg398</code>).
+          <strong>N-TAD / Central / C-Terminal IDRs:</strong> flexible regulatory regions outside the crystallized zinc-finger core.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="disclaimer-banner" role="note" aria-label="Footer research tool disclaimer">
+      <strong>Reminder (Research Use Only):</strong>
+      Underlying computational datasets are frozen to match the study preprint (<a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">DOI 10.21203/rs.3.rs-12007760/v1</a>) and Zenodo archive (<a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">DOI 10.5281/zenodo.24715172</a>). Always integrate computational annotations with clinical genetics guidelines, family history, and laboratory testing. For equations, force-field audits, and methodological limits, see the <a href="science-guide.html">Scientific Theory &amp; Methods Guide</a>.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>
+        <a href="index.html">Interactive Atlas</a> &middot;
+        <a href="clinical-guide.html">Clinician Guide &amp; Glossary</a> &middot;
+        <a href="science-guide.html">Scientific Theory &amp; Methods</a> &middot;
+        <a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">Preprint DOI 10.21203/rs.3.rs-12007760/v1</a> &middot;
+        CC BY 4.0
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

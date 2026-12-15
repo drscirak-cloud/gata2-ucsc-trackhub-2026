@@ -10,6 +10,9 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 
 - **Preprint (Research Square, posted December 8, 2026):** [DOI 10.21203/rs.3.rs-12007760/v1](https://doi.org/10.21203/rs.3.rs-12007760/v1) ([researchsquare.com/article/rs-12007760/v1](https://www.researchsquare.com/article/rs-12007760/v1))
 - **Interactive Web Atlas & 3D Structure Viewer:** [https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/](https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/)
+- **Clinician & Geneticist Guide + Glossary (Plain Language):** [https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/clinical-guide.html](https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/clinical-guide.html)
+- **Scientific Theory, Biophysics & Methods Guide:** [https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/science-guide.html](https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/science-guide.html)
+- **Disclaimer:** Research Resource Only (not a certified medical device; supports academic research, variant prioritization, and ACMG/AMP PS3 functional assay planning).
 - **UCSC Track Hub URL (`hg38`):** `https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt`
 - **Direct UCSC Genome Browser Views:**
   - *GATA2* coding exons & Intron 4 (`+9.5 kb`) enhancer: [Open in UCSC (`chr3:128,480,500-128,488,000`)](https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&position=chr3:128480500-128488000)
@@ -31,7 +34,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 | `GRCh38/GATA2_AlphaGenome_1452_AVI_Phred.bw` | Nucleotide-level maximum AlphaGenome AVI Phred across 1,452 SNVs (`bigWig`) |
 | `GRCh38/GATA2_AlphaMissense_Mean_Score.bw` | Residue-level mean AlphaMissense score across 480 codons (`bigWig`) |
 | `GRCh38/GATA2_3D_Structural_Proximity.bw` | Residue-level 3D proximity to DNA or Cys4 zinc pocket (`bigWig`) |
-| `index.html`, `webapp/` | Static client-side web atlas (9,120 missense lookup, PS3 assay router, 1,452 AlphaGenome SNVs, explicit-Zn 3Dmol.js structure viewer, UCSC deep links) |
+| `index.html`, `clinical-guide.html`, `science-guide.html`, `webapp/` | Static client-side web atlas (9,120 missense lookup, Clinician/Biophysics views, interactive glossary tooltips, PS3 assay router, 1,452 AlphaGenome SNVs, explicit-Zn 3Dmol.js viewer, standalone clinical & scientific guides) |
 | `scripts/build_trackhub_and_webapp_data.py` | Deterministic builder regenerating all binary tracks and JSON bundles from primary supplementary tables |
 
 ## Rebuilding Binary Tracks and Web Data

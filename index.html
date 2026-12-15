@@ -41,9 +41,9 @@
         "citation": {
           "@id": "https://doi.org/10.21203/rs.3.rs-12007760/v1"
         },
-        "version": "2.0.1",
+        "version": "2.1.0",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-15",
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "isAccessibleForFree": true,
         "inLanguage": "en",
@@ -155,11 +155,11 @@
   <script src="https://3dmol.org/build/3Dmol-min.js" defer></script>
   <script src="webapp/app.js" defer></script>
 </head>
-<body>
+<body data-view-mode="clinician">
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="badge-pill">GRCh38 / hg38 · NM_032638.5 · UniProt P23769</span>
+        <span class="badge-pill">GRCh38 / hg38 · NM_032638.5 · UniProt P23769 · Research Resource</span>
         <h1>GATA2 Variant Ranking &amp; Enhancer Architecture Atlas</h1>
         <p class="subtitle">
           Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture.
@@ -167,11 +167,17 @@
         </p>
       </div>
       <div class="header-actions">
-        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">
+        <a class="btn btn-primary" href="clinical-guide.html">
+          Clinician Guide &amp; Glossary
+        </a>
+        <a class="btn btn-secondary" href="science-guide.html">
+          Scientific Theory
+        </a>
+        <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;hubUrl=https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/hub.txt&amp;position=chr3:128480500-128488000">
           Open in UCSC Browser
         </a>
         <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">
-          Preprint (Research Square)
+          Preprint
         </a>
         <a class="btn btn-secondary" target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">
           Zenodo Archive
@@ -184,48 +190,91 @@
   </header>
 
   <main class="container">
+    <div class="disclaimer-banner" role="note" aria-label="Research tool disclaimer">
+      <strong>Research Resource Only (Not a Diagnostic Device):</strong>
+      This atlas supports academic research, variant prioritization, and ACMG/AMP PS3 functional assay planning. It is not a certified medical device and does not replace formal clinical variant classification, family segregation, hematologic evaluation, or genetic counseling. Hover or click any <span aria-hidden="true"><strong>ⓘ</strong></span> icon for plain-language explanations, or read the <a href="clinical-guide.html">Clinician Guide &amp; Glossary</a> and <a href="science-guide.html">Scientific Theory &amp; Methods</a>.
+    </div>
+
+    <div class="audience-bar" aria-label="Display mode and companion guides">
+      <div class="mode-group">
+        <span class="mode-label">Display Mode:</span>
+        <div class="mode-switch" role="group" aria-label="Switch between Clinician and Full Biophysics view">
+          <button type="button" id="mode-clinician" class="mode-btn" aria-pressed="true">Clinician &amp; Geneticist View</button>
+          <button type="button" id="mode-scientist" class="mode-btn" aria-pressed="false">Full Biophysics View</button>
+        </div>
+      </div>
+      <div class="guide-links-row">
+        <a class="chip" href="clinical-guide.html">New here? Clinician Guide &amp; Glossary &rarr;</a>
+        <a class="chip" href="science-guide.html">Biophysical Theory &amp; Methods &rarr;</a>
+      </div>
+    </div>
+
     <section class="kpi-grid" aria-label="Study metrics summary">
       <article class="kpi-card">
-        <span class="kpi-label">Computational Missense Atlas</span>
+        <span class="kpi-label">Computational Missense Atlas <button type="button" class="info-tip-btn" data-tip="atlas" aria-label="Explain Computational Missense Atlas">i</button></span>
         <strong class="kpi-value">9,120</strong>
-        <span class="kpi-note">480 codons &times; 19 substitutions (2,812 hg38 SNV-accessible)</span>
+        <span class="kpi-note kpi-note-clin">Every possible amino-acid change in GATA2 (480 codons), mapped to 3D DNA/Zn contacts and recommended functional tests.</span>
+        <span class="kpi-note kpi-note-sci">480 codons &times; 19 substitutions (2,812 hg38 SNV-accessible)</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Bone Marrow Progenitor Share</span>
+        <span class="kpi-label">Bone Marrow Progenitor Share <button type="button" class="info-tip-btn" data-tip="kitagawa" aria-label="Explain Bone Marrow Progenitor Share">i</button></span>
         <strong class="kpi-value">56.9% (53.5% Mono/DC)</strong>
-        <span class="kpi-note">GSE135194 MDS vs. HD 18-gene PU.1: 56.9% composition (Mono/DC 8.7% vs 25.4%; P = 0.016, q = 0.065)</span>
+        <span class="kpi-note kpi-note-clin">Most of the drop in myeloid PU.1 score in GATA2-MDS reflects loss of monocytic-dendritic progenitor cells rather than uniform shutdown.</span>
+        <span class="kpi-note kpi-note-sci">GSE135194 MDS vs. HD 18-gene PU.1: 56.9% composition (Mono/DC 8.7% vs 25.4%; P = 0.016, q = 0.065)</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">Within-ZF Clinical &amp; Assay Ranking</span>
+        <span class="kpi-label">Within-ZF Clinical &amp; Assay Ranking <button type="button" class="info-tip-btn" data-tip="dist45" aria-label="Explain 4.5 Angstrom structural ranking">i</button></span>
         <strong class="kpi-value">AUC 0.908 / 0.890</strong>
-        <span class="kpi-note">Kotmayer (15 vs. 39; post-hoc 17 vs. 39: 0.944, ZF2/tail 17 vs. 29: 0.963), NIH Hsu 2026 (18 vs. 38; REVEL 0.841), Functional (13 vs. 3: 1.000)</span>
+        <span class="kpi-note kpi-note-clin">A simple 4.5 &Aring; DNA/Zn contact check separates 13/13 impaired alleles from 3/3 controls and flags AlphaMissense linker false positives.</span>
+        <span class="kpi-note kpi-note-sci">Kotmayer (15 vs. 39; post-hoc 17 vs. 39: 0.944, ZF2/tail 17 vs. 29: 0.963), NIH Hsu 2026 (18 vs. 38; REVEL 0.841), Functional (13 vs. 3: 1.000)</span>
       </article>
       <article class="kpi-card">
-        <span class="kpi-label">AlphaGenome Regulatory &amp; Hotspot Scan</span>
+        <span class="kpi-label">AlphaGenome Regulatory &amp; Hotspot Scan <button type="button" class="info-tip-btn" data-tip="avi" aria-label="Explain AlphaGenome scan">i</button></span>
         <strong class="kpi-value">1,452 SNVs</strong>
-        <span class="kpi-note">Intron 4 (+9.5 kb, peak AVI 33.55), Exon 4 (ZF1), Exon 5 (ZF2), Exon 6</span>
+        <span class="kpi-note kpi-note-clin">Maps Intron 4 (+9.5 kb) blood/lymphatic enhancers vs. neuronal 3' silencer variants (HCFP1) and coding splicing hotspots.</span>
+        <span class="kpi-note kpi-note-sci">Intron 4 (+9.5 kb, peak AVI 33.55), Exon 4 (ZF1), Exon 5 (ZF2), Exon 6</span>
       </article>
     </section>
 
     <div class="tabs-shell">
       <div class="tablist" focusgroup="tablist nomemory" aria-label="GATA2 atlas views">
         <button type="button" id="tab-atlas" class="tab-btn" aria-selected="true" focusgroupstart>
-          Variant Lookup &amp; PS3 Router (9,120)
+          Variant Lookup (9,120)
         </button>
         <button type="button" id="tab-enhancers" class="tab-btn" aria-selected="false">
-          Enhancers &amp; AlphaGenome (1,452 SNVs)
+          Enhancers &amp; AlphaGenome
         </button>
         <button type="button" id="tab-structure" class="tab-btn" aria-selected="false">
-          3D Structure Viewer (4HCA / 4HC7)
+          3D Structure (4HCA/4HC7)
         </button>
         <button type="button" id="tab-ucsc" class="tab-btn" aria-selected="false">
-          UCSC Track Hub &amp; Citation
+          UCSC Hub &amp; Citation
+        </button>
+        <button type="button" id="tab-guide" class="tab-btn" aria-selected="false">
+          Guide &amp; Glossary
         </button>
       </div>
 
       <!-- TAB 1: 9,120 Missense Atlas & PS3 Functional Assay Router -->
       <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas">
         <div class="panel-inner">
+          <details class="quickstart-box" open>
+            <summary>Start Here: How to Interpret a GATA2 Variant in 3 Steps (Research Use Only)</summary>
+            <div class="quickstart-grid">
+              <div class="quickstart-step">
+                <strong>1. Search Your Variant</strong>
+                Type a protein change (e.g., <code>R398W</code>, <code>p.Thr354Met</code>, <code>A342T</code>) or codon number below and click the row to open its clinical summary card.
+              </div>
+              <div class="quickstart-step">
+                <strong>2. Check 4.5 &Aring; Contact &amp; Linker Trap</strong>
+                Variants &le; 4.5 &Aring; from DNA or Zn<sup>2+</sup> directly disrupt core function. In the Inter-Finger Linker (aa 323 to 348), AlphaMissense flags 95.2% of healthy gnomAD variants as "LP".
+              </div>
+              <div class="quickstart-step">
+                <strong>3. Match the Right PS3 Assay</strong>
+                Read the Recommended PS3 Functional Assay, verify population count (<code>gnomAD AC</code>), or open the full <a href="clinical-guide.html">Clinician Guide</a> / <a href="science-guide.html">Scientific Theory</a>.
+              </div>
+            </div>
+          </details>
           <div class="controls-bar">
             <label class="field field-grow">
               <span>Search variant, residue, or HGVS</span>
@@ -273,6 +322,8 @@
             <button type="button" class="chip" data-preset="C373R">p.Cys373Arg</button>
             <button type="button" class="chip" data-preset="L321F">p.Leu321Phe (ZF1 AML)</button>
             <button type="button" class="chip" data-preset="L359V">p.Leu359Val</button>
+            <button type="button" class="chip" data-preset="T347N">p.Thr347Asn (Linker Trap)</button>
+            <button type="button" class="chip" data-preset="A342T">p.Ala342Thr (gnomAD AC=35)</button>
             <button type="button" class="chip" data-preset="">Reset</button>
           </div>
 
@@ -299,31 +350,48 @@
                     </button>
                   </th>
                   <th scope="col" data-type="text">
-                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
-                      Domain <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                        Domain <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="domains" aria-label="Explain GATA2 Domains">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
-                      AlphaMissense <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                        AlphaMissense <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="alphamissense" aria-label="Explain AlphaMissense">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
-                      DNA Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                        DNA Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="dist45" aria-label="Explain DNA Distance">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
-                      Zn Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                        Zn Dist (&Aring;) <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="zinc" aria-label="Explain Zinc Distance">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
-                      gnomAD AC <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="atlas-table" command="--sort" aria-description="Sortable">
+                        gnomAD AC <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="gnomad" aria-label="Explain gnomAD Allele Count">i</button>
+                    </div>
                   </th>
-                  <th scope="col">Recommended PS3 Functional Assay</th>
+                  <th scope="col">
+                    Recommended PS3 Functional Assay <button type="button" class="info-tip-btn" data-tip="ps3" aria-label="Explain PS3 Functional Assay">i</button>
+                  </th>
                 </tr>
               </thead>
               <tbody id="atlas-tbody">
@@ -334,7 +402,7 @@
                   <td data-value="0.9999">0.9999 (LP)</td>
                   <td data-value="2.89">2.89</td>
                   <td data-value="17.53">17.53</td>
-                  <td data-value="0">0</td>
+                  <td data-value="1">1</td>
                   <td>Palindromic / PROX1 -11 kb DNA Binding + Nuclear Localization</td>
                 </tr>
               </tbody>
@@ -403,19 +471,28 @@
                     </button>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
-                      AVI Phred <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                        AVI Phred <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="avi" aria-label="Explain AVI Phred Score">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="text">
-                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
-                      Leading Modality <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                        Leading Modality <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="modality" aria-label="Explain Leading Modality">i</button>
+                    </div>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
-                      Feature Importance <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="snv-table" command="--sort" aria-description="Sortable">
+                        Feature Importance <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="modality" aria-label="Explain Feature Importance">i</button>
+                    </div>
                   </th>
                 </tr>
               </thead>
@@ -479,9 +556,12 @@
                     </button>
                   </th>
                   <th scope="col" data-type="number">
-                    <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
-                      Held-Out Score <span class="sort-icon" aria-hidden="true"></span>
-                    </button>
+                    <div class="th-flex">
+                      <button type="button" commandfor="reg-table" command="--sort" aria-description="Sortable">
+                        Held-Out Score <span class="sort-icon" aria-hidden="true"></span>
+                      </button>
+                      <button type="button" class="info-tip-btn" data-tip="d3d" aria-label="Explain Held-Out Score">i</button>
+                    </div>
                   </th>
                   <th scope="col">UCSC Locus</th>
                 </tr>
@@ -547,14 +627,17 @@
                 <tr>
                   <th scope="col">Variant</th>
                   <th scope="col">Domain</th>
-                  <th scope="col">Explicit Zn &Delta;&Delta;E (4HCA / 4HC7)</th>
-                  <th scope="col">Neutral Cys-SH &Delta;&Delta;E (4HCA / 4HC7)</th>
-                  <th scope="col">4HCA DNA Contacts (&lt;4.0 &Aring;)</th>
+                  <th scope="col">Explicit Zn &Delta;&Delta;E (4HCA / 4HC7) <button type="button" class="info-tip-btn" data-tip="dde" aria-label="Explain Explicit Zn delta-delta-E">i</button></th>
+                  <th scope="col">Neutral Cys-SH &Delta;&Delta;E (4HCA / 4HC7) <button type="button" class="info-tip-btn" data-tip="zinc" aria-label="Explain Neutral Cys-SH Control">i</button></th>
+                  <th scope="col">4HCA DNA Contacts (&lt;4.0 &Aring;) <button type="button" class="info-tip-btn" data-tip="pdb" aria-label="Explain 4HCA DNA Contacts">i</button></th>
                   <th scope="col">Clinical Context</th>
                 </tr>
               </thead>
               <tbody id="energ-tbody"></tbody>
             </table>
+          </div>
+          <div class="disclaimer-inline" role="note">
+            <strong>Biophysical Interpretation Note (Research Use Only):</strong> Static &Delta;&Delta;E (kcal/mol) values reflect single-conformation implicit-solvent electrostatic perturbation (dominated by arginine charge loss) and are not thermodynamic free energies (&Delta;&Delta;G) or clinical severity scores. See the <a href="science-guide.html#section-dde">Scientific Theory Guide</a> for force-field, GBn2, and &Delta;SASA audits.
           </div>
         </div>
       </div>
@@ -616,12 +699,107 @@
           </div>
         </div>
       </div>
+
+      <!-- TAB 5: Guide & Glossary -->
+      <div role="tabpanel" id="panel-guide" aria-labelledby="tab-guide" hidden="until-found">
+        <div class="panel-inner">
+          <h2>How to Use This Atlas &amp; Understand the Terms</h2>
+          <p class="section-intro">
+            Choose the companion documentation page tailored to your role, try one of the interactive clinical examples below, or search key concepts directly.
+          </p>
+
+          <div class="disclaimer-banner" role="note">
+            <strong>Research Resource Only:</strong>
+            This web atlas and its companion guides are academic research tools built on frozen, reproducible computational study data. They are not certified diagnostic devices and must always be combined with formal ACMG/AMP curation, clinical evaluation, and genetic counseling.
+          </div>
+
+          <div class="two-col-grid">
+            <article class="guide-card">
+              <span class="tag tag-teal">For Clinicians &amp; Clinical Geneticists</span>
+              <h3>Clinician Guide &amp; Full A&ndash;Z Glossary</h3>
+              <p>
+                Plain-language explanation of what this study did, how to interpret a GATA2 variant in 3 steps, how to recognize the AlphaMissense Inter-Finger Linker trap, what is clinically useful vs. not, and a complete searchable A&ndash;Z glossary of every metric.
+              </p>
+              <div style="margin-top:auto;padding-top:0.35rem">
+                <a class="btn btn-primary" href="clinical-guide.html">Open Clinician Guide &amp; Glossary &rarr;</a>
+              </div>
+            </article>
+            <article class="guide-card">
+              <span class="tag tag-violet">For Scientists &amp; Biophysicists</span>
+              <h3>Scientific Theory, Biophysics &amp; Limitations</h3>
+              <p>
+                Deep technical overview of explicit bonded-zinc <code>Zn(CYM)<sub>4</sub><sup>2&minus;</sup></code> modeling vs. neutral Cys-SH controls, why static &Delta;&Delta;E differs from &Delta;&Delta;G, GBn2 &amp; &Delta;SASA audits, Kitagawa single-cell decomposition, and bidirectional AlphaGenome cis-regulation.
+              </p>
+              <div style="margin-top:auto;padding-top:0.35rem">
+                <a class="btn btn-secondary" href="science-guide.html">Open Scientific Theory Guide &rarr;</a>
+              </div>
+            </article>
+          </div>
+
+          <h2 class="mt-lg">Interactive Walkthrough Examples</h2>
+          <div class="guide-cards-grid">
+            <article class="guide-card">
+              <span class="tag tag-red">1. Direct DNA Contact</span>
+              <h3><code>p.Arg396Trp</code> (2.76 &Aring; to DNA)</h3>
+              <p>Canonical germline pathogenic hotspot in the Basic C-Tail / NLS, absent in gnomAD (<code>AC = 0</code>), direct minor-groove DNA contact loss.</p>
+              <button type="button" class="btn btn-secondary" data-jump-variant="R396W">Open p.Arg396Trp in Lookup</button>
+            </article>
+            <article class="guide-card">
+              <span class="tag tag-amber">2. Linker False-Positive Trap</span>
+              <h3><code>p.Thr347Asn</code> (Linker, 7.78 &Aring;, WT-like)</h3>
+              <p>Flagged as "Likely Pathogenic" (0.9934) by AlphaMissense despite sitting 7.78 &Aring; from DNA/Zn<sup>2+</sup> (&gt; 4.5 &Aring;) and showing wild-type activity in functional assays (<code>gnomAD AC = 2</code>).</p>
+              <button type="button" class="btn btn-secondary" data-jump-variant="T347N">Open p.Thr347Asn in Lookup</button>
+            </article>
+            <article class="guide-card">
+              <span class="tag tag-violet">3. Non-Coding Regulatory Switches</span>
+              <h3>Intron 4 (+9.5 kb) vs. 3' <code>cRE2</code> HCFP1</h3>
+              <p>Compare hemato-endothelial enhancer loss (Intron 4) against opposite-sign neuronal silencer derepression (facial paresis, unchanged blood RNA).</p>
+              <button type="button" class="btn btn-secondary" data-jump-tab="tab-enhancers">Open Enhancers &amp; AlphaGenome</button>
+            </article>
+          </div>
+
+          <h2 class="mt-lg">Quick Term Reference (Hover or Click any ⓘ Icon Anywhere in the App)</h2>
+          <div class="glossary-grid">
+            <article class="glossary-item">
+              <h3>DNA / Zn Dist (&le; 4.5 &Aring;)</h3>
+              <p>Shortest 3D atomic distance from the substituted amino acid to DNA or structural Zn<sup>2+</sup> in <code>PDB 4HCA</code>. Values &le; 4.5 &Aring; captured 13/13 functionally impaired alleles and excluded 3/3 controls. <a href="clinical-guide.html#term-dist">Full note</a></p>
+            </article>
+            <article class="glossary-item">
+              <h3>&Delta;&Delta;E (kcal/mol) &amp; &Delta;SASA (&Aring;<sup>2</sup>)</h3>
+              <p>Static 3D model interaction energy difference (&Delta;&Delta;E, not thermodynamic &Delta;&Delta;G) and hydrophobic surface change (&Delta;SASA). Useful for biophysical mechanism context, not as a standalone clinical severity score. <a href="clinical-guide.html#term-dde">Full note</a></p>
+            </article>
+            <article class="glossary-item">
+              <h3>AlphaMissense &amp; Linker Trap</h3>
+              <p>Sequence-structure pathogenicity score (0 to 1). Strong globally, but flags 95.2% (20/21) of healthy gnomAD variants in the Inter-Finger Linker (aa 323 to 348) as LP. <a href="clinical-guide.html#term-linker">Full note</a></p>
+            </article>
+            <article class="glossary-item">
+              <h3>Recommended PS3 Assay</h3>
+              <p>Guides laboratory geneticists to the experiment that actually tests the variant's mechanism (DNA binding, zinc folding, LMO4/FOG1 binding, splicing, or PKC signaling). <a href="clinical-guide.html#term-ps3">Full note</a></p>
+            </article>
+            <article class="glossary-item">
+              <h3>AVI Phred &amp; Leading Modality</h3>
+              <p>AlphaGenome non-coding impact score (&ge; 20 top 1%, &ge; 30 top 0.1%). Because 82.5% of non-coding hits are conservation-led (Cactus), always check tissue-specific DNase/RNA tracks too. <a href="clinical-guide.html#term-alphagenome">Full note</a></p>
+            </article>
+            <article class="glossary-item">
+              <h3>Kitagawa Composition Share</h3>
+              <p>Separates loss of monocytic-dendritic progenitor cell proportion (56.9% to 69.4% of the PU.1 drop in GATA2-MDS) from transcriptional change inside matched cells. <a href="clinical-guide.html#term-kitagawa">Full note</a></p>
+            </article>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <p>GATA2 Variant Ranking &amp; Enhancer Architecture Atlas (v2.0.1) &middot; GRCh38/hg38 &middot; MANE Select <code>NM_032638.5</code> &middot; <a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">Preprint DOI 10.21203/rs.3.rs-12007760/v1</a> &middot; <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">Zenodo DOI 10.5281/zenodo.24715172</a> &middot; CC BY 4.0</p>
+      <p>
+        GATA2 Variant Ranking &amp; Enhancer Architecture Atlas (v2.1.0 &middot; UI &amp; Guides update; frozen v3 study data unchanged) &middot; Research Use Only &middot;
+        <a href="clinical-guide.html">Clinician Guide &amp; Glossary</a> &middot;
+        <a href="science-guide.html">Scientific Theory</a> &middot;
+        <a target="_blank" rel="noopener" href="https://doi.org/10.21203/rs.3.rs-12007760/v1">Preprint DOI 10.21203/rs.3.rs-12007760/v1</a> &middot;
+        <a target="_blank" rel="noopener" href="https://doi.org/10.5281/zenodo.24715172">Zenodo DOI 10.5281/zenodo.24715172</a> &middot;
+        CC BY 4.0
+      </p>
     </div>
   </footer>
 </body>
