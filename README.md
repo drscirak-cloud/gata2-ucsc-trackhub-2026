@@ -4,7 +4,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 
 > **Resolving phenotypic variation in GATA2 dysfunction through progenitor remodeling, structural mapping, and cis-regulatory architecture**  
 > Sebahattin Cirak ([ORCID 0009-0001-1011-2618](https://orcid.org/0009-0001-1011-2618))  
-> Division of Pediatric Neurology, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center & German Center for Child and Adolescent Health (DZKJ), partner site Ulm
+> Division of Neuropediatrics, Metabolics and Social Pediatrics, Department of Pediatrics and Adolescent Medicine, Ulm University Medical Center & German Center for Child and Adolescent Health (DZKJ), partner site Ulm
 
 ## Live Resources
 
