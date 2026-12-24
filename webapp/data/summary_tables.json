@@ -3,230 +3,239 @@
     {
       "Variant (HGVS)": "T354M (p.Thr354Met)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+6.55 / +2.00",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+17.21 / +1.98",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+37.30 / +8.47 (+21.57 / -7.20)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "0\u21920 / 0\u21920"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+6.55 / +2.00",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+17.21 / +1.98",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+37.30 / +8.47 (+21.57 / -7.20)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "0→0 / 0→0"
     },
     {
       "Variant (HGVS)": "T354P (p.Thr354Pro)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+2.02 / +0.77",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+15.08 / +2.30",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+60.46 / +19.87 (+35.98 / -6.36)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "0\u21920 / 0\u21920"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+2.02 / +0.77",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+15.08 / +2.30",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+60.46 / +19.87 (+35.98 / -6.36)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "0→0 / 0→0"
     },
     {
       "Variant (HGVS)": "R361P (p.Arg361Pro)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+24.20 / +20.82",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+31.00 / +21.68",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+101.31 / +56.86 (+94.50 / +50.82)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "18\u21923 / 18\u21923"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+24.20 / +20.82",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+31.00 / +21.68",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+101.31 / +56.86 (+94.50 / +50.82)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "18→3 / 18→3"
     },
     {
       "Variant (HGVS)": "R362Q (p.Arg362Gln)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+3.63 / +6.74",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+28.29 / +11.13",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+37.12 / +37.12 (+31.24 / +31.24)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "11\u219211 / 10\u219211"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+3.63 / +6.74",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+28.29 / +11.13",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+37.12 / +37.12 (+31.24 / +31.24)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "11→11 / 10→11"
     },
     {
       "Variant (HGVS)": "L359V (p.Leu359Val)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+2.78 / +3.86",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+21.24 / +5.61",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+15.05 / +27.01 (+2.17 / +12.94)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "5\u21921 / 4\u21924"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+2.78 / +3.86",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+21.24 / +5.61",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+15.05 / +27.01 (+2.17 / +12.94)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "5→1 / 4→4"
     },
     {
       "Variant (HGVS)": "C370F (p.Cys370Phe)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Direct Cys4 Zn-ligand substitution",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+4.86 / +3.15",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-25.60 / -41.55 (-30.10 / -42.94)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "\u2013 / 0\u21920"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "Direct Cys4 Zn-ligand substitution",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+4.86 / +3.15",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "-25.60 / -41.55 (-30.10 / -42.94)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "– / 0→0"
     },
     {
       "Variant (HGVS)": "A372T (p.Ala372Thr)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "-5.11 / +3.58",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+15.84 / +4.20",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-20.21 / +17.91 (-45.93 / -7.26)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "5\u219210 / 5\u21928"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "-5.11 / +3.58",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+15.84 / +4.20",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "-20.21 / +17.91 (-45.93 / -7.26)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "5→10 / 5→8"
     },
     {
       "Variant (HGVS)": "C373R (p.Cys373Arg)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Direct Cys4 Zn-ligand substitution",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+8.72 / N/A",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "-14.09 / -13.25 (+3.99 / +5.69)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "\u2013 / 0\u21920"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "Direct Cys4 Zn-ligand substitution",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+8.72 / N/A",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "-14.09 / -13.25 (+3.99 / +5.69)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "– / 0→0"
     },
     {
       "Variant (HGVS)": "R396Q (p.Arg396Gln)",
       "Domain": "Basic C-Tail / NLS",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+9.69 / +18.80",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+35.86 / +20.46",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+23.78 / +23.78 (+0.96 / +0.96)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "48\u219231 / 49\u219229"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+9.69 / +18.80",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+35.86 / +20.46",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+23.78 / +23.78 (+0.96 / +0.96)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "48→31 / 49→29"
     },
     {
       "Variant (HGVS)": "R396W (p.Arg396Trp)",
       "Domain": "Basic C-Tail / NLS",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+13.86 / +33.28",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+24.22 / +12.39",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+230.76 / +29.12 (+228.73 / +25.29)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "48\u219242 / 49\u219241"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+13.86 / +33.28",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+24.22 / +12.39",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+230.76 / +29.12 (+228.73 / +25.29)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "48→42 / 49→41"
     },
     {
       "Variant (HGVS)": "R398W (p.Arg398Trp)",
       "Domain": "Basic C-Tail / NLS",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+5.52 / N/A",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+25.78 / N/A",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+137.99 / +22.65 (+123.11 / +8.39)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "9\u21928 / 9\u21921"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+5.52 / N/A",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+25.78 / N/A",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+137.99 / +22.65 (+123.11 / +8.39)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "9→8 (base 3→0) / 9→1"
     },
     {
       "Variant (HGVS)": "R307W (p.Arg307Trp)",
       "Domain": "ZF1",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+9.08 / +3.91",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+27.64 / +2.39",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "+3.71 / +4.75",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+22.58 / +22.58 (+23.83 / +23.83)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "14\u21923 / 13\u21926"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+9.08 / +3.91",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+27.64 / +2.39",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "+3.71 / +4.75",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+22.58 / +22.58 (+23.83 / +23.83)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "14→3 / 13→6"
     },
     {
       "Variant (HGVS)": "A318T (p.Ala318Thr)",
       "Domain": "ZF1",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+3.64 / +0.81",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+19.04 / +2.37",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "-6.45 / -5.62",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+18.19 / +18.19 (+8.22 / +8.22)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "6\u219210 / 6\u21928"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+3.64 / +0.81",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+19.04 / +2.37",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "-6.45 / -5.62",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+18.19 / +18.19 (+8.22 / +8.22)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "6→10 / 6→8"
     },
     {
       "Variant (HGVS)": "G320D (p.Gly320Asp)",
       "Domain": "ZF1",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "-2.24 / +1.19",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+21.13 / +2.92",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "+6.78 / +8.13",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+16.27 / +16.27 (+3.03 / +3.03)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "0\u21920 / 0\u21920"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "-2.24 / +1.19",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+21.13 / +2.92",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "+6.78 / +8.13",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+16.27 / +16.27 (+3.03 / +3.03)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "0→0 / 0→0"
     },
     {
       "Variant (HGVS)": "L321F (p.Leu321Phe)",
       "Domain": "ZF1",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "-5.29 / +0.62",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+17.54 / +3.99",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "-1.18 / -2.90",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "+14.26 / +14.26 (-10.20 / -10.20)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "5\u219221 / 5\u219210"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "-5.29 / +0.62",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "+17.54 / +3.99",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "-1.18 / -2.90",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "+14.26 / +14.26 (-10.20 / -10.20)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "5→21 / 5→10"
     },
     {
       "Variant (HGVS)": "R361L (p.Arg361Leu)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+14.46 / +15.85",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "Not modeled (Cys-SH drift control)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "18\u21925 (base 15\u21922) / \u2013"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+14.46 / +15.85",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "18→5 (base 15→2) / –"
     },
     {
-      "Variant (HGVS)": "R361H (p.Arg361His)",
+      "Variant (HGVS)": "R361H (p.Arg361His; neutral HID)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+14.90 / +19.20",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "Not modeled (Cys-SH drift control)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "18\u21927 (base 15\u21923) / \u2013"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+14.90 / +19.20",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "18→7 (base 15→3) / –"
     },
     {
       "Variant (HGVS)": "R361C (p.Arg361Cys)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+19.60 / +18.94",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "Not modeled (Cys-SH drift control)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "18\u21923 (base 15\u21920) / \u2013"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+19.60 / +18.94",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "18→3 (base 15→0) / –"
     },
     {
       "Variant (HGVS)": "T354K (p.Thr354Lys)",
       "Domain": "ZF2",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "-1.64 / +3.29",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "Not modeled (Cys-SH drift control)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "0\u21920 (base 0\u21920) / \u2013"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "-1.64 / +3.29",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "0→0 (base 0→0) / –"
     },
     {
       "Variant (HGVS)": "R398Q (p.Arg398Gln)",
       "Domain": "Basic C-Tail / NLS",
-      "Explicit Zn(CYM)\u2084\u00b2\u207b \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "+3.20 / N/A",
-      "Neutral Cys-SH Control \u0394\u0394E 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
-      "1Y0J Ush Control \u0394\u0394E (Restr./Unrestr.)": "N/A",
-      "DNA-Free Neutral-Cys \u0394SASA_hyd 5000-pt (100-pt) Tot / Unmut (\u00c5\u00b2)": "Not modeled (Cys-SH drift control)",
-      "4HCA Local DNA Contacts (<4.0 \u00c5) Explicit Zn / Cys-SH": "9\u21925 (base 3\u21920) / \u2013"
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+3.20 / N/A",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "9→5 (base 3→0) / –"
+    },
+    {
+      "Variant (HGVS)": "R361H (p.Arg361His; paired protonated HIP +1 e)",
+      "Domain": "ZF2",
+      "Explicit Zn(CYM)₄²⁻ ΔΔE 4HCA / 4HC7 (kcal/mol)": "+6.88 / +15.72",
+      "Neutral Cys-SH Control ΔΔE 4HCA / 4HC7 (kcal/mol)": "Explicit-Zn HIP sensitivity only",
+      "1Y0J Ush Control ΔΔE (Restr./Unrestr.)": "N/A",
+      "DNA-Free Neutral-Cys ΔSASA_hyd 5000-pt (100-pt) Tot / Unmut (Å²)": "Not modeled (Cys-SH drift control)",
+      "4HCA Local DNA Contacts (<4.0 Å) Explicit Zn / Cys-SH": "4HCA 18→7 (base 15→4) / 4HC7 16→5 (base 13→0)"
     }
   ],
   "emberger": [
     {
       "Substitution": "R396W",
-      "Variant_and_Charge_Class": "Germline C-tail (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Germline C-tail (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "33.28",
       "Clinical_Context": "Lymphedema reported (Homan 2021)"
     },
     {
       "Substitution": "R361P",
-      "Variant_and_Charge_Class": "Germline ZF2 (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Germline ZF2 (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "20.82",
       "Clinical_Context": "NIH Hsu 2026 (n=3)"
     },
     {
-      "Substitution": "R361H",
-      "Variant_and_Charge_Class": "Germline ZF2 (Arg\u207a\u2192neutral)",
+      "Substitution": "R361H (neutral HID)",
+      "Variant_and_Charge_Class": "Germline ZF2 (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "19.2",
       "Clinical_Context": "NIH 1/5 lymphedema; Homan 0/8 lymphedema"
     },
     {
       "Substitution": "R361C",
-      "Variant_and_Charge_Class": "Germline ZF2 (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Germline ZF2 (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "18.94",
       "Clinical_Context": "PT8 (GSE135194); NIH n=5"
     },
     {
       "Substitution": "R396Q",
-      "Variant_and_Charge_Class": "Germline C-tail (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Germline C-tail (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "18.8",
       "Clinical_Context": "Chong Class III; lymphedema reported"
     },
     {
       "Substitution": "R361L",
-      "Variant_and_Charge_Class": "Germline ZF2 (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Germline ZF2 (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "15.85",
       "Clinical_Context": "Classic Emberger (Chong Class III)"
     },
     {
       "Substitution": "R362Q",
-      "Variant_and_Charge_Class": "Somatic/Germline ZF2 (Arg\u207a\u2192neutral)",
+      "Variant_and_Charge_Class": "Somatic/Germline ZF2 (Arg⁺→neutral)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "6.74",
       "Clinical_Context": "Chong Class II (biCEBPA AML)"
     },
     {
       "Substitution": "R307W",
-      "Variant_and_Charge_Class": "Somatic ZF1 (Arg\u207a\u2192neutral; distal >15 \u00c5)",
+      "Variant_and_Charge_Class": "Somatic ZF1 (Arg⁺→neutral; distal >15 Å)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "3.91",
       "Clinical_Context": "Non-contacting 4HC7 electrostatic control"
     },
@@ -244,7 +253,7 @@
     },
     {
       "Substitution": "T354K",
-      "Variant_and_Charge_Class": "Germline ZF2 (neutral\u2192Lys\u207a)",
+      "Variant_and_Charge_Class": "Germline ZF2 (neutral→Lys⁺)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "3.29",
       "Clinical_Context": "PT3 (GSE135194); NIH n=2"
     },
@@ -256,7 +265,7 @@
     },
     {
       "Substitution": "G320D",
-      "Variant_and_Charge_Class": "Somatic ZF1 (neutral\u2192Asp\u207b; distal)",
+      "Variant_and_Charge_Class": "Somatic ZF1 (neutral→Asp⁻; distal)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "1.19",
       "Clinical_Context": "Non-contacting 4HC7 control (LMO4 loss)"
     },
@@ -280,27 +289,33 @@
     },
     {
       "Substitution": "R398W",
-      "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg\u207a\u2192neutral; 4HCA-only)",
+      "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg⁺→neutral; 4HCA-only)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "N/A",
       "Clinical_Context": "Recurrent germline hotspot (Homan n=22; occasional lymphedema; 4HC7 ends at aa 397)"
     },
     {
       "Substitution": "R398Q",
-      "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg\u207a\u2192neutral; 4HCA-only)",
+      "Variant_and_Charge_Class": "Germline C-tail minor groove (Arg⁺→neutral; 4HCA-only)",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "N/A",
       "Clinical_Context": "Germline C-tail allele (eliminates all 3 Arg398 base contacts in 4HCA)"
     },
     {
       "Substitution": "C370F",
-      "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn\u00b2\u207a-ligand substitution",
+      "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn²⁺-ligand substitution",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "Direct Zn-ligand",
       "Clinical_Context": "Predicted to disrupt Zn(Cys)4 coordination (gnomAD AC = 0; Table S9C)"
     },
     {
       "Substitution": "C373R",
-      "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn\u00b2\u207a-ligand substitution",
+      "Variant_and_Charge_Class": "Direct ZF2 Cys4 Zn²⁺-ligand substitution",
       "Explicit_Zn_4HC7_ddE_kcal_mol": "Direct Zn-ligand",
       "Clinical_Context": "Classic Emberger index allele; predicted to disrupt ZF2 Zn(Cys)4 coordination"
+    },
+    {
+      "Substitution": "R361H (paired protonated HIP)",
+      "Variant_and_Charge_Class": "Germline ZF2 (Arg⁺→cationic HIP +1 e sensitivity)",
+      "Explicit_Zn_4HC7_ddE_kcal_mol": "15.72",
+      "Clinical_Context": "Paired protonated His361 drops 3.48 kcal/mol below neutral HID (+19.20) and 0.13 kcal/mol below Emberger R361L (+15.85); 4HCA +6.88 kcal/mol"
     }
   ],
   "enhancers": [
@@ -353,7 +368,7 @@
       "UCSC_Pad": 600
     },
     {
-      "Element_Name": "GATA2 3' cRE1\u2013cRE3 (HCFP1 NR2F1 Silencer Cluster)",
+      "Element_Name": "GATA2 3' cRE1–cRE3 (HCFP1 NR2F1 Silencer Cluster)",
       "Target_Gene": "GATA2",
       "GRCh38_Motif_Coords": "chr3:128457174-128468777 (cRE2 NR2F1 silencer chr3:128459315-128459554)",
       "Motif_Topology": "Neural cRE2 NR2F1 silencer (7 clinical HCFP1 SNVs, Tenney 2023) flanked by cRE3 (neural) and dual cRE1",
@@ -363,7 +378,7 @@
       "DNASE_Vascular_HUVEC": "0.28",
       "DNASE_K562": "1.49",
       "DNASE_SK_N_SH": "4.44",
-      "Lineage_Specificity": "Neural-selective silencer (SK-N-SH cRE2 4.44, cRE3 6.06, cRE1 12.31; negligible blood RNA shift |\u0394| \u2264 0.006)",
+      "Lineage_Specificity": "Neural-selective silencer (SK-N-SH cRE2 4.44, cRE3 6.06, cRE1 12.31; negligible blood RNA shift |Δ| ≤ 0.006)",
       "UCSC_Chrom": "chr3",
       "UCSC_Pos": 128463000,
       "UCSC_Pad": 6500
@@ -405,16 +420,16 @@
       "Comparison": "PU1_18Gene_log1p (8 PT vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.3648",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.1655",
       "Composition_95CI": "[-0.2717, -0.0569]",
       "Composition_Share_Pct": "45.4",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.1993",
       "Within_Lineage_95CI": "[-0.2795, -0.1186]",
       "Within_Lineage_Share_Pct": "54.6",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "PU1_18Gene_log1p (7 non-PT1 vs 4 HD)",
@@ -435,16 +450,16 @@
       "Comparison": "PU1_18Gene_log1p (7 non-PT1 vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.3896",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.176",
       "Composition_95CI": "[-0.2843, -0.0777]",
       "Composition_Share_Pct": "45.2",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.2136",
       "Within_Lineage_95CI": "[-0.2943, -0.1351]",
       "Within_Lineage_Share_Pct": "54.8",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "PU1_Disjoint11_log1p (8 PT vs 4 HD)",
@@ -465,16 +480,16 @@
       "Comparison": "PU1_Disjoint11_log1p (8 PT vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.2076",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.1137",
       "Composition_95CI": "[-0.1912, -0.0374]",
       "Composition_Share_Pct": "54.7",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.094",
       "Within_Lineage_95CI": "[-0.1379, -0.0446]",
       "Within_Lineage_Share_Pct": "45.3",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "PU1_Disjoint11_log1p (7 non-PT1 vs 4 HD)",
@@ -495,16 +510,16 @@
       "Comparison": "PU1_Disjoint11_log1p (7 non-PT1 vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.227",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.1201",
       "Composition_95CI": "[-0.1997, -0.0498]",
       "Composition_Share_Pct": "52.9",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.1069",
       "Within_Lineage_95CI": "[-0.1494, -0.064]",
       "Within_Lineage_Share_Pct": "47.1",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "SPI1_SingleGene_log1p (8 PT vs 4 HD)",
@@ -525,16 +540,16 @@
       "Comparison": "SPI1_SingleGene_log1p (8 PT vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.2685",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.1525",
       "Composition_95CI": "[-0.2587, -0.0482]",
       "Composition_Share_Pct": "56.8",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.116",
       "Within_Lineage_95CI": "[-0.2035, -0.0379]",
       "Within_Lineage_Share_Pct": "43.2",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "SPI1_SingleGene_log1p (7 non-PT1 vs 4 HD)",
@@ -555,46 +570,46 @@
       "Comparison": "SPI1_SingleGene_log1p (7 non-PT1 vs 4 HD)",
       "Weighting": "Equal-donor unweighted (sensitivity)",
       "Total_Diff_log1p": "-0.3001",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.163",
       "Composition_95CI": "[-0.2713, -0.0682]",
       "Composition_Share_Pct": "54.3",
-      "Composition_Share_95CI": "\u2013",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Composition_Share_95CI": "–",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.1371",
       "Within_Lineage_95CI": "[-0.22, -0.0698]",
       "Within_Lineage_Share_Pct": "45.7",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "PU1_18Gene_log1p (8 PT vs 4 HD)",
       "Weighting": "Healthy-donor-only z-standardization (sensitivity)",
       "Total_Diff_log1p": "-0.3434",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.2437",
-      "Composition_95CI": "\u2013",
+      "Composition_95CI": "–",
       "Composition_Share_Pct": "71.0",
       "Composition_Share_95CI": "[45.6, 88.7]",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.0997",
-      "Within_Lineage_95CI": "\u2013",
+      "Within_Lineage_95CI": "–",
       "Within_Lineage_Share_Pct": "29.0",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     },
     {
       "Comparison": "PU1_18Gene_log1p (8 PT vs 4 HD)",
       "Weighting": "2,500-UMI binomial downsampling (sensitivity)",
       "Total_Diff_log1p": "-0.3105",
-      "Total_95CI": "\u2013",
+      "Total_95CI": "–",
       "Composition_Term": "-0.1527",
-      "Composition_95CI": "\u2013",
+      "Composition_95CI": "–",
       "Composition_Share_Pct": "49.2",
       "Composition_Share_95CI": "[30.0, 70.6]",
-      "Mono_DC_Share_Pct": "\u2013",
+      "Mono_DC_Share_Pct": "–",
       "Within_Lineage_Term": "-0.1578",
-      "Within_Lineage_95CI": "\u2013",
+      "Within_Lineage_95CI": "–",
       "Within_Lineage_Share_Pct": "50.8",
-      "Within_Exact_Perm_P": "\u2013"
+      "Within_Exact_Perm_P": "–"
     }
   ],
   "donor_pu1": [

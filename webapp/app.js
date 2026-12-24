@@ -33,13 +33,13 @@
     },
     alphamissense: {
       title: "AlphaMissense Score (0 to 1)",
-      body: "Deep-learning pathogenicity score (LP >= 0.564, Amb intermediate, LB likely benign). Strong across the full protein, but flags 95.2% (20/21) of healthy gnomAD variants in the Inter-Finger Linker (aa 323-348) as LP.",
+      body: "Deep-learning pathogenicity score (LP >= 0.564, Amb intermediate, LB likely benign). Strong across the full protein, but flags 95.2% (20/21) of population gnomAD variants in the Inter-Finger Linker (aa 323-348) as LP.",
       href: "clinical-guide.html#term-alphamissense",
       linkText: "Read about the Linker Trap"
     },
     dist45: {
       title: "3D Distance to DNA or Zn2+ (4.5 A Cutoff)",
-      body: "Shortest atomic distance (in Angstroms) from the mutated amino acid to DNA or Zn2+ in PDB 4HCA. Values <= 4.5 A captured 13/13 functionally impaired alleles and excluded 3/3 wild-type-like controls.",
+      body: "Shortest atomic distance (in Angstroms) from the mutated amino acid to DNA or Zn2+ in PDB 4HCA. Structured core residues (pLDDT >= 70) at <= 4.5 A captured 13/13 functionally impaired alleles and excluded three non-LoF controls.",
       href: "clinical-guide.html#term-dist",
       linkText: "Explain 4.5 A proximity rule"
     },
@@ -452,12 +452,15 @@
     const minDist = Math.min(dna, zn);
     const outsideCore = dna >= 90 && zn >= 90;
     const isDirectContact = !outsideCore && minDist <= 4.5;
+    const passesStructuredFilter = isDirectContact && plddt >= 70;
     const isLinkerTrap = domain === "Linker" && amc === "LP";
 
     const contactPill = outsideCore
       ? '<span class="tag tag-violet">Outside Crystallized ZF Core (IDR)</span>'
+      : passesStructuredFilter
+      ? `<span class="tag tag-red">Structured Filter Match (${minDist.toFixed(2)} &Aring; &le; 4.5 &Aring;; pLDDT ${plddt.toFixed(1)} &ge; 70)</span>`
       : isDirectContact
-      ? `<span class="tag tag-red">Direct DNA/Zn Contact (${minDist.toFixed(2)} &Aring; &le; 4.5 &Aring;)</span>`
+      ? `<span class="tag tag-amber">Near DNA/Zn (${minDist.toFixed(2)} &Aring;) &middot; Excluded by pLDDT &lt; 70 (${plddt.toFixed(1)})</span>`
       : `<span class="tag tag-teal">Outside 4.5 &Aring; DNA/Zn Shell (${minDist.toFixed(2)} &Aring;)</span>`;
 
     const popPill = inGn
@@ -466,14 +469,16 @@
 
     const plainText = outsideCore
       ? `This substitution sits in the flexible ${esc(domain)} outside the crystallized zinc-finger DNA core (aa 291 to 400). Sequence scores alone do not distinguish benign flexibility from specific signaling motifs (such as C-terminal PKC sites); follow the recommended assay below.`
+      : passesStructuredFilter
+      ? `This residue sits ${minDist.toFixed(2)} &Aring; from DNA or a structural Zn<sup>2+</sup> ion with AlphaFold pLDDT ${plddt.toFixed(1)} (&ge; 70), matching the exploratory structured-core filter. Substitutions inside this shell directly perturb DNA recognition or zinc-finger stability in benchmarked alleles.`
       : isDirectContact
-      ? `This residue sits ${minDist.toFixed(2)} &Aring; from DNA or a structural Zn<sup>2+</sup> ion (within the 4.5 &Aring; functional contact shell). Substitutions inside this shell directly perturb DNA recognition or zinc-finger stability in benchmarked alleles.`
+      ? `This residue lies ${minDist.toFixed(2)} &Aring; from DNA or Zn<sup>2+</sup> in the reconstructed 4HCA loop, but its AlphaFold pLDDT (${plddt.toFixed(1)}) is below 70, so it is excluded by the structured-core filter (&le; 4.5 &Aring; and pLDDT &ge; 70).`
       : `This residue sits ${minDist.toFixed(2)} &Aring; away from DNA and Zn<sup>2+</sup> (beyond the 4.5 &Aring; direct-contact shell). Check cofactor-surface exceptions (such as ZF1 LMO4/FOG1 sites) and population allele count before assigning functional impairment.`;
 
     const linkerAlertHtml = isLinkerTrap
       ? `<div class="linker-alert-box" role="note">
           <strong>Inter-Finger Linker False-Positive Alert (aa 323 to 348):</strong>
-          AlphaMissense labels this linker substitution as Likely Pathogenic (${Number(am).toFixed(4)}). Across the flexible Inter-Finger Linker (aa 323 to 348), AlphaMissense flags 97.2% (480/494) of all possible substitutions and 95.2% (20/21) of healthy gnomAD v4.1 alleles as LP despite zero curated germline pathogenic linker alleles in Kotmayer 2025 / ClinVar${isDirectContact ? " (note: flexible linker loop residues aa 336 to 346 were reconstructed in 4HCA)" : `, and this site lies ${minDist.toFixed(2)} &Aring; (&gt; 4.5 &Aring;) from DNA and Zn<sup>2+</sup>`}. Avoid classifying linker VUS as pathogenic without orthogonal functional or segregation evidence.
+          AlphaMissense labels this linker substitution as Likely Pathogenic (${Number(am).toFixed(4)}). Across the flexible Inter-Finger Linker (aa 323 to 348), AlphaMissense flags 97.2% (480/494) of all possible substitutions and 95.2% (20/21) of unlabeled gnomAD v4.1 population alleles as LP despite zero curated germline pathogenic missense linker variants in Kotmayer 2025 / ClinVar${passesStructuredFilter ? " (only singleton p.Lys324Arg passes the structured &le; 4.5 &Aring; and pLDDT &ge; 70 filter)" : isDirectContact ? ` (excluded by pLDDT ${plddt.toFixed(1)} &lt; 70 in reconstructed loop aa 336 to 346)` : `, and this site lies ${minDist.toFixed(2)} &Aring; (&gt; 4.5 &Aring;) from DNA and Zn<sup>2+</sup>`}. Avoid classifying linker VUS as pathogenic without orthogonal functional or segregation evidence.
           <a href="clinical-guide.html#term-linker">Learn why &rarr;</a>
         </div>`
       : "";
@@ -547,6 +552,7 @@
       if (sub === "GNOMAD" && !inGn) return false;
       if (sub === "AM_LP" && amc !== "LP") return false;
       if (sub === "DNA_CLOSE" && Math.min(dna, zn) > 4.5) return false;
+      if (sub === "STRUCT_FILTER" && (Math.min(dna, zn) > 4.5 || _pl < 70)) return false;
       if (q) {
         const hay = `${vid} ${hgvsP} ${resnum} ${domain}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -707,7 +713,8 @@
     const tbody = document.getElementById("energ-tbody");
     const frag = document.createDocumentFragment();
     summaryData.energetics.forEach((e) => {
-      const shortKey = e["Variant (HGVS)"].split(" ")[0];
+      const label = e["Variant (HGVS)"] || "";
+      const shortKey = label.includes("HIP") ? `${label.split(" ")[0]}_HIP` : label.split(" ")[0];
       const emb = embergerByVar.get(shortKey);
       const tr = document.createElement("tr");
       tr.innerHTML = `
@@ -776,28 +783,28 @@
       const pdbText = await resp.text();
 
       if (!molViewer) {
-        molViewer = window.$3Dmol.createViewer(container, { backgroundColor: "#0f172a" });
+        molViewer = window.$3Dmol.createViewer(container, { backgroundColor: "#161b22" });
       }
       molViewer.clear();
       molViewer.addModel(pdbText, "pdb");
 
-      // Style DNA chains B and C
-      molViewer.setStyle({ chain: ["B", "C"] }, { cartoon: { color: "#64748b", thickness: 0.35 }, stick: { color: "#94a3b8", radius: 0.12 } });
-      // Style GATA2 protein domains on chain A
-      molViewer.setStyle({ chain: "A", resi: "291-322" }, { cartoon: { color: "#f59e0b" } });
-      molViewer.setStyle({ chain: "A", resi: "323-348" }, { cartoon: { color: "#8b5cf6" } });
-      molViewer.setStyle({ chain: "A", resi: "349-388" }, { cartoon: { color: "#ef4444" } });
-      molViewer.setStyle({ chain: "A", resi: "389-404" }, { cartoon: { color: "#f43f5e" } });
+      // Style DNA chains B and C (neutral editorial slate)
+      molViewer.setStyle({ chain: ["B", "C"] }, { cartoon: { color: "#7a8694", thickness: 0.35 }, stick: { color: "#a0acb8", radius: 0.12 } });
+      // Style GATA2 protein domains on chain A (NEJM / Okabe-Ito colorblind-safe palette)
+      molViewer.setStyle({ chain: "A", resi: "291-322" }, { cartoon: { color: "#d48a29" } });
+      molViewer.setStyle({ chain: "A", resi: "323-348" }, { cartoon: { color: "#9b7bb5" } });
+      molViewer.setStyle({ chain: "A", resi: "349-388" }, { cartoon: { color: "#ce4b38" } });
+      molViewer.setStyle({ chain: "A", resi: "389-404" }, { cartoon: { color: "#c46d8a" } });
       // Highlight coordinated Cys4 cysteines (ZF1: 295,298,316,319; ZF2: 349,352,370,373) and Zn ions
-      molViewer.addStyle({ chain: "A", resi: [295, 298, 316, 319, 349, 352, 370, 373] }, { stick: { color: "#2dd4bf", radius: 0.18 } });
-      molViewer.setStyle({ resn: "ZN" }, { sphere: { color: "#14b8a6", radius: 0.9 } });
-      // Highlight selected variant site in bright gold sticks + label
-      molViewer.addStyle({ chain: "A", resi: currentSiteResnum }, { stick: { color: "#facc15", radius: 0.28 } });
+      molViewer.addStyle({ chain: "A", resi: [295, 298, 316, 319, 349, 352, 370, 373] }, { stick: { color: "#6ba3d6", radius: 0.18 } });
+      molViewer.setStyle({ resn: "ZN" }, { sphere: { color: "#4c8cc4", radius: 0.9 } });
+      // Highlight selected variant site in warm matte gold sticks + label
+      molViewer.addStyle({ chain: "A", resi: currentSiteResnum }, { stick: { color: "#e6b422", radius: 0.28 } });
       molViewer.addLabel(`${key} (aa ${currentSiteResnum})`, {
         position: { chain: "A", resi: currentSiteResnum, atom: "CA" },
-        backgroundColor: "#0f172a",
-        borderColor: "#facc15",
-        fontColor: "#facc15",
+        backgroundColor: "#161b22",
+        borderColor: "#e6b422",
+        fontColor: "#e6b422",
         fontSize: 12,
       });
 
@@ -928,11 +935,13 @@
       summaryData = sumRes || summaryData;
 
       summaryData.energetics.forEach((e) => {
-        const key = e["Variant (HGVS)"].split(" ")[0];
+        const label = e["Variant (HGVS)"] || "";
+        const key = label.includes("HIP") ? `${label.split(" ")[0]}_HIP` : label.split(" ")[0];
         energeticsByVar.set(key, e);
       });
       summaryData.emberger.forEach((e) => {
-        const sk = (e.Substitution || e.Variant || "").replace(/^p\./, "").trim();
+        const raw = (e.Substitution || e.Variant || "").replace(/^p\./, "").trim();
+        const sk = raw.includes("HIP") ? `${raw.split(" ")[0]}_HIP` : raw.split(" ")[0];
         if (sk) embergerByVar.set(sk, e);
       });
 

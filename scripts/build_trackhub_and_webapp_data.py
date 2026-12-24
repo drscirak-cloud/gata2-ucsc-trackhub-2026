@@ -2,7 +2,7 @@
 """Build GRCh38 UCSC Track Hub binaries and static Web App data bundles for GATA2.
 
 Reads exclusively verified primary data tables and minimized PDB structures from
-00_Primary_Raw_Data and 03_BCJ_Submission_Package_v3_FINAL and writes:
+the Zenodo v3.0.0 reproducibility archive (10.5281/zenodo.24715172) and writes:
   1. GRCh38 UCSC Track Hub binary tracks (.bb bigBed 9 with itemRgb; .bw bigWig)
   2. UCSC Hub configuration files (hub.txt, genomes.txt, GRCh38/trackDb.txt)
   3. Compact static JSON datasets and lightweight 3D PDB copies for webapp/
@@ -24,11 +24,11 @@ from typing import Dict, List, Tuple
 import pybigtools
 
 ROOT = Path(os.environ.get("GATA2_ROOT", Path(__file__).resolve().parents[2]))
-DATA_DIR = ROOT / "00_Primary_Raw_Data" / "external_reference_snapshots"
-PKG_V3 = ROOT / "03_BCJ_Submission_Package_v3_FINAL"
-STRUCT_DIR = PKG_V3 / "04_Structures_3D"
-V3_CSV_DIR = PKG_V3 / "04_Main_and_Supplementary_Tables_CSV"
-V3_RES_DIR = PKG_V3 / "results_v3"
+ZENODO_DIR = Path(os.environ.get("GATA2_ZENODO_ARCHIVE", ROOT / "Zenodo_v3.0.0_AJH_Reproducibility_Archive"))
+DATA_DIR = Path(os.environ.get("GATA2_RAW_SNAPSHOTS", ROOT / "00_Primary_Raw_Data" / "external_reference_snapshots"))
+STRUCT_DIR = ZENODO_DIR / "04_Structures_3D"
+V3_CSV_DIR = ZENODO_DIR / "02_Tables_CSV_and_XLSX"
+V3_RES_DIR = ZENODO_DIR / "03_Results_Processed"
 REPO = Path(__file__).resolve().parents[1]
 GRCH38_DIR = REPO / "GRCh38"
 WEB_DATA_DIR = REPO / "webapp" / "data"
@@ -310,8 +310,8 @@ def main() -> None:
     n_dom = write_bigbed(GRCH38_DIR / "GATA2_Domains_and_Enhancers_GRCh38.bb", chrom_sizes, domain_bed)
     print(f"Wrote GATA2_Domains_and_Enhancers_GRCh38.bb: {n_dom} intervals")
 
-    # Track 7 (v2.0.0): Clinical HCFP1 3' cRE2 NR2F1 Silencer SNVs (7 variants, Tenney et al. 2023)
-    hcfp_csv = ROOT / "03_BCJ_Submission_Package_v3_FINAL/04_Main_and_Supplementary_Tables_CSV/Table_S8E.csv"
+    # Track 7 (v3.0.0): Clinical HCFP1 3' cRE2 NR2F1 Silencer SNVs (7 variants, Tenney et al. 2023)
+    hcfp_csv = V3_CSV_DIR / "Table_S8E.csv"
     hcfp_bed: List[Tuple[str, int, int, str, int, str, int, int, str]] = []
     hcfp_web: List[dict] = []
     with hcfp_csv.open("r", encoding="utf-8") as fh:
@@ -808,12 +808,16 @@ def main() -> None:
         src = STRUCT_DIR / struct_rel
         assert src.exists() and src.stat().st_size > 50000, f"Missing canonical PDB: {src}"
         copy_if_changed(src, dst)
-    # Copy additional explicit-Zn clinical PDBs (R361L, R361H, R361C, T354K, R398Q)
+    # Copy additional explicit-Zn clinical PDBs (R361L, R361H, R361C, T354K, R398Q) and paired HIP models
     v3_pdb_dir = STRUCT_DIR / "Explicit_Zn_CYM4_v3_5Alleles"
     v3_pdbs = sorted(v3_pdb_dir.glob("GATA2_4HCA_ExplicitZn_*.pdb"))
     for vp in v3_pdbs:
         copy_if_changed(vp, WEB_PDB_DIR / vp.name)
-    print(f"Copied {len(pdb_sources) + len(v3_pdbs)} lightweight PDB structures to webapp/pdb/")
+    hip_pdb_dir = STRUCT_DIR / "Explicit_Zn_CYM4_His361_HIP"
+    hip_pdbs = sorted(hip_pdb_dir.glob("GATA2_*_ExplicitZn_R361H_HIP.pdb"))
+    for hp in hip_pdbs:
+        copy_if_changed(hp, WEB_PDB_DIR / hp.name)
+    print(f"Copied {len(pdb_sources) + len(v3_pdbs) + len(hip_pdbs)} lightweight PDB structures to webapp/pdb/")
 
     # Export experimental functional benchmark JSON for webapp transparency
     fn_csv = V3_RES_DIR / "v3_noncircular_functional_benchmark_variants.csv"

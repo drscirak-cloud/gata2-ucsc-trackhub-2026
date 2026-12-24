@@ -9,7 +9,7 @@
   <meta name="author" content="Sebahattin Cirak, MD">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://drscirak-cloud.github.io/gata2-ucsc-trackhub-2026/clinical-guide.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EG2%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300468B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%23fff'%3EG2%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="webapp/styles.css">
   <script src="webapp/guides.js" defer></script>
 </head>
@@ -88,7 +88,7 @@
         </li>
         <li>
           <strong>Step 2: Read the four key clinical indicators together.</strong>
-          Click any row to open the detail card. Check: (a) <strong>Domain</strong> (ZF1, Inter-Finger Linker, ZF2, Basic C-Tail/NLS, or disordered IDR), (b) <strong>3D Distance to DNA or Zn<sup>2+</sup></strong> (<code>&le; 4.5 &Aring;</code> indicates direct structural contact), (c) <strong>gnomAD v4.1 Allele Count</strong> (presence in large population cohorts argues against high-penetrance early disease, though incomplete penetrance must always be considered), and (d) whether the variant falls inside the <strong>Inter-Finger Linker Trap (aa 323 to 348)</strong>, where AlphaMissense flags 95.2% (20/21) of gnomAD population variants despite zero confirmed germline pathogenic variants in curated cohorts.
+          Click any row to open the detail card. Check: (a) <strong>Domain</strong> (ZF1, Inter-Finger Linker, ZF2, Basic C-Tail/NLS, or disordered IDR), (b) <strong>3D Distance to DNA or Zn<sup>2+</sup></strong> (<code>&le; 4.5 &Aring;</code> indicates direct structural contact), (c) <strong>gnomAD v4.1 Allele Count</strong> (presence in large population cohorts argues against high-penetrance early disease, though incomplete penetrance must always be considered), and (d) whether the variant falls inside the <strong>Inter-Finger Linker Trap (aa 323 to 348)</strong>, where AlphaMissense flags 95.2% (20/21) of gnomAD population variants despite zero confirmed germline pathogenic missense variants in curated cohorts.
         </li>
         <li>
           <strong>Step 3: Check the mechanism and Recommended PS3 Functional Assay.</strong>
@@ -113,7 +113,7 @@
           <span class="tag tag-amber">Example B · AlphaMissense Linker Trap</span>
           <h3><code>p.Thr347Asn</code> &amp; <code>p.Ala342Thr</code> (Linker)</h3>
           <p>
-            AlphaMissense flags both linker substitutions as "Likely Pathogenic", yet <code>p.Thr347Asn</code> sits <strong>7.78 &Aring;</strong> from DNA/Zn<sup>2+</sup> (<code>&gt; 4.5 &Aring;</code>, wild-type-like in functional assays, <code>gnomAD AC = 2</code>) and <code>p.Ala342Thr</code> occurs 35 times in gnomAD v4.1 (<code>AC = 35</code>, flexible linker loop at 3.82 &Aring;). Prevents over-calling linker VUS without functional evidence.
+            AlphaMissense flags both linker substitutions as "Likely Pathogenic", whereas <code>p.Thr347Asn</code> sits <strong>7.78 &Aring;</strong> from DNA/Zn<sup>2+</sup> (<code>&gt; 4.5 &Aring;</code>, retained reporter activity in functional assays, <code>gnomAD AC = 2</code>) and <code>p.Ala342Thr</code> occurs 35 times in gnomAD v4.1 (<code>AC = 35</code>, reconstructed flexible linker loop at 3.82 &Aring;, pLDDT 61.3 &lt; 70). Prevents over-calling linker VUS without functional evidence.
           </p>
           <p><a class="btn btn-secondary" href="index.html?variant=T347N">Inspect p.Thr347Asn in Atlas</a></p>
         </article>
@@ -121,7 +121,7 @@
           <span class="tag tag-violet">Example C · Non-Coding Regulatory Contrast</span>
           <h3><code>c.1017+572C&gt;T</code> vs. 3' <code>cRE2</code> HCFP1</h3>
           <p>
-            The Intron 4 (+9.5 kb) enhancer variant suppresses <em>GATA2</em> in blood progenitors and lymphatic endothelium while sparing epithelial organs; many carriers remain asymptomatic (42.9% to 46.0% in published cohorts). Downstream 3' <code>cRE2</code> variants instead derepress neural <em>GATA2</em> (facial paresis) with unchanged blood RNA.
+            AlphaGenome predicts lower <em>GATA2</em> RNA for the Intron 4 (+9.5 kb) enhancer variant in blood progenitors and lymphatic/vascular endothelium (&minus;0.40 to &minus;0.54) with positive shifts (+0.04 to +0.21) in lung, kidney, neural, and hepatocyte models; many carriers remain asymptomatic (42.9% to 46.0% in published cohorts). Downstream 3' <code>cRE2</code> Cluster A variants instead increase neural chromatin accessibility (+0.41 to +0.54) with unchanged blood RNA (<code>|&Delta;| &le; 0.006</code>).
           </p>
           <p><a class="btn btn-secondary" href="index.html?tab=enhancers">Open Enhancers Tab</a></p>
         </article>
@@ -174,7 +174,7 @@
 
         <article class="glossary-item" id="term-alphamissense" data-keywords="alphamissense am lp amb lb sequence predictor linker trap">
           <h3>AlphaMissense Score (LP / Amb / LB)</h3>
-          <p>A deep-learning sequence-and-structure pathogenicity score ranging from 0 (likely benign, <code>LB</code>) to 1 (likely pathogenic, <code>LP</code>; threshold &ge; 0.564; intermediate values are ambiguous, <code>Amb</code>). Across GATA2 clinical cohorts AlphaMissense has high overall discrimination (AUC 0.914 to 0.985), but inside the <strong>Inter-Finger Linker (aa 323 to 348)</strong> it flags 95.2% (20/21) of healthy gnomAD variants as LP despite zero curated germline pathogenic variants there.</p>
+          <p>A deep-learning sequence-and-structure pathogenicity score ranging from 0 (likely benign, <code>LB</code>) to 1 (likely pathogenic, <code>LP</code>; threshold &ge; 0.564; intermediate values are ambiguous, <code>Amb</code>). Across GATA2 clinical cohorts AlphaMissense has high overall discrimination (AUC 0.914 to 0.985), but inside the <strong>Inter-Finger Linker (aa 323 to 348)</strong> it flags 95.2% (20/21) of population gnomAD variants as LP despite zero curated germline pathogenic missense variants there.</p>
         </article>
 
         <article class="glossary-item" id="term-alphagenome" data-keywords="alphagenome avi phred regulatory non-coding leading modality feature importance cactus">
@@ -189,7 +189,7 @@
 
         <article class="glossary-item" id="term-dde" data-keywords="dde delta e energy kcal mol binding affinity openmm implicit solvent delta g">
           <h3>&Delta;&Delta;E (kcal/mol): Static Binding Energy Difference</h3>
-          <p>Shown in the 3D Structure tab and detail card for 18 modeled alleles. <strong>&Delta;&Delta;E</strong> measures the static potential-energy change between mutant and wild-type GATA2 bound to DNA in a minimized 3D computer model (in kilocalories per mole). Larger positive numbers mean stronger modeled disruption of DNA binding. <em>Clinical caution:</em> static &Delta;&Delta;E is <strong>not</strong> the full thermodynamic free energy (&Delta;&Delta;G) and is dominated by loss of positively charged arginines (for example <code>p.Arg361His</code> scores higher than Emberger-associated <code>p.Arg361Leu</code>). Never use &Delta;&Delta;E alone to rank clinical severity. See the <a href="science-guide.html#section-dde">Scientific Theory Guide</a> for full biophysical details.</p>
+          <p>Shown in the 3D Structure tab and detail card for 18 modeled alleles. <strong>&Delta;&Delta;E</strong> measures the static potential-energy change between mutant and wild-type GATA2 bound to DNA in a minimized 3D computer model (in kilocalories per mole). Larger positive numbers mean stronger modeled disruption of DNA binding. <em>Clinical caution:</em> static &Delta;&Delta;E is <strong>not</strong> the full thermodynamic free energy (&Delta;&Delta;G) and depends strongly on modeled electrostatic charge: neutral <code>HID</code> <code>p.Arg361His</code> (+14.90 / +19.20 kcal/mol) exceeds Emberger-associated <code>p.Arg361Leu</code> (+14.46 / +15.85 kcal/mol), whereas paired protonated <code>HIP (+1 e)</code> <code>p.Arg361His</code> drops to +6.88 / +15.72 kcal/mol, reversing their rank order on both DNA templates. Never use &Delta;&Delta;E alone to rank clinical severity. See the <a href="science-guide.html#section-dde">Scientific Theory Guide</a> for full biophysical details.</p>
         </article>
 
         <article class="glossary-item" id="term-dsasa" data-keywords="dsasa delta s delta sasa solvent accessible surface area hydrophobic unfolding">
@@ -199,7 +199,7 @@
 
         <article class="glossary-item" id="term-dist" data-keywords="dna dist zn dist 4.5 angstrom proximity threshold filter">
           <h3>DNA Distance &amp; Zn<sup>2+</sup> Distance (&Aring;, 4.5 &Aring; Threshold)</h3>
-          <p>The shortest 3D atomic distance (in &Aring;ngstr&ouml;ms; 1 &Aring; = 0.1 nm) from the mutated amino acid to either the DNA duplex or one of the two structural zinc ions (Zn<sup>2+</sup>) in the palindromic human GATA2 complex (<code>PDB 4HCA</code>). In our benchmark of 16 functionally tested core/adjacent alleles, a simple <strong>&le; 4.5 &Aring;</strong> cutoff captured all 13 loss-of-function variants (100% sensitivity) while excluding all 3 wild-type-like controls (100% specificity), including two linker/adjacent controls misflagged by AlphaMissense and REVEL. Variants marked <em>Outside core</em> lie in flexible regions outside the crystallized zinc-finger domain (aa 291 to 400).</p>
+          <p>The shortest 3D atomic distance (in &Aring;ngstr&ouml;ms; 1 &Aring; = 0.1 nm) from the mutated amino acid to either the DNA duplex or one of the two structural zinc ions (Zn<sup>2+</sup>) in the palindromic human GATA2 complex (<code>PDB 4HCA</code>). In our benchmark of 16 functionally tested core/adjacent alleles, the structured-core <strong>&le; 4.5 &Aring; plus pLDDT &ge; 70</strong> filter captured all 13 loss-of-function variants (100% sensitivity) while excluding all three non-LoF controls (100% specificity), including two linker/adjacent controls misflagged by AlphaMissense and REVEL. Variants marked <em>Outside core</em> lie in flexible regions outside the crystallized zinc-finger domain (aa 291 to 400).</p>
         </article>
 
         <article class="glossary-item" id="term-enhancers" data-keywords="enhancer +9.5 kb -110 kb intron 4 prox1 -11 kb 3' cre2 hcfp1 silencer">
