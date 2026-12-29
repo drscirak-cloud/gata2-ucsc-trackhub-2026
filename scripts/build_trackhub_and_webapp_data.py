@@ -2,7 +2,7 @@
 """Build GRCh38 UCSC Track Hub binaries and static Web App data bundles for GATA2.
 
 Reads exclusively verified primary data tables and minimized PDB structures from
-the Zenodo v3.0.0 reproducibility archive (10.5281/zenodo.24715172) and writes:
+the Zenodo v3.1.0 reproducibility archive (10.5281/zenodo.24715172) and writes:
   1. GRCh38 UCSC Track Hub binary tracks (.bb bigBed 9 with itemRgb; .bw bigWig)
   2. UCSC Hub configuration files (hub.txt, genomes.txt, GRCh38/trackDb.txt)
   3. Compact static JSON datasets and lightweight 3D PDB copies for webapp/
@@ -24,7 +24,7 @@ from typing import Dict, List, Tuple
 import pybigtools
 
 ROOT = Path(os.environ.get("GATA2_ROOT", Path(__file__).resolve().parents[2]))
-ZENODO_DIR = Path(os.environ.get("GATA2_ZENODO_ARCHIVE", ROOT / "Zenodo_v3.0.0_AJH_Reproducibility_Archive"))
+ZENODO_DIR = Path(os.environ.get("GATA2_ZENODO_ARCHIVE", ROOT / "Zenodo_Reproducibility_Archive"))
 DATA_DIR = Path(os.environ.get("GATA2_RAW_SNAPSHOTS", ROOT / "00_Primary_Raw_Data" / "external_reference_snapshots"))
 STRUCT_DIR = ZENODO_DIR / "04_Structures_3D"
 V3_CSV_DIR = ZENODO_DIR / "02_Tables_CSV_and_XLSX"
@@ -47,6 +47,32 @@ CDS_EXONS_MINUS_1BASED: List[Tuple[str, int, int]] = [
 
 GATA2_GENE_START_1 = 128479427
 GATA2_GENE_END_1 = 128493185
+
+
+def read_zenodo_csv(path: Path) -> List[dict]:
+    """Read a Zenodo CSV robustly: auto-skip any Row-0 title banner and expose both
+    original space-delimited headers and underscore-normalized aliases."""
+    with path.open("r", encoding="utf-8", newline="") as fh:
+        rows = list(csv.reader(fh))
+    if not rows:
+        return []
+    start = 0
+    # Skip single-cell title banner row if present (e.g. 'Table S8E. ...')
+    if len(rows) > 1 and rows[0] and sum(1 for c in rows[0] if c.strip()) == 1:
+        start = 1
+    headers = [h.strip() for h in rows[start]]
+    out: List[dict] = []
+    for raw in rows[start + 1 :]:
+        if not any(c.strip() for c in raw):
+            continue
+        rec: dict = {}
+        for h, val in zip(headers, raw):
+            rec[h] = val
+            alias = re.sub(r"[^A-Za-z0-9]+", "_", h).strip("_")
+            if alias and alias not in rec:
+                rec[alias] = val
+        out.append(rec)
+    return out
 
 
 def load_chrom_sizes(path: Path) -> Dict[str, int]:
@@ -310,21 +336,20 @@ def main() -> None:
     n_dom = write_bigbed(GRCH38_DIR / "GATA2_Domains_and_Enhancers_GRCh38.bb", chrom_sizes, domain_bed)
     print(f"Wrote GATA2_Domains_and_Enhancers_GRCh38.bb: {n_dom} intervals")
 
-    # Track 7 (v3.0.0): Clinical HCFP1 3' cRE2 NR2F1 Silencer SNVs (7 variants, Tenney et al. 2023)
+    # Track 7 (v3.1.0): Clinical HCFP1 3' cRE2 NR2F1 Silencer SNVs (7 variants, Tenney et al. 2023)
     hcfp_csv = V3_CSV_DIR / "Table_S8E.csv"
     hcfp_bed: List[Tuple[str, int, int, str, int, str, int, int, str]] = []
     hcfp_web: List[dict] = []
-    with hcfp_csv.open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            ch, pos_s, alleles = r["GRCh38_Variant"].split(":")
-            pos1 = int(pos_s)
-            is_a = "Cluster_A" in r["Cluster"]
-            rgb = "185,28,28" if is_a else "217,119,6"
-            avi = float(r["AVI_Phred"])
-            sc = int(round(min(1000.0, avi * 40.0)))
-            lbl = f"HCFP1_{r['Family']}_{r['Cluster']}_{alleles}|AVI={avi:.1f}"
-            hcfp_bed.append((ch, pos1 - 1, pos1, lbl, sc, "-", pos1 - 1, pos1, rgb))
-            hcfp_web.append(dict(r))
+    for r in read_zenodo_csv(hcfp_csv):
+        ch, pos_s, alleles = r["GRCh38_Variant"].split(":")
+        pos1 = int(pos_s)
+        is_a = "Cluster_A" in r["Cluster"]
+        rgb = "185,28,28" if is_a else "217,119,6"
+        avi = float(r["AVI_Phred"])
+        sc = int(round(min(1000.0, avi * 40.0)))
+        lbl = f"HCFP1_{r['Family']}_{r['Cluster']}_{alleles}|AVI={avi:.1f}"
+        hcfp_bed.append((ch, pos1 - 1, pos1, lbl, sc, "-", pos1 - 1, pos1, rgb))
+        hcfp_web.append(dict(r))
     n_hcfp = write_bigbed(GRCH38_DIR / "GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb", chrom_sizes, hcfp_bed)
     print(f"Wrote GATA2_HCFP1_cRE2_Silencer_SNVs_GRCh38.bb: {n_hcfp} intervals")
     (WEB_DATA_DIR / "hcfp1_7snvs.json").write_text(json.dumps(hcfp_web, indent=2), encoding="utf-8")
@@ -629,15 +654,9 @@ def main() -> None:
     (WEB_DATA_DIR / "within_domain_59.json").write_text(json.dumps(wd_web, separators=(",", ":")), encoding="utf-8")
 
     # Energetics + Clinical Context + Harmonized Multi-Organ Enhancers + Single-Cell v3 Bundle
-    energetics_rows = []
-    with (V3_CSV_DIR / "Table_S3.csv").open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            energetics_rows.append(dict(r))
+    energetics_rows = read_zenodo_csv(V3_CSV_DIR / "Table_S3.csv")
 
-    emberger_rows = []
-    with (V3_CSV_DIR / "Table_S8D.csv").open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            emberger_rows.append(dict(r))
+    emberger_rows = read_zenodo_csv(V3_CSV_DIR / "Table_S8D.csv")
     # Append variants modeled in 4HCA-only (R398W, R398Q) or Cys-SH (C370F, C373R) for complete 20-row lookup
     emberger_rows.extend([
         {
@@ -668,9 +687,8 @@ def main() -> None:
 
     # Harmonized multi-organ enhancers directly from v3 Table_S8A.csv and v3_prox1_minus11kb_dnase_peaks.csv
     s8a_by_track: Dict[str, dict] = {}
-    with (V3_CSV_DIR / "Table_S8A.csv").open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            s8a_by_track[r["Ontology ID"].strip()] = r
+    for r in read_zenodo_csv(V3_CSV_DIR / "Table_S8A.csv"):
+        s8a_by_track[r["Ontology ID"].strip()] = r
     prox1_by_ont: Dict[str, dict] = {}
     with (V3_RES_DIR / "v3_prox1_minus11kb_dnase_peaks.csv").open("r", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
@@ -730,7 +748,7 @@ def main() -> None:
             "Target_Gene": "GATA2",
             "GRCh38_Motif_Coords": "chr3:128457174-128468777 (cRE2 NR2F1 silencer chr3:128459315-128459554)",
             "Motif_Topology": "Neural cRE2 NR2F1 silencer (7 clinical HCFP1 SNVs, Tenney 2023) flanked by cRE3 (neural) and dual cRE1",
-            "Peak_AVI_Phred": f"{max(float(r['AVI_Phred']) for r in csv.DictReader((V3_CSV_DIR / 'Table_S8E.csv').open('r', encoding='utf-8'))):.2f}",
+            "Peak_AVI_Phred": f"{max(float(r['AVI_Phred']) for r in read_zenodo_csv(V3_CSV_DIR / 'Table_S8E.csv')):.2f}",
             "DNASE_CD34_CMP": s8a_by_track["CL:0001059"]["cRE2 NR2F1 Silencer (0.24 kb)"],
             "DNASE_Lymphatic_EC": s8a_by_track["CL:2000041"]["cRE2 NR2F1 Silencer (0.24 kb)"],
             "DNASE_Vascular_HUVEC": s8a_by_track["CL:0002618"]["cRE2 NR2F1 Silencer (0.24 kb)"],
@@ -759,15 +777,9 @@ def main() -> None:
         },
     ]
 
-    kitagawa_rows = []
-    with (V3_CSV_DIR / "Table_S10D.csv").open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            kitagawa_rows.append(dict(r))
+    kitagawa_rows = read_zenodo_csv(V3_CSV_DIR / "Table_S10D.csv")
 
-    donor_pu1_rows = []
-    with (V3_CSV_DIR / "Table_S10C.csv").open("r", encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            donor_pu1_rows.append(dict(r))
+    donor_pu1_rows = read_zenodo_csv(V3_CSV_DIR / "Table_S10C.csv")
 
     (WEB_DATA_DIR / "summary_tables.json").write_text(
         json.dumps(

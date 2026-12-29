@@ -39,7 +39,7 @@ Companion UCSC Genome Browser Track Hub (`hg38`/`GRCh38`) and static interactive
 
 ## Rebuilding Binary Tracks and Web Data
 
-All seven `GRCh38` binary tracks (`.bb`, `.bw`) and all static `webapp/data/*.json` bundles are committed in ready-to-use form. Rebuilding them from scratch via `scripts/build_trackhub_and_webapp_data.py` requires the tables, results, and structures from the companion Zenodo v3.0.0 archive (`Zenodo_v3.0.0_AJH_Reproducibility_Archive.zip`, concept DOI `10.5281/zenodo.24715172`) plus the four pre-extracted reference snapshot files:
+All seven `GRCh38` binary tracks (`.bb`, `.bw`) and all static `webapp/data/*.json` bundles are committed in ready-to-use form. Rebuilding them from scratch via `scripts/build_trackhub_and_webapp_data.py` requires the tables, results, and structures from the companion Zenodo reproducibility archive (concept DOI `10.5281/zenodo.24715172`) plus the four pre-extracted reference snapshot files:
 
 - `Table_S1_Variant_Registry_N68.json`
 - `Table_S2A_GATA2_9120_Computational_Substitution_Atlas.csv`
